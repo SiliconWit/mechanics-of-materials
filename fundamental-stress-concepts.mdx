@@ -473,7 +473,7 @@ A pneumatic cylinder closes the jaws of a gripper on a packing line. When the ja
 
    $$\delta_L = \epsilon L = 2.21 \times 10^{-4} \times 180 \text{ mm} = 0.040 \text{ mm}$$ ✅
 
-5. **Answer and check.** 44.2 MPa, a safety factor of 7.9, and a stretch of 0.040 mm (40 micrometres). The stretch is far smaller than the travel of the jaws, so the gripper does not notice it. The large safety factor leaves room for the shock when the jaws close fast. ✅
+5. **Answer and check.** <span data-check="44.2" data-unit="MPa" data-label="Tensile stress" /> <span data-check="7.9" data-label="Safety factor" /> <span data-check="0.040" data-unit="mm" data-label="Stretch of the rod" data-tol="0.002" /> 44.2 MPa, a safety factor of 7.9, and a stretch of 0.040 mm (40 micrometres). The stretch is far smaller than the travel of the jaws, so the gripper does not notice it. The large safety factor leaves room for the shock when the jaws close fast. ✅
 
 </Steps>
 
@@ -534,7 +534,7 @@ The elbow of a small robot arm joins two links with one steel pin. The links ove
 
    Choose a 7 mm pin. Check: $\tau = 4200/(2 \times 38.5) = 54.6$ MPa and $\text{SF} = 202/54.6 = 3.70$. ✅
 
-7. **Answer and check.** As built the pin has a safety factor of only 1.36. A 7 mm pin in a clevis gives 3.70. Changing the joint alone doubles the safety factor, and a slightly larger pin does the rest. If the next standard pin size in your parts store is 8 mm, use it: the safety factor rises to 4.8. ✅
+7. **Answer and check.** <span data-check="1.36" data-label="Safety factor as built" /> <span data-check="7" data-unit="mm" data-label="Smallest pin in double shear" data-tol="0.1" /> As built the pin has a safety factor of only 1.36. A 7 mm pin in a clevis gives 3.70. Changing the joint alone doubles the safety factor, and a slightly larger pin does the rest. If the next standard pin size in your parts store is 8 mm, use it: the safety factor rises to 4.8. ✅
 
 </Steps>
 
@@ -594,7 +594,7 @@ A press fixture holds a part between two plates. Four aluminum spacers set the g
 
    The new diameter is 20.0036 mm, less than the 20.01 mm hole. ✅
 
-6. **Answer and check.** The spacer shortens by 0.033 mm and its diameter grows by 0.0036 mm, so it still slides in the hole with 0.006 mm to spare. Sanity check: the lateral change is about a third of the strain along the spacer, as $\nu = 0.33$ says, and both are small because the stress is far below the yield strength of aluminum. ✅
+6. **Answer and check.** <span data-check="0.033" data-unit="mm" data-label="Shortening of the spacer" data-tol="0.002" /> <span data-check="0.0036" data-unit="mm" data-label="Growth of the diameter" data-tol="0.0003" /> The spacer shortens by 0.033 mm and its diameter grows by 0.0036 mm, so it still slides in the hole with 0.006 mm to spare. Sanity check: the lateral change is about a third of the strain along the spacer, as $\nu = 0.33$ says, and both are small because the stress is far below the yield strength of aluminum. ✅
 
 </Steps>
 
@@ -641,7 +641,7 @@ A steel tie rod holds the two side plates of a CNC router frame at a fixed dista
 
    $$\delta = \frac{8000 \times 400}{346.4 \times 200{,}000} = 0.046 \text{ mm}, \qquad \sigma = \frac{8000}{346.4} = 23.1 \text{ MPa}, \qquad \text{SF} = 15.2$$ ✅
 
-5. **Answer and check.** A 21 mm rod. The stretch limit needs more than four times the area that the strength limit needs. A rod sized only for strength (10 mm) would stretch 0.20 mm, four times the limit. On a machine that must hold a position, check the stretch first. ✅
+5. **Answer and check.** <span data-check="21" data-unit="mm" data-label="Smallest rod diameter" data-tol="0.1" /> A 21 mm rod. The stretch limit needs more than four times the area that the strength limit needs. A rod sized only for strength (10 mm) would stretch 0.20 mm, four times the limit. On a machine that must hold a position, check the stretch first. ✅
 
 </Steps>
 

@@ -921,7 +921,7 @@ A robot arm link is cut from a flat aluminum bar, 40 mm × 10 mm. At its root th
 
    $$\sigma = \frac{60{,}000}{2666.7} = 22.5 \text{ MPa}, \qquad \text{SF} = \frac{270}{22.5} = 12.0$$ ✅
 
-5. **Answer and check.** Flat: 90.0 MPa, SF 3.0. On edge: 22.5 MPa, SF 12.0. The same bar is four times as strong on its edge, because the depth is squared in $S$ and the depth went up four times while the width went down four times. ✅
+5. **Answer and check.** <span data-check="90.0" data-unit="MPa" data-label="Largest stress, bar flat" /> <span data-check="3.0" data-label="Safety factor, bar flat" /> <span data-check="22.5" data-unit="MPa" data-label="Largest stress, bar on edge" /> <span data-check="12.0" data-label="Safety factor, bar on edge" /> Flat: 90.0 MPa, SF 3.0. On edge: 22.5 MPa, SF 12.0. The same bar is four times as strong on its edge, because the depth is squared in $S$ and the depth went up four times while the width went down four times. ✅
 
 </Steps>
 
@@ -966,7 +966,7 @@ The print head of a 3D printer slides on two steel smooth rods. Each rod rests i
 
    $$\sigma = \frac{M}{S} = \frac{1875}{50.3} = 37.3 \text{ MPa}$$ ✅
 
-4. **Answer and check.** The rod carries 37.3 MPa, a safety factor of 6.7. The rod is strong enough. Small rods like this are chosen for how little they bend, not for strength: an 8 mm rod over 300 mm sags enough to show in the print, which the lesson on beam deflection works out. ✅
+4. **Answer and check.** <span data-check="37.3" data-unit="MPa" data-label="Largest bending stress" /> <span data-check="6.7" data-label="Safety factor" /> The rod carries 37.3 MPa, a safety factor of 6.7. The rod is strong enough. Small rods like this are chosen for how little they bend, not for strength: an 8 mm rod over 300 mm sags enough to show in the print, which the lesson on beam deflection works out. ✅
 
 </Steps>
 
@@ -1020,7 +1020,7 @@ A steel bracket sticks out from a machine frame and carries a motor at its end. 
 
    $$S = 1.5 \times 11^3 = 1996.5 \text{ mm}^3, \qquad \sigma = \frac{180{,}000}{1996.5} = 90.2 \text{ MPa}, \qquad \text{SF} = \frac{250}{90.2} = 2.77$$ ✅
 
-6. **Answer and check.** An 11 mm × 33 mm bar, with a safety factor of 2.77. The stress is a hog at the frame: tension on the top face, where the bolt holes should not be placed. ✅
+6. **Answer and check.** <span data-check="11" data-unit="mm" data-label="Width b" data-tol="0.1" /> <span data-check="33" data-unit="mm" data-label="Depth h" data-tol="0.1" /> <span data-check="2.77" data-label="Safety factor" /> An 11 mm × 33 mm bar, with a safety factor of 2.77. The stress is a hog at the frame: tension on the top face, where the bolt holes should not be placed. ✅
 
 </Steps>
 
@@ -1077,7 +1077,7 @@ A cast iron rib under a machine table has a T-shaped section. Cast iron is weak 
 
    The smaller one governs: 938 N·m. ✅
 
-5. **Answer and check.** Put the flange at the bottom, on the tension side. The rib then carries 938 N·m instead of 357 N·m, 2.6 times as much, with the same metal. The rule for a material weak in tension: keep its tension face close to the neutral axis. For steel, equal in tension and compression, the two ways up would carry the same moment. ✅
+5. **Answer and check.** <span data-check="43.5" data-unit="mm" data-label="Neutral axis from the bottom, flange on top" /> <span data-check="388000" data-unit="mm⁴" data-label="Second moment of area" /> <span data-check="357" data-unit="N·m" data-label="Largest moment, flange on top" /> <span data-check="938" data-unit="N·m" data-label="Largest moment, flange at the bottom" /> Put the flange at the bottom, on the tension side. The rib then carries 938 N·m instead of 357 N·m, 2.6 times as much, with the same metal. The rule for a material weak in tension: keep its tension face close to the neutral axis. For steel, equal in tension and compression, the two ways up would carry the same moment. ✅
 
 </Steps>
 

@@ -578,7 +578,7 @@ A standard pneumatic cylinder has an aluminum barrel with a 63 mm bore. Check th
 
    $$\text{SF} = \frac{240}{10.5} = 22.9$$ ✅
 
-5. **Answer and check.** The barrel carries 10.5 MPa around the circle and 5.25 MPa along it, a safety factor of 22.9. Pressure does not size this wall. The barrel is thick so that it stays round and straight for the piston seal, and so that it can carry the end caps, the mounting and knocks in service. ✅
+5. **Answer and check.** <span data-check="10.5" data-unit="MPa" data-label="Hoop stress" /> <span data-check="5.25" data-unit="MPa" data-label="Longitudinal stress" /> <span data-check="22.9" data-label="Safety factor" /> The barrel carries 10.5 MPa around the circle and 5.25 MPa along it, a safety factor of 22.9. Pressure does not size this wall. The barrel is thick so that it stays round and straight for the piston seal, and so that it can carry the end caps, the mounting and knocks in service. ✅
 
 </Steps>
 
@@ -626,7 +626,7 @@ A workshop compressor stores air in a welded steel receiver. The long weld along
 
    $$\text{SF} = \frac{400}{94.1} = 4.25$$ ✅
 
-5. **Answer and check.** Use a 3 mm wall, which gives a safety factor of 4.25 at the weld. Without the weld factor the result would have been 2.4 mm. In practice a receiver also gets a few millimetres more for corrosion inside, where water from the air collects. ✅
+5. **Answer and check.** <span data-check="3" data-unit="mm" data-label="Smallest wall thickness" data-tol="0.1" /> <span data-check="4.25" data-label="Safety factor" /> Use a 3 mm wall, which gives a safety factor of 4.25 at the weld. Without the weld factor the result would have been 2.4 mm. In practice a receiver also gets a few millimetres more for corrosion inside, where water from the air collects. ✅
 
 </Steps>
 
@@ -672,7 +672,7 @@ A test rig needs a small nitrogen tank, 300 mm across inside. Compare the wall a
 
    $$\sigma = \frac{2.0 \times 150}{2 \times 1.5} = 100 \text{ MPa}, \qquad \text{SF} = \frac{350}{100} = 3.5$$ ✅
 
-5. **Answer and check.** The sphere needs 1.29 mm and the cylinder 2.57 mm, twice as much, as the two formulas say. A 1.5 mm sphere has a safety factor of 3.5. A sphere costs more to form, so it pays where pressure or mass matter most. ✅
+5. **Answer and check.** <span data-check="1.29" data-unit="mm" data-label="Smallest wall for the sphere" data-tol="0.02" /> <span data-check="2.57" data-unit="mm" data-label="Smallest wall for the cylinder" /> <span data-check="3.5" data-label="Safety factor of a 1.5 mm sphere wall" /> The sphere needs 1.29 mm and the cylinder 2.57 mm, twice as much, as the two formulas say. A 1.5 mm sphere has a safety factor of 3.5. A sphere costs more to form, so it pays where pressure or mass matter most. ✅
 
 </Steps>
 
@@ -715,7 +715,7 @@ A strain gauge is bonded around the outside of a steel hydraulic cylinder, along
 
    $$p = \frac{\varepsilon_{hoop}\, E\, t}{r\,(1 - \nu/2)} = \frac{250 \times 10^{-6} \times 200{,}000 \times 4}{40 \times 0.85} = 5.88 \text{ MPa}$$ ✅
 
-4. **Answer and check.** The pressure is 5.88 MPa, about 59 bar. Check: at that pressure $\sigma_{hoop} = 5.88 \times 40/4 = 58.8$ MPa and $\sigma_{long} = 29.4$ MPa, so $\varepsilon_{hoop} = (58.8 - 0.3 \times 29.4)/200{,}000 = 250 \times 10^{-6}$, the reading. Forget the Poisson term and you would read 5.00 MPa, 15% low. ✅
+4. **Answer and check.** <span data-check="5.88" data-unit="MPa" data-label="Pressure in the cylinder" /> The pressure is 5.88 MPa, about 59 bar. Check: at that pressure $\sigma_{hoop} = 5.88 \times 40/4 = 58.8$ MPa and $\sigma_{long} = 29.4$ MPa, so $\varepsilon_{hoop} = (58.8 - 0.3 \times 29.4)/200{,}000 = 250 \times 10^{-6}$, the reading. Forget the Poisson term and you would read 5.00 MPa, 15% low. ✅
 
 </Steps>
 

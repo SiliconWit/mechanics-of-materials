@@ -312,7 +312,7 @@ A strain gauge rosette on the base plate of a robot, next to a bolt hole, gives 
 
 6. **Tresca.** With $\sigma_3 = 0$, the largest and smallest principal stresses are 70 and $-30$ MPa, so $\tau_{abs,max} = (70 + 30)/2 = 50$ MPa. Yield is at $\sigma_{yield}/2 = 125$ MPa, so $\text{SF} = 125/50 = 2.5$. ✅
 
-7. **Answer and check.** $\sigma_1 = 70$ MPa at 18.4°, $\sigma_2 = -30$ MPa, $\tau_{max} = 50$ MPa, and a safety factor of 2.8 by von Mises (2.5 by Tresca). The largest normal stress, 70 MPa, is above both $\sigma_x$ and $\sigma_y$: the gauge must be read as a rosette, or the worst stress is missed. ✅
+7. **Answer and check.** <span data-check="70" data-unit="MPa" data-label="sigma1" /> <span data-check="-30" data-unit="MPa" data-label="sigma2" data-tol="0.6" /> <span data-check="18.4" data-unit="deg" data-label="Direction of sigma1" data-tol="0.5" /> <span data-check="50" data-unit="MPa" data-label="Largest in-plane shear stress" /> <span data-check="2.8" data-label="Safety factor by von Mises" /> <span data-check="2.5" data-label="Safety factor by Tresca" /> $\sigma_1 = 70$ MPa at 18.4°, $\sigma_2 = -30$ MPa, $\tau_{max} = 50$ MPa, and a safety factor of 2.8 by von Mises (2.5 by Tresca). The largest normal stress, 70 MPa, is above both $\sigma_x$ and $\sigma_y$: the gauge must be read as a rosette, or the worst stress is missed. ✅
 
 </Steps>
 
@@ -363,7 +363,7 @@ A compressor stores air in a spherical receiver. A pipe bracket is welded to its
 
    $$\text{SF} = \frac{\sigma_{yield}}{\sigma_{\text{eq}}} = \frac{250 \text{ MPa}}{71.0 \text{ MPa}} = 3.52$$ ✅
 
-5. **Answer and check.** $\sigma_1 = 81.25$ MPa, $\sigma_2 = 31.25$ MPa, $\sigma_3 = 0$, and a safety factor of 3.52, above the required 3.0. The von Mises stress, 71.0 MPa, is below $\sigma_1$: the second tension along the wall helps a little, because yield comes from a difference between the stresses. ✅
+5. **Answer and check.** <span data-check="81.25" data-unit="MPa" data-label="sigma1" /> <span data-check="31.25" data-unit="MPa" data-label="sigma2" /> <span data-check="3.52" data-label="Safety factor by von Mises" /> $\sigma_1 = 81.25$ MPa, $\sigma_2 = 31.25$ MPa, $\sigma_3 = 0$, and a safety factor of 3.52, above the required 3.0. The von Mises stress, 71.0 MPa, is below $\sigma_1$: the second tension along the wall helps a little, because yield comes from a difference between the stresses. ✅
 
 </Steps>
 
@@ -422,7 +422,7 @@ A gearbox shaft has a keyway, the slot for the key that locks a gear to the shaf
 
    $$\text{SF} = \frac{415}{267.2} = 1.55$$ ✅
 
-8. **Answer and check.** $\sigma_1 = 228.4$ MPa, $\sigma_2 = -65.4$ MPa, and a safety factor of 1.55. The shaft does not yield, but the margin is small for a part that turns and is loaded again every turn. Without the keyway the safety factor would be $2.5 \times 1.55 = 3.9$: the slot, not the size, is the weak point, so a keyway with rounded corners (a lower $K_t$) is the first fix. ✅
+8. **Answer and check.** <span data-check="228.4" data-unit="MPa" data-label="sigma1" /> <span data-check="-65.4" data-unit="MPa" data-label="sigma2" /> <span data-check="1.55" data-label="Safety factor" /> $\sigma_1 = 228.4$ MPa, $\sigma_2 = -65.4$ MPa, and a safety factor of 1.55. The shaft does not yield, but the margin is small for a part that turns and is loaded again every turn. Without the keyway the safety factor would be $2.5 \times 1.55 = 3.9$: the slot, not the size, is the weak point, so a keyway with rounded corners (a lower $K_t$) is the first fix. ✅
 
 </Steps>
 
@@ -481,7 +481,7 @@ A motor hangs from a bracket held by one bolt. The weight does not act along the
 
    $$\text{SF} = \frac{\sigma_{yield}}{\sigma_{\text{eq}}} = \frac{640}{3126.9} = 0.20$$ ✅
 
-7. **Answer and check.** $\sigma_1 = 3126.9$ MPa with $\sigma_2 = \sigma_3 = 0$, a safety factor of 0.20: the bolt yields at the thread. Bending gives ten times the stress of the direct pull, so a larger bolt is the wrong fix. Change the joint so that the load acts along the centre line of the bolt, or use two bolts with the load between them. ✅
+7. **Answer and check.** <span data-check="3126.9" data-unit="MPa" data-label="sigma1" /> <span data-check="0.20" data-label="Safety factor" data-tol="0.01" /> $\sigma_1 = 3126.9$ MPa with $\sigma_2 = \sigma_3 = 0$, a safety factor of 0.20: the bolt yields at the thread. Bending gives ten times the stress of the direct pull, so a larger bolt is the wrong fix. Change the joint so that the load acts along the centre line of the bolt, or use two bolts with the load between them. ✅
 
 </Steps>
 

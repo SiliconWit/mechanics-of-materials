@@ -523,7 +523,7 @@ A stepper motor turns the lead screw of a CNC axis through a short length of its
 
    $$e = \frac{0.203°}{360°} \times 8 \text{ mm} = 0.0045 \text{ mm} = 4.5 \text{ μm}$$ ✅
 
-5. **Answer and check.** The stress is 18.9 MPa, far below the yield of any shaft steel, the twist is 0.20°, and the axis lags by 4.5 micrometres. A full step of a 200-step motor is 1.8°, so the twist is about a ninth of a step. On a router this does not matter; on a precision stage it is part of the error budget. ✅
+5. **Answer and check.** <span data-check="18.9" data-unit="MPa" data-label="Largest shear stress" /> <span data-check="0.20" data-unit="deg" data-label="Angle of twist" data-tol="0.01" /> <span data-check="4.5" data-unit="μm" data-label="Lag of the axis" /> The stress is 18.9 MPa, far below the yield of any shaft steel, the twist is 0.20°, and the axis lags by 4.5 micrometres. A full step of a 200-step motor is 1.8°, so the twist is about a ninth of a step. On a router this does not matter; on a precision stage it is part of the error budget. ✅
 
 </Steps>
 
@@ -571,7 +571,7 @@ A 3 kW motor at 1450 rpm drives a conveyor through a gearbox that reduces the sp
 
    This is below the 50 MPa allowed. ✅
 
-5. **Answer and check.** The output shaft carries 395 N·m and needs a 35 mm diameter. The motor shaft carries only $395/20 = 19.8$ N·m, which is why the motor shaft is much thinner than the output shaft. Always size a shaft for the torque at its own speed. ✅
+5. **Answer and check.** <span data-check="395" data-unit="N·m" data-label="Torque on the output shaft" /> <span data-check="35" data-unit="mm" data-label="Diameter" data-tol="0.1" /> The output shaft carries 395 N·m and needs a 35 mm diameter. The motor shaft carries only $395/20 = 19.8$ N·m, which is why the motor shaft is much thinner than the output shaft. Always size a shaft for the torque at its own speed. ✅
 
 </Steps>
 
@@ -617,7 +617,7 @@ On a large gantry, one motor drives both sides through a long steel shaft with a
 
    $$\varphi = \frac{6 \times 1.2}{80 \times 10^9 \times 2.30 \times 10^{-8}} = 0.0039 \text{ rad} = 0.224°, \qquad \tau = \frac{16 \times 6}{\pi \times 0.022^3} = 2.9 \text{ MPa}$$ ✅
 
-5. **Answer and check.** A 22 mm shaft twists 0.224°, inside the limit. A 10 mm shaft would be strong enough, but it would twist $0.25° \times (21.4/10)^4 \approx 5°$. The stress in the 22 mm shaft is only 2.9 MPa: on a long shaft that must keep two things in step, stiffness decides, not strength. ✅
+5. **Answer and check.** <span data-check="22" data-unit="mm" data-label="Smallest diameter" data-tol="0.1" /> A 22 mm shaft twists 0.224°, inside the limit. A 10 mm shaft would be strong enough, but it would twist $0.25° \times (21.4/10)^4 \approx 5°$. The stress in the 22 mm shaft is only 2.9 MPa: on a long shaft that must keep two things in step, stiffness decides, not strength. ✅
 
 </Steps>
 
@@ -669,7 +669,7 @@ The wrist of a robot arm turns on a hollow aluminum shaft, so that the cables to
 
    $$\frac{A_{hollow}}{A_{solid}} = \frac{30^2 - 18^2}{28.6^2} = \frac{576}{820} = 0.70$$ ✅
 
-6. **Answer and check.** The hollow shaft carries 26.0 MPa and twists 0.96°. A solid shaft with the same stress would be 28.6 mm in diameter and 42% heavier ($1/0.702 = 1.42$), and it would leave no room for the cables. The metal taken out of the middle was carrying little stress, so the hollow shaft gives up little strength for a large saving in mass. ✅
+6. **Answer and check.** <span data-check="26.0" data-unit="MPa" data-label="Largest shear stress" /> <span data-check="0.96" data-unit="deg" data-label="Angle of twist" data-tol="0.02" /> <span data-check="42" data-unit="%" data-label="How much heavier the solid shaft is" data-tol="1" /> The hollow shaft carries 26.0 MPa and twists 0.96°. A solid shaft with the same stress would be 28.6 mm in diameter and 42% heavier ($1/0.702 = 1.42$), and it would leave no room for the cables. The metal taken out of the middle was carrying little stress, so the hollow shaft gives up little strength for a large saving in mass. ✅
 
 </Steps>
 

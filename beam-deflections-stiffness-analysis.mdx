@@ -940,7 +940,7 @@ A small inspection camera is held at the end of a flat aluminum bracket. If the 
 
    $$\delta = \frac{2 \times 150^3}{3 \times 70{,}000 \times 106.7} = 0.301 \text{ mm}$$ ✅
 
-5. **Answer and check.** The 3 mm bar droops 0.714 mm and fails; a 4 mm bar droops 0.301 mm. One extra millimetre, a third more metal, makes the bracket 2.4 times as stiff, because the thickness is cubed in $I$. ✅
+5. **Answer and check.** <span data-check="0.714" data-unit="mm" data-label="Droop with the 3 mm bar" /> <span data-check="4" data-unit="mm" data-label="Thinnest whole-millimetre bar" data-tol="0.1" /> The 3 mm bar droops 0.714 mm and fails; a 4 mm bar droops 0.301 mm. One extra millimetre, a third more metal, makes the bracket 2.4 times as stiff, because the thickness is cubed in $I$. ✅
 
 </Steps>
 
@@ -993,7 +993,7 @@ The smooth rod of a 3D printer carries the print head at mid-span, and it also c
 
    $$\delta = 0.350 + 0.010 = 0.360 \text{ mm}$$ ✅
 
-6. **Answer and check.** The rod sags 0.36 mm at mid-span, almost two layer heights, while the stress in it is only 37 MPa. The weight of the rod adds only 3%. This is why printers with long spans use 10 or 12 mm rods or a linear rail: a 10 mm rod has 2.4 times the $I$ and sags about 0.15 mm. ✅
+6. **Answer and check.** <span data-check="0.350" data-unit="mm" data-label="Sag from the print head" /> <span data-check="0.010" data-unit="mm" data-label="Sag from the weight of the rod" data-tol="0.002" /> <span data-check="0.36" data-unit="mm" data-label="Total sag" /> The rod sags 0.36 mm at mid-span, almost two layer heights, while the stress in it is only 37 MPa. The weight of the rod adds only 3%. This is why printers with long spans use 10 or 12 mm rods or a linear rail: a 10 mm rod has 2.4 times the $I$ and sags about 0.15 mm. ✅
 
 </Steps>
 
@@ -1044,7 +1044,7 @@ The gantry of a laser cutter is an aluminum beam that rests on a carriage at eac
 
    $$\delta = \frac{120 \times 1200^3}{48 \times 70{,}000 \times 109{,}200} = 0.565 \text{ mm}$$ ✅
 
-5. **Answer and check.** A beam 32 mm high deflects 0.565 mm, inside the 0.6 mm limit. A standard 40 mm high beam would deflect $0.565 \times (32/40)^3 = 0.29$ mm, about half: a little more height buys a lot of stiffness. ✅
+5. **Answer and check.** <span data-check="32" data-unit="mm" data-label="Smallest height h" data-tol="0.1" /> A beam 32 mm high deflects 0.565 mm, inside the 0.6 mm limit. A standard 40 mm high beam would deflect $0.565 \times (32/40)^3 = 0.29$ mm, about half: a little more height buys a lot of stiffness. ✅
 
 </Steps>
 
@@ -1092,7 +1092,7 @@ A steel bar carries a linear guide rail and a cable chain on a pick-and-place ma
 
    This meets the 0.05 mm limit. ✅
 
-4. **Answer and check.** Resting: 0.193 mm, which fails. Clamped: 0.039 mm, which passes, five times stiffer with the same bar. The price: a bar clamped at both ends cannot grow when it warms, so it pushes on the frame, as the gantry rail application above warned. Clamp it only where the temperature stays steady, or choose a deeper bar and keep a sliding end. ✅
+4. **Answer and check.** <span data-check="0.193" data-unit="mm" data-label="Sag with simple supports" /> <span data-check="0.039" data-unit="mm" data-label="Sag with both ends clamped" data-tol="0.002" /> Resting: 0.193 mm, which fails. Clamped: 0.039 mm, which passes, five times stiffer with the same bar. The price: a bar clamped at both ends cannot grow when it warms, so it pushes on the frame, as the gantry rail application above warned. Clamp it only where the temperature stays steady, or choose a deeper bar and keep a sliding end. ✅
 
 </Steps>
 

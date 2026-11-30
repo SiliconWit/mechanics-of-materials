@@ -653,7 +653,7 @@ A belt pulley on a motor shaft pulls the shaft sideways, which bends it, while t
 
 4. **Safety factors.** Von Mises: $350/60.7 = 5.8$. Tresca: $\sqrt{50.9^2 + 4 \times 19.1^2} = 63.7$ MPa, so $350/63.7 = 5.5$. ✅
 
-5. **Answer and check.** $\sigma = 50.9$ MPa, $\tau = 19.1$ MPa, von Mises 60.7 MPa, a safety factor of 5.8 (5.5 by Tresca). The combined stress is larger than either stress alone and smaller than their sum, as the two-walks picture says. A shaft turns, so each point goes from tension to compression every turn: a factor near 5 is a sensible margin against fatigue. ✅
+5. **Answer and check.** <span data-check="50.9" data-unit="MPa" data-label="Bending stress" /> <span data-check="19.1" data-unit="MPa" data-label="Torsional shear stress" /> <span data-check="60.7" data-unit="MPa" data-label="Von Mises stress" /> <span data-check="5.8" data-label="Safety factor by von Mises" /> <span data-check="5.5" data-label="Safety factor by Tresca" /> $\sigma = 50.9$ MPa, $\tau = 19.1$ MPa, von Mises 60.7 MPa, a safety factor of 5.8 (5.5 by Tresca). The combined stress is larger than either stress alone and smaller than their sum, as the two-walks picture says. A shaft turns, so each point goes from tension to compression every turn: a factor near 5 is a sensible margin against fatigue. ✅
 
 </Steps>
 
@@ -704,7 +704,7 @@ A ventilation fan has its impeller on the end of the shaft, 120 mm past the last
 
    $$\sigma = \frac{32 \times 18{,}000}{\pi \times 15^3} = 54.3 \text{ MPa}, \quad \tau = \frac{16 \times 14{,}490}{\pi \times 15^3} = 21.9 \text{ MPa}, \quad \sigma_{vM} = 66.2 \text{ MPa}, \quad \text{SF} = 5.3$$ ✅
 
-6. **Answer and check.** The shaft needs at least 12.4 mm; use 15 mm, with a safety factor of 5.3. Here the bending moment is larger than the torque, so bending decides most of the size. A longer overhang raises $M$ in direct proportion: keep the impeller close to the bearing. ✅
+6. **Answer and check.** <span data-check="18000" data-unit="N·mm" data-label="Bending moment at the bearing" /> <span data-check="14490" data-unit="N·mm" data-label="Torque" /> <span data-check="12.4" data-unit="mm" data-label="Smallest diameter" /> <span data-check="15" data-unit="mm" data-label="Standard size" data-tol="0.1" /> The shaft needs at least 12.4 mm; use 15 mm, with a safety factor of 5.3. Here the bending moment is larger than the torque, so bending decides most of the size. A longer overhang raises $M$ in direct proportion: keep the impeller close to the bearing. ✅
 
 </Steps>
 
@@ -755,7 +755,7 @@ A robot carries a tool on a short side bracket at the end of an aluminum tube. A
 
    $$\sigma_{vM} = \sqrt{40.4^2 + 3 \times 8.1^2} = 42.8 \text{ MPa}, \qquad \text{SF} = \frac{240}{42.8} = 5.6$$ ✅
 
-6. **Answer and check.** At the flange $M = 150$ N·m and $T = 60$ N·m, giving 40.4 MPa and 8.1 MPa, von Mises 42.8 MPa and a safety factor of 5.6. The torsion adds only 6% to the bending stress here, because $\tau$ is small and it counts as $3\tau^2$ under a square root. Move the tool further to the side and that changes quickly. ✅
+6. **Answer and check.** <span data-check="150" data-unit="N·m" data-label="Bending moment at the flange" /> <span data-check="60" data-unit="N·m" data-label="Torque at the flange" /> <span data-check="40.4" data-unit="MPa" data-label="Bending stress" /> <span data-check="8.1" data-unit="MPa" data-label="Shear stress" /> <span data-check="42.8" data-unit="MPa" data-label="Von Mises stress" /> <span data-check="5.6" data-label="Safety factor by von Mises" /> At the flange $M = 150$ N·m and $T = 60$ N·m, giving 40.4 MPa and 8.1 MPa, von Mises 42.8 MPa and a safety factor of 5.6. The torsion adds only 6% to the bending stress here, because $\tau$ is small and it counts as $3\tau^2$ under a square root. Move the tool further to the side and that changes quickly. ✅
 
 </Steps>
 
@@ -806,7 +806,7 @@ An electric press pushes with a ball screw. The screw is squeezed along its leng
 
    $$\text{SF} = \frac{600}{110.5} = 5.4 \quad \text{(Tresca: } \sqrt{93.5^2 + 4 \times 34.0^2} = 115.7 \text{ MPa, SF} = 5.2\text{)}$$ ✅
 
-6. **Answer and check.** 93.5 MPa in compression and 34.0 MPa in shear give 110.5 MPa by von Mises, a safety factor of 5.4. The screw does not yield. A long screw in compression must also be checked for buckling, and the balls and the nut have their own load rating: those, not this stress, usually set the size of a ball screw. ✅
+6. **Answer and check.** <span data-check="93.5" data-unit="MPa" data-label="Axial stress, in compression" /> <span data-check="34.0" data-unit="MPa" data-label="Torsional shear stress" /> <span data-check="110.5" data-unit="MPa" data-label="Von Mises stress" /> <span data-check="5.4" data-label="Safety factor" /> 93.5 MPa in compression and 34.0 MPa in shear give 110.5 MPa by von Mises, a safety factor of 5.4. The screw does not yield. A long screw in compression must also be checked for buckling, and the balls and the nut have their own load rating: those, not this stress, usually set the size of a ball screw. ✅
 
 </Steps>
 

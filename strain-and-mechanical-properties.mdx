@@ -775,7 +775,7 @@ A small hydraulic press has a steel tie rod on each side that holds the top plat
 
    $$\sigma_{mid} = \frac{45{,}000}{2827.4} = 15.92 \text{ MPa}$$ ✅
 
-4. **Answer and check.** The stress is 35.81 MPa at the small end and 15.92 MPa at mid-length, and the rod stretches 0.107 mm. Check the stretch the wrong way, with the mid-length area as if the rod were uniform: $45{,}000 \times 1200/(2827.4 \times 200{,}000) = 0.0955$ mm, 11% too small, as the caution above warns. ✅
+4. **Answer and check.** <span data-check="35.81" data-unit="MPa" data-label="Largest stress" /> <span data-check="0.107" data-unit="mm" data-label="Total stretch" /> <span data-check="15.92" data-unit="MPa" data-label="Stress at mid-length" /> The stress is 35.81 MPa at the small end and 15.92 MPa at mid-length, and the rod stretches 0.107 mm. Check the stretch the wrong way, with the mid-length area as if the rod were uniform: $45{,}000 \times 1200/(2827.4 \times 200{,}000) = 0.0955$ mm, 11% too small, as the caution above warns. ✅
 
 </Steps>
 
@@ -821,7 +821,7 @@ A flat aluminum strap ties the base of a robot to its frame. It is wide at the f
 
    $$\delta = 0.5357 \times 0.6931 = 0.3713 \text{ mm}$$ ✅
 
-4. **Answer and check.** The largest stress is 75.0 MPa at the narrow end, and the strap stretches 0.371 mm. Check with the equivalent uniform width, $b_{eq} = 50/\ln 2 = 72.1$ mm: $\delta = 30{,}000 \times 500/(8 \times 72.1 \times 70{,}000) = 0.371$ mm, the same. ✅
+4. **Answer and check.** <span data-check="75.0" data-unit="MPa" data-label="Largest stress" /> <span data-check="0.371" data-unit="mm" data-label="Total stretch" /> The largest stress is 75.0 MPa at the narrow end, and the strap stretches 0.371 mm. Check with the equivalent uniform width, $b_{eq} = 50/\ln 2 = 72.1$ mm: $\delta = 30{,}000 \times 500/(8 \times 72.1 \times 70{,}000) = 0.371$ mm, the same. ✅
 
 </Steps>
 
@@ -873,7 +873,7 @@ A tapered steel link pulls the tool holder into the spindle of a CNC machine. Th
 
    $$\sigma_{max} = \frac{4 \times 35{,}000}{\pi \times 20^2} = 111.4 \text{ MPa}, \qquad \text{SF} = \frac{530}{111.4} = 4.8$$ ✅
 
-5. **Answer and check.** The small end can be 20 mm. The stretch limit decides the size, and the strength has a safety factor of 4.8 to spare. Rounding $D_2$ up, never down, keeps the stretch inside the limit. ✅
+5. **Answer and check.** <span data-check="20" data-unit="mm" data-label="Smallest diameter D2" data-tol="0.1" /> <span data-check="4.8" data-label="Safety factor at the small end" /> The small end can be 20 mm. The stretch limit decides the size, and the strength has a safety factor of 4.8 to spare. Rounding $D_2$ up, never down, keeps the stretch inside the limit. ✅
 
 </Steps>
 
@@ -917,7 +917,7 @@ A pump at the bottom of a borehole is driven by a long steel rod that hangs from
 
    $$\sigma_{max} = \rho g L = 7850 \times 9.81 \times 12 = 924{,}000 \text{ Pa} = 0.924 \text{ MPa}$$ ✅
 
-3. **Answer and check.** The rod stretches 0.028 mm and the stress at the top is 0.924 MPa. The diameter of the rod is not needed: a thicker rod is heavier, but it also has more area to carry the weight, so the two cancel. The weight alone is no danger. The pump load at the bottom is what sizes this rod. ✅
+3. **Answer and check.** <span data-check="0.028" data-unit="mm" data-label="Stretch under its own weight" data-tol="0.002" /> <span data-check="0.924" data-unit="MPa" data-label="Largest stress" /> The rod stretches 0.028 mm and the stress at the top is 0.924 MPa. The diameter of the rod is not needed: a thicker rod is heavier, but it also has more area to carry the weight, so the two cancel. The weight alone is no danger. The pump load at the bottom is what sizes this rod. ✅
 
 </Steps>
 
@@ -968,7 +968,7 @@ A ventilation fan stands on four bonded rubber mounts like the one in Applicatio
 
    Choose $h = 36$ mm. Then $\delta_{shear} = 0.0414 \times 36 = 1.49$ mm. ✅
 
-5. **Answer and check.** Use a rubber layer 36 mm thick. The strain is 0.041 rad, about 2.4°, a small angle, so $\delta = \gamma h$ holds. The stress, 0.042 MPa, is far below the 1 to 2 MPa at which rubber tears. ✅
+5. **Answer and check.** <span data-check="36" data-unit="mm" data-label="Thickest rubber layer" data-tol="0.1" /> Use a rubber layer 36 mm thick. The strain is 0.041 rad, about 2.4°, a small angle, so $\delta = \gamma h$ holds. The stress, 0.042 MPa, is far below the 1 to 2 MPa at which rubber tears. ✅
 
 </Steps>
 
