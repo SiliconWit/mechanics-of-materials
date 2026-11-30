@@ -509,7 +509,7 @@ The aluminum gantry beam of a CNC router, 40 mm wide and 60 mm deep, carries a l
 </details>
 
 :::tip[Instrument it]
-Bond a strain gauge to each material, close to the bond line on each side. The two strains are almost equal, and the stresses differ by the ratio of the moduli. Read both gauges with an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) and you can [trend the two stresses on siliconwit.io](https://siliconwit.io). If the two strains begin to differ, the bond is failing.
+Bond a strain gauge to each material, close to the bond line on each side. The two strains are almost equal, and the stresses differ by the ratio of the moduli, which is what this lesson calculates. If the two strains begin to differ, the bond between the materials is failing. Any logger can keep the pair; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps both as a record and alerts you when they part.
 :::
 
 ## Summary and Next Steps

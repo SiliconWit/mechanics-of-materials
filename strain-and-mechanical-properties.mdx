@@ -729,7 +729,7 @@ An anti-vibration mount is a layer of rubber (an elastomer) bonded between two m
 3. For a part loaded in shear (a pin, a glued joint, a rubber mount), use the shear modulus $G$, and not $E$.
 
 :::tip[Instrument it]
-You can measure the stiffness that sized the actuator shaft. Fix a dial indicator or an LVDT (a sensor that reads small movements) at the loaded end and read the real stretch under a known load. It is usually larger than the calculated one, because the joints and bearings also give a little. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) that logs the LVDT lets you [trend the measured stiffness on siliconwit.io](https://siliconwit.io) and confirm that the shaft meets its tolerance.
+You can measure the stiffness that sized the actuator shaft. Fix a dial indicator or an LVDT (a sensor that reads small movements) at the loaded end and read the real stretch under a known load from a calibrated weight or a load cell. It is usually larger than the calculated one, because the joints and bearings also give a little. The [axial loading experiments](/education/mechanics-of-materials/axial-loading-experiments/) lesson sets up this test step by step.
 :::
 
 ## Engineering problems

@@ -476,7 +476,7 @@ When two joined materials are heated by the same amount, the one with the higher
 </CardGrid>
 
 :::tip[Instrument it]
-Put a thermocouple on each part and a displacement sensor across the clearance, and you can watch the gap change as the parts heat. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) that reads both lets you [trend the clearance on siliconwit.io](https://siliconwit.io) and show that the part grows freely.
+Put a K-type thermocouple (through a MAX31855 board) on each part and a displacement sensor, such as a dial gauge or an LVDT, across the clearance. As the parts heat, the gap should change by the difference of their free expansions, $\alpha L \Delta T$ for each part. A gap that closes faster than that shows the parts are restrained and stress is building. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps the clearance as a record with an alert before it closes.
 :::
 
 ## Engineering problems

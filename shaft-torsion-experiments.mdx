@@ -69,7 +69,7 @@ flowchart TD
 </FileTree>
 
 :::tip[Instrument it]
-A strain-gauge rosette bonded at 45 degrees to the shaft axis reads the principal strains produced by torsion; from those strains the shear stress and transmitted torque follow directly. An optical or magnetic encoder pair, one at each end of the shaft, measures the actual angle of twist in service. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) sampling both sensors can stream torque and twist data to [siliconwit.io](https://siliconwit.io) and raise an alert before the twist budget is exceeded or the surface shear approaches the fatigue limit.
+A strain gauge rosette bonded at 45 degrees to the shaft axis reads the principal strains produced by torsion, and from them the shear stress and the transmitted torque follow. A pair of AS5600 magnetic encoders, one at each end of the shaft, measures the real angle of twist. Compare both with $\tau = Tr/J$ and $\phi = TL/GJ$ at each load step. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them with an alert before the twist budget or the fatigue limit is reached.
 :::
 
 ---

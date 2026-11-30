@@ -606,7 +606,7 @@ The largest bending stress and the largest shear stress are at different points,
 </details>
 
 :::tip[Instrument it]
-No single strain gauge can read a combined stress, but a rosette can: three gauges on one patch, at 0°, 45° and 90°. Bond it to the shaft surface at the critical section. Its three strains give, through Hooke's law, the normal stress and the shear stress that this lesson combines. Read the three channels with an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) and you can [trend the von Mises stress on siliconwit.io](https://siliconwit.io) and set an alarm well below the yield strength.
+No single strain gauge can read a combined stress, but a rosette can: three gauges on one patch, at 0°, 45° and 90°. Bond it to the shaft surface at the critical section, and bring the three signals off the turning shaft through a slip ring or a small wireless bridge module. The three strains give, through Hooke's law, the normal and shear stresses that this lesson combines into a von Mises stress. Any logger can keep that stress; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps it as a record with an alarm set well below the yield strength.
 :::
 
 ## Engineering problems

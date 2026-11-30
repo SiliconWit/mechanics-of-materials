@@ -488,7 +488,7 @@ The aluminum segment gives 63 percent of the total elongation with 57 percent of
 3. Check each material against its own yield strength. The critical one is not always the one with the highest stress.
 
 :::tip[Instrument it]
-You cannot see how a parallel system shares its load, but you can measure it. Bond a strain gauge (a thin resistor whose resistance changes when it is stretched) to each material; both must read the same strain. That strain times each $EA$ is the force in each material. Read the gauges with an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) and you can [watch the split live on siliconwit.io](https://siliconwit.io). Two readings that differ tell you that the end plates are not seating flat.
+You cannot see how a parallel system shares its load, but you can measure it. Bond a strain gauge (a thin resistor whose resistance changes when it is stretched) to each material along the load direction; both should read the same strain, and that strain times each $EA$ is the force in each material. Two readings that differ tell you the end plates are not seating flat. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps the load split as a record over time.
 :::
 
 ## Engineering problems

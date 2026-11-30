@@ -69,7 +69,7 @@ flowchart TD
 </FileTree>
 
 :::tip[Instrument it]
-You cannot read a thermal stress directly, but you can measure the two quantities that together tell you whether stress is building: the temperature of the member and the gap remaining before contact. Bond a K-type thermocouple (with a MAX31855 breakout) to the member surface and mount a dial gauge or LVDT across the expansion gap. With an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) reading both channels, you can log temperature and displacement in real time and [watch the gap close on siliconwit.io](https://siliconwit.io) before contact stress reaches a dangerous level.
+You cannot read a thermal stress directly, but two quantities together tell you whether stress is building: the temperature of the member and the gap left before contact. Bond a K-type thermocouple (read through a MAX31855 board) to the member surface, and mount a dial gauge or an LVDT across the expansion gap. Log both as the member heats, and compare the gap closure with $\alpha L \Delta T$. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them and alerts as the gap closes, before contact stress builds.
 :::
 
 ---

@@ -773,7 +773,7 @@ The plot rounds its labels to one decimal place: its +0.1 kN·m is the 96 N·m f
 </details>
 
 :::tip[Instrument it]
-You can read the bending moment from a beam in service. Bond a strain gauge to the top or bottom face where the moment is largest: the surface strain times Young's modulus times the section modulus is the bending moment there, and a few gauges along the span give the whole moment diagram. Read them with a quarter-bridge into an HX711 or an instrumentation amplifier and an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/), and you can [watch the live moment on siliconwit.io](https://siliconwit.io) and catch an overload before the beam yields.
+You can read the bending moment from a beam in service. Bond a strain gauge to the top or bottom face where the moment is largest: the surface strain times Young's modulus times the section modulus is the bending moment there, and a few gauges along the span give the whole moment diagram. Read each through a quarter bridge into an HX711 or an instrumentation amplifier, and compare the measured diagram with the one you drew. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps the moment as a record and alerts on an overload before the beam yields.
 :::
 
 ## Engineering problems

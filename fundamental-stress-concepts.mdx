@@ -425,7 +425,7 @@ Normal stress and shear stress are checked separately. A pin that is safe when p
 2. A large safety factor against yield does not cover fatigue or buckling. Parts with a changing load or a slender shape need those checks too.
 
 :::tip[Instrument it]
-You cannot measure stress directly, but you can measure strain. Bond a foil strain gauge (a thin resistor whose resistance changes when it is stretched) to the part along the load direction. Multiply the strain it reads by Young's modulus, and you have the real stress. A quarter-bridge circuit into an HX711 or an instrumentation amplifier, read by an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/), gives a value that you can [trend on siliconwit.io](https://siliconwit.io) and compare with the yield limit.
+You cannot measure stress directly, but you can measure strain. Bond a foil strain gauge (a thin resistor whose resistance changes when it is stretched) to the part along the load direction, away from holes and fillets unless the peak there is what you want. A quarter bridge into an HX711 or an instrumentation amplifier gives the strain, and strain times Young's modulus is the real stress, which you compare with the yield limit. Any logger can keep that stress; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps it as a record, and our engineers can [measure the site for you](/site-survey/).
 :::
 
 ## Engineering problems

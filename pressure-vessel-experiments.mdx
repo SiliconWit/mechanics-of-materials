@@ -68,7 +68,7 @@ flowchart TD
 </FileTree>
 
 :::tip[Instrument it]
-You cannot read a wall stress directly, but two inexpensive sensors together give you everything. A pressure transducer on the inlet reads the internal gauge pressure $p$. A foil strain gauge bonded circumferentially reads the hoop strain; dividing by Young's modulus gives the hoop stress, which should match $pr/t$ from the formula. A second gauge oriented axially should read exactly half the hoop value, confirming the 2:1 prediction experimentally. Wire both gauges into a Wheatstone bridge and have an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) sample the channels continuously. That board can [stream the live stress state](https://siliconwit.io) and trigger an alert well before the von Mises equivalent stress reaches the yield limit.
+You cannot read a wall stress directly, but two inexpensive sensors together give everything. A pressure transducer on the inlet reads the gauge pressure $p$, and two foil strain gauges, one around the circumference and one along the axis, read the hoop and axial strains. Through the two dimensional Hooke's law those strains give the hoop and axial stresses, which should be close to $pr/t$ and $pr/2t$; the strains themselves are not 2 to 1, because of the Poisson effect. A monitor does not replace the safety valve or the inspections the pressure code requires; any logger can keep the readings, and [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them with an alert well below the yield limit.
 :::
 
 ---

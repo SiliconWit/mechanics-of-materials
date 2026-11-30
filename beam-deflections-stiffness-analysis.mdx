@@ -199,7 +199,7 @@ Three rules:
 </Card>
 
 :::tip[Instrument it]
-A calculated deflection is a prediction until you measure it. A dial indicator or an LVDT (a sensor that turns a small movement into a voltage) reads the deflection directly; a foil strain gauge on the surface, read through an HX711 or an instrumentation amplifier, gives the strain and so the stress there. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) reads the gauge and [logs it](https://siliconwit.io), so you can confirm that the beam behaves as the theory says before you trust it under load.
+A calculated deflection is a prediction until you measure it. A dial indicator or an LVDT (a sensor that turns a small movement into a voltage) under the point of largest deflection reads it directly, and a foil strain gauge on the surface, read through an HX711, gives the strain and so the stress there. Load the beam in steps and plot measured against calculated deflection: a steeper measured line usually means the supports are less stiff than you assumed. The [beam analysis experiments](/education/mechanics-of-materials/beam-analysis-experiments/) lesson sets up exactly this test.
 :::
 
 ## Application 1: PCB sagging in rack (electronics)
@@ -885,7 +885,7 @@ A CNC (computer numerical control) router or laser cutter moves its tool on a ga
 </details>
 
 :::tip[Instrument it]
-On a machine like this CNC gantry, deflection is not checked once: it sets the tolerance you can hold on every cut. Mount a dial gauge or, better, a displacement probe that does not touch the rail (capacitive or eddy-current) and watch the rail deflect under a real cutting load. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) reads the probe and [streams](/education/iot-systems/) it to a [live trend](https://siliconwit.io), so you can compare the sag with the feed rate and the depth of cut and choose the settings that hold your tolerance.
+On a machine like this CNC gantry, deflection sets the tolerance you can hold on every cut. Mount a non-contact displacement probe (a capacitive or eddy-current probe, or a dial gauge for a first test) on the frame under the rail at midspan, and watch the rail deflect under a real cutting load. Compare the sag with the feed rate and depth of cut, and choose the settings that hold your tolerance. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them as a record that shows the frame loosening over months.
 :::
 
 ## Engineering problems

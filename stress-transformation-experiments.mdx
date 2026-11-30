@@ -66,7 +66,7 @@ Each experiment is one short sitting: set the stress state in the simulator, pre
 </FileTree>
 
 :::tip[Instrument it]
-You cannot read a stress directly, but a strain gauge rosette bonded to the free surface at the critical point reads the strain that goes with it. A rectangular 0/45/90 rosette gives three surface strains, and from them the principal strains, their direction and, through Hooke's law, the principal stresses. Wire each gauge into a Wheatstone bridge with an instrumentation amplifier, and let an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) sample the three channels. On a running machine that board can [log the principal stress and its direction](/education/iot-systems/) and [warn when either moves toward the yield limit](https://siliconwit.io).
+You cannot read a stress directly, but a strain gauge rosette bonded to the free surface at the critical point reads the strain that goes with it. A rectangular 0/45/90 rosette gives three surface strains, and from them the principal strains, their direction and, through Hooke's law, the principal stresses, which you plot as Mohr's circle. Wire each gauge into its own bridge with an instrumentation amplifier and sample the three channels together. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps the principal stress and its direction as a record with an alert as it moves toward yield.
 :::
 
 ---

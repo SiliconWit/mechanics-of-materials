@@ -474,7 +474,7 @@ Material near the centre of a solid shaft adds almost nothing to $J$, because it
 </CardGrid>
 
 :::tip[Instrument it]
-A strain gauge bridge bonded at 45 degrees to the shaft axis reads the strain from torsion, and the torque follows from it. Two encoders, one at each end of the shaft, read the real twist. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) that reads both can [stream torque and twist data to siliconwit.io](https://siliconwit.io) and show when a shaft twists beyond its limit.
+A strain gauge bridge bonded at 45 degrees to the shaft axis (a torque pattern gauge such as a TML FCA series) reads the strain from torsion, and the torque follows from it. Two encoders, one at each end of the shaft, read the real twist, which you compare with $TL/GJ$. On a turning shaft the bridge signal comes off through a slip ring or a small wireless bridge module. Any logger can keep the torque and twist; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them as a record and alerts when the twist passes your limit.
 :::
 
 ## Engineering problems

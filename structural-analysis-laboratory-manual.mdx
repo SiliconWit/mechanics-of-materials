@@ -371,7 +371,7 @@ In the sketch, horizontal is the Y-axis and vertical is the Z-axis. The Pad tool
 </div>
 
 :::tip[Instrument it]
-On the real arm you would measure the bending stress: a foil strain gauge at the section of largest moment, read through an HX711 or an instrumentation amplifier, gives the strain, and strain times Young's modulus is the stress. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) reads the gauge and [logs the readings](https://siliconwit.io).
+On the real arm you would measure the bending stress your model predicts. Bond a foil strain gauge at the section of largest moment on the tension face, read it through an HX711 or an instrumentation amplifier, and multiply the strain by Young's modulus. Compare that stress with the FreeCAD result at the same point and load; a large gap usually points to a support condition the model got wrong. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them as a record if the arm stays in service.
 :::
 
 ### Design question

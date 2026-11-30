@@ -523,7 +523,7 @@ The strains are small, a fifth of a millimetre on an 800 mm diameter, but they o
 </CardGrid>
 
 :::tip[Instrument it]
-A pressure sensor reads the internal pressure, and a strain gauge bonded around the circle reads the hoop strain. A second gauge along the length reads the longitudinal strain. On the steam drum above the two strains are $2.66 \times 10^{-4}$ and $6.25 \times 10^{-5}$, a ratio of about 4 to 1, not 2 to 1: the stresses are 2 to 1, and the Poisson effect changes the ratio of the strains. Read both gauges with an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) and [stream the readings to siliconwit.io](https://siliconwit.io) to compare them with your calculation. A monitor does not replace the safety valve or the inspections that the code requires.
+A pressure transducer reads the internal pressure, a strain gauge bonded around the circumference reads the hoop strain, and a second gauge along the length reads the longitudinal strain. On the steam drum above the two strains are $2.66 \times 10^{-4}$ and $6.25 \times 10^{-5}$, a ratio of about 4 to 1, not 2 to 1: the stresses are 2 to 1, and the Poisson effect changes the ratio of the strains. A monitor does not replace the safety valve or the inspections that the pressure code requires. Any logger can compare the strains with your calculation; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them as a record, and our engineers can [measure the site for you](/site-survey/).
 :::
 
 ## Engineering problems

@@ -870,7 +870,7 @@ The largest stress is $\sigma_{max} = M/S$, with $M$ in N·mm and $S = 88{,}000\
 ---
 
 :::tip[Instrument it]
-You cannot see bending stress, but you can measure the strain that comes with it. Bond a foil strain gauge to the extreme fibre on the tension face, where the moment is largest; the strain times Young's modulus is the bending stress you calculated from $Mc/I$. A quarter-bridge read by an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) gives a measured value that you can [trend on siliconwit.io](https://siliconwit.io) and compare with the allowable stress before the part bends permanently.
+You cannot see bending stress, but you can measure the strain that comes with it. Bond a foil strain gauge (a 120 ohm gauge such as a TML FLA-3) to the extreme fibre on the tension face where the moment is largest, wire it as a quarter bridge into an HX711, and the strain times Young's modulus is the stress you calculated from $Mc/I$. Compare that value with the allowable stress under the heaviest real load, not the design load. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them with an alert well before the part reaches yield.
 :::
 
 ## Engineering problems

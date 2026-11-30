@@ -69,7 +69,7 @@ flowchart TD
 </FileTree>
 
 :::tip[Instrument it]
-You cannot read bending stress directly, but you can read the surface strain on the tension face and convert. Bond a uniaxial foil strain gauge (for example an HBM LY series or a Micro-Measurements CEA series) to the bottom face of the beam at the section of maximum moment, where the longitudinal strain is largest. Wire it into a Wheatstone quarter-bridge, amplify with an HX711-class bridge ADC or an INA128, and have an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) sample it. Multiply the measured strain by E to get bending stress and compare it to $\sigma = M \cdot c/I$. For deflection, a dial gauge, an LVDT, or a simple IR distance sensor mounted under the beam midspan gives $\delta$ directly. A connected board can [log both quantities against load in real time](https://siliconwit.io) and flag when either exceeds a set limit.
+You cannot read bending stress directly, but you can read the surface strain on the tension face and convert it. Bond a uniaxial foil strain gauge (an HBM LY series or a Micro-Measurements CEA series) to the bottom face at the section of largest moment, wire it as a quarter bridge into an HX711 or an INA128, and compare strain times $E$ with $\sigma = M c/I$. For deflection, a dial gauge or an LVDT under midspan gives $\delta$ directly. Any logger can plot both against load; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them as a record with an alert when either passes your limit.
 :::
 
 ---

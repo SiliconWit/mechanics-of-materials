@@ -69,7 +69,7 @@ flowchart TD
 </FileTree>
 
 :::tip[Instrument it]
-You cannot read stress or elongation directly, but you can read both with inexpensive sensors bonded or clamped to the member. A resistance strain gauge (for example a TML FLA-series or a Vishay CEA-series) bonded to the surface reads axial strain; multiply by $E$ to get stress. An LVDT or a digital indicator measures total elongation of the gauge length. For a compound bar you need one gauge per member to capture the individual strains and confirm the load split. Wire each gauge into a Wheatstone bridge, amplify with an HX711-class bridge ADC or an INA122 instrumentation amplifier, and stream the readings from an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/). On a loaded frame or fixture that board can [log the individual member stresses in real time](https://siliconwit.io) and flag when either member's stress approaches its yield limit.
+You cannot read stress or elongation directly, but inexpensive sensors bonded or clamped to the member read both. Bond a foil strain gauge (a TML FLA series or a Micro-Measurements CEA series) along the axis of each member, read it through a Wheatstone bridge into an HX711 or an INA122, and multiply the strain by $E$ for the stress; a dial indicator or LVDT across the gauge length gives the total elongation. In a compound bar, one gauge per member shows how the load really splits, and a split that changes over time shows a joint slipping. Any logger can keep the readings; [siliconwit.io](https://siliconwit.io), our monitoring service, keeps them against load with an alert as a member nears its limit.
 :::
 
 ---
