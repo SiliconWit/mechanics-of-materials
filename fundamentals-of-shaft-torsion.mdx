@@ -477,6 +477,204 @@ Material near the centre of a solid shaft adds almost nothing to $J$, because it
 A strain gauge bridge bonded at 45 degrees to the shaft axis reads the strain from torsion, and the torque follows from it. Two encoders, one at each end of the shaft, read the real twist. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) that reads both can [stream torque and twist data to siliconwit.io](https://siliconwit.io) and show when a shaft twists beyond its limit.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Stepper motor shaft on a lead screw
+
+A stepper motor turns the lead screw of a CNC axis through a short length of its own shaft. When the axis accelerates, the shaft carries the full torque of the motor and twists a little, so the screw lags behind the motor.
+
+```text
+  stepper motor     shaft, d = 8 mm          lead screw, lead 8 mm
+  ┌───────────┐                       ┌───────────────────────────────
+  │           ├───────────────────────┤ ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱
+  │           │   T = 1.9 N·m         │
+  │           ├───────────────────────┤ ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱
+  └───────────┘◄──── L = 60 mm ──────►└───────────────────────────────
+```
+
+**Given:**
+- Steel shaft: diameter $d = 8$ mm $= 0.008$ m, length $L = 60$ mm $= 0.06$ m, $G = 80$ GPa
+- Torque: $T = 1.9$ N·m
+- The lead screw moves the axis 8 mm for each turn
+
+**Find:** the largest shear stress in the shaft, the angle of twist, and how far the axis lags because of the twist.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Polar second moment of area:**
+
+   $$J = \frac{\pi d^4}{32} = \frac{\pi \times 0.008^4}{32} = 4.02 \times 10^{-10} \text{ m}^4$$ ✅
+
+2. **Largest shear stress**, at the surface, $r = 0.004$ m:
+
+   $$\tau = \frac{T r}{J} = \frac{1.9 \times 0.004}{4.02 \times 10^{-10}} = 18.9 \times 10^6 \text{ Pa} = 18.9 \text{ MPa}$$ ✅
+
+3. **Angle of twist:**
+
+   $$\varphi = \frac{T L}{G J} = \frac{1.9 \times 0.06}{80 \times 10^9 \times 4.02 \times 10^{-10}} = 0.00354 \text{ rad} = 0.203°$$ ✅
+
+4. **Lag of the axis.** One turn is 360° and moves the axis 8 mm, so
+
+   $$e = \frac{0.203°}{360°} \times 8 \text{ mm} = 0.0045 \text{ mm} = 4.5 \text{ μm}$$ ✅
+
+5. **Answer and check.** The stress is 18.9 MPa, far below the yield of any shaft steel, the twist is 0.20°, and the axis lags by 4.5 micrometres. A full step of a 200-step motor is 1.8°, so the twist is about a ninth of a step. On a router this does not matter; on a precision stage it is part of the error budget. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Output shaft of a conveyor gearbox
+
+A 3 kW motor at 1450 rpm drives a conveyor through a gearbox that reduces the speed 20 times. Losses in the gearbox are small and are ignored here. Size the solid steel output shaft.
+
+```text
+  ┌─────────┐        ┌──────────┐
+  │  motor  ├────────┤ gearbox  ├══════════════► to the conveyor drum
+  │  3 kW   │        │  20 : 1  │  output shaft, d = ?
+  └─────────┘        └──────────┘
+   1450 rpm                        72.5 rpm
+```
+
+**Given:**
+- Motor: $P = 3$ kW $= 3000$ W at 1450 rpm
+- Gearbox ratio: 20 : 1, so the output turns at $1450/20 = 72.5$ rpm
+- Allowed shear stress in the shaft: $\tau_{allow} = 50$ MPa
+
+**Find:** the torque on the output shaft and the smallest whole-millimetre diameter, rounded up to the next 5 mm.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Angular speed of the output:**
+
+   $$\omega = \frac{2\pi n}{60} = \frac{2\pi \times 72.5}{60} = 7.59 \text{ rad/s}$$ ✅
+
+2. **Output torque.** The power passes through the gearbox, and the speed falls 20 times, so the torque rises 20 times:
+
+   $$T = \frac{P}{\omega} = \frac{3000}{7.59} = 395 \text{ N·m}$$ ✅
+
+3. **Diameter from the stress.** For a solid shaft $\tau = Tr/J = 16T/(\pi d^3)$, so
+
+   $$d = \sqrt[3]{\frac{16 T}{\pi \tau_{allow}}} = \sqrt[3]{\frac{16 \times 395}{\pi \times 50 \times 10^6}} = 0.0343 \text{ m} = 34.3 \text{ mm}$$ ✅
+
+4. **Choose and check.** Use $d = 35$ mm:
+
+   $$\tau = \frac{16 \times 395}{\pi \times 0.035^3} = 46.9 \text{ MPa}$$
+
+   This is below the 50 MPa allowed. ✅
+
+5. **Answer and check.** The output shaft carries 395 N·m and needs a 35 mm diameter. The motor shaft carries only $395/20 = 19.8$ N·m, which is why the motor shaft is much thinner than the output shaft. Always size a shaft for the torque at its own speed. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Long shaft that keeps two belts in step
+
+On a large gantry, one motor drives both sides through a long steel shaft with a belt pulley at each end. If the shaft twists too much, one side of the gantry runs behind the other and the gantry goes out of square. The twist must stay below 0.25°.
+
+```text
+   motor    pulley A                              pulley B
+  ┌─────┐      ┃                                     ┃
+  │     ├══════╋═════════════════════════════════════╋═══
+  └─────┘      ┃                                     ┃
+               ◄─────────────── L = 1.2 m ──────────►
+          T = 6 N·m passes along the shaft to pulley B
+```
+
+**Given:**
+- Steel shaft: $G = 80$ GPa, length $L = 1.2$ m
+- Torque carried to the far pulley: $T = 6$ N·m
+- Allowed shear stress: $\tau_{allow} = 40$ MPa
+- Largest allowed twist: $\varphi_{max} = 0.25° = 0.004363$ rad
+
+**Find:** the smallest whole-millimetre diameter that meets both limits, and which limit decides it.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Diameter from the stress:**
+
+   $$d = \sqrt[3]{\frac{16 T}{\pi \tau_{allow}}} = \sqrt[3]{\frac{16 \times 6}{\pi \times 40 \times 10^6}} = 0.0091 \text{ m} = 9.1 \text{ mm}$$ ✅
+
+2. **Diameter from the twist.** With $J = \pi d^4/32$, the twist formula $\varphi = TL/(GJ)$ gives
+
+   $$d = \sqrt[4]{\frac{32 T L}{\pi G \varphi_{max}}} = \sqrt[4]{\frac{32 \times 6 \times 1.2}{\pi \times 80 \times 10^9 \times 0.004363}} = 0.0214 \text{ m} = 21.4 \text{ mm}$$ ✅
+
+3. **Choose the shaft.** The twist needs the larger diameter, so it decides: use $d = 22$ mm. ✅
+
+4. **Check with 22 mm.** $J = \pi \times 0.022^4/32 = 2.30 \times 10^{-8}$ m⁴:
+
+   $$\varphi = \frac{6 \times 1.2}{80 \times 10^9 \times 2.30 \times 10^{-8}} = 0.0039 \text{ rad} = 0.224°, \qquad \tau = \frac{16 \times 6}{\pi \times 0.022^3} = 2.9 \text{ MPa}$$ ✅
+
+5. **Answer and check.** A 22 mm shaft twists 0.224°, inside the limit. A 10 mm shaft would be strong enough, but it would twist $0.25° \times (21.4/10)^4 \approx 5°$. The stress in the 22 mm shaft is only 2.9 MPa: on a long shaft that must keep two things in step, stiffness decides, not strength. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Hollow wrist shaft of a robot
+
+The wrist of a robot arm turns on a hollow aluminum shaft, so that the cables to the gripper can pass through the middle. The cables need a bore of 18 mm.
+
+```text
+          ┌──────────────────────────┐   ▲
+          │        aluminum          │   │
+          ├──────────────────────────┤   │
+  T ⟳     │   bore 18 mm for cables  │   30 mm outer diameter
+          ├──────────────────────────┤   │
+          │        aluminum          │   │
+          └──────────────────────────┘   ▼
+          ◄──────── L = 250 mm ──────►
+```
+
+**Given:**
+- Aluminum shaft: outer diameter $d_o = 30$ mm, inner diameter $d_i = 18$ mm, length $L = 250$ mm, $G = 26$ GPa
+- Torque: $T = 120$ N·m
+
+**Find:** the largest shear stress, the angle of twist, and how much heavier a solid shaft with the same largest stress would be.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Polar second moment of the hollow section:**
+
+   $$J = \frac{\pi (d_o^4 - d_i^4)}{32} = \frac{\pi (0.030^4 - 0.018^4)}{32} = 6.92 \times 10^{-8} \text{ m}^4$$ ✅
+
+2. **Largest shear stress**, at the outer surface, $r = 0.015$ m:
+
+   $$\tau = \frac{T r}{J} = \frac{120 \times 0.015}{6.92 \times 10^{-8}} = 26.0 \text{ MPa}$$ ✅
+
+3. **Angle of twist:**
+
+   $$\varphi = \frac{T L}{G J} = \frac{120 \times 0.25}{26 \times 10^9 \times 6.92 \times 10^{-8}} = 0.0167 \text{ rad} = 0.96°$$ ✅
+
+4. **Solid shaft with the same stress:**
+
+   $$d = \sqrt[3]{\frac{16 T}{\pi \tau}} = \sqrt[3]{\frac{16 \times 120}{\pi \times 26.0 \times 10^6}} = 0.0286 \text{ m} = 28.6 \text{ mm}$$ ✅
+
+5. **Compare the masses.** For the same length and material, mass follows the area:
+
+   $$\frac{A_{hollow}}{A_{solid}} = \frac{30^2 - 18^2}{28.6^2} = \frac{576}{820} = 0.70$$ ✅
+
+6. **Answer and check.** The hollow shaft carries 26.0 MPa and twists 0.96°. A solid shaft with the same stress would be 28.6 mm in diameter and 42% heavier ($1/0.702 = 1.42$), and it would leave no room for the cables. The metal taken out of the middle was carrying little stress, so the hollow shaft gives up little strength for a large saving in mass. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and Next Steps
 
 <InArticleAd />

@@ -888,6 +888,216 @@ A CNC (computer numerical control) router or laser cutter moves its tool on a ga
 On a machine like this CNC gantry, deflection is not checked once: it sets the tolerance you can hold on every cut. Mount a dial gauge or, better, a displacement probe that does not touch the rail (capacitive or eddy-current) and watch the rail deflect under a real cutting load. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) reads the probe and [streams](/education/iot-systems/) it to a [live trend](https://siliconwit.io), so you can compare the sag with the feed rate and the depth of cut and choose the settings that hold your tolerance.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Camera bracket on a production line
+
+A small inspection camera is held at the end of a flat aluminum bracket. If the bracket droops more than 0.5 mm, the camera no longer sees the part where the software expects it.
+
+```text
+  ┃                                     2 N camera
+  ┃                                         │
+  ┃                                         ▼
+  ┃┌────────────────────────────────────────┐   ▲
+  ┃└────────────────────────────────────────┘   ▼ t = 3 mm
+  ┃◄──────────────── L = 150 mm ───────────►│
+ frame               flat bar, 20 mm wide
+```
+
+**Given:**
+- Aluminum, $E = 70$ GPa $= 70{,}000$ MPa
+- Flat bar: 20 mm wide, $t = 3$ mm thick, lying flat; length $L = 150$ mm, fixed at the frame
+- Camera at the free end: $P = 2$ N; the weight of the bracket is ignored
+- Largest allowed droop: 0.5 mm
+
+**Find:** the droop at the camera, and the thinnest whole-millimetre bar that meets the limit.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Second moment of area** of the flat bar:
+
+   $$I = \frac{b t^3}{12} = \frac{20 \times 3^3}{12} = 45 \text{ mm}^4$$ ✅
+
+2. **Droop at the free end**, cantilever with a tip load, in N and mm:
+
+   $$\delta = \frac{P L^3}{3 E I} = \frac{2 \times 150^3}{3 \times 70{,}000 \times 45} = 0.714 \text{ mm}$$
+
+   This is more than the 0.5 mm allowed. ✅
+
+3. **Thickness needed.** The droop goes with $1/I$, and $I$ goes with $t^3$, so
+
+   $$t \geq 3 \times \left(\frac{0.714}{0.5}\right)^{1/3} = 3.38 \text{ mm}$$
+
+   Choose $t = 4$ mm. ✅
+
+4. **Check the 4 mm bar.** $I = 20 \times 4^3/12 = 106.7$ mm⁴:
+
+   $$\delta = \frac{2 \times 150^3}{3 \times 70{,}000 \times 106.7} = 0.301 \text{ mm}$$ ✅
+
+5. **Answer and check.** The 3 mm bar droops 0.714 mm and fails; a 4 mm bar droops 0.301 mm. One extra millimetre, a third more metal, makes the bracket 2.4 times as stiff, because the thickness is cubed in $I$. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Sag of a 3D printer smooth rod
+
+The smooth rod of a 3D printer carries the print head at mid-span, and it also carries its own weight. How far does it sag? A sag near the layer height of 0.2 mm shows in the print.
+
+```text
+                       P = 25 N
+                          │
+                          ▼
+  ┌────────────────────────────────────────────┐
+  └────────────────────────────────────────────┘
+  ▲   own weight w along the whole rod         ▲
+  end block                            end block
+  │◄──────────────── L = 300 mm ──────────────►│
+```
+
+**Given:**
+- Steel rod, diameter $d = 8$ mm, $E = 200$ GPa $= 200{,}000$ MPa, density 7850 kg/m³
+- Span: $L = 300$ mm, simply supported
+- Load at mid-span: $P = 25$ N
+
+**Find:** the sag at mid-span from the load and from the weight of the rod, and the total.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Second moment of area** of the round rod:
+
+   $$I = \frac{\pi d^4}{64} = \frac{\pi \times 8^4}{64} = 201.1 \text{ mm}^4$$ ✅
+
+2. **Weight of the rod per unit length.** Area $50.3$ mm² $= 5.03 \times 10^{-5}$ m²:
+
+   $$w = 7850 \times 9.81 \times 5.03 \times 10^{-5} = 3.87 \text{ N/m} = 0.00387 \text{ N/mm}$$ ✅
+
+3. **Sag from the print head:**
+
+   $$\delta_P = \frac{P L^3}{48 E I} = \frac{25 \times 300^3}{48 \times 200{,}000 \times 201.1} = 0.350 \text{ mm}$$ ✅
+
+4. **Sag from the weight of the rod:**
+
+   $$\delta_w = \frac{5 w L^4}{384 E I} = \frac{5 \times 0.00387 \times 300^4}{384 \times 200{,}000 \times 201.1} = 0.010 \text{ mm}$$ ✅
+
+5. **Total, by superposition:**
+
+   $$\delta = 0.350 + 0.010 = 0.360 \text{ mm}$$ ✅
+
+6. **Answer and check.** The rod sags 0.36 mm at mid-span, almost two layer heights, while the stress in it is only 37 MPa. The weight of the rod adds only 3%. This is why printers with long spans use 10 or 12 mm rods or a linear rail: a 10 mm rod has 2.4 times the $I$ and sags about 0.15 mm. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Height of a laser cutter gantry beam
+
+The gantry of a laser cutter is an aluminum beam that rests on a carriage at each end. The laser head, at mid-span in the worst case, must not move down more than $L/2000$.
+
+```text
+                        P = 120 N laser head
+                              │
+                              ▼
+  ┌──────────────────────────────────────────────────┐  ▲
+  │            aluminum beam, 40 mm wide             │  h = ?
+  └──────────────────────────────────────────────────┘  ▼
+  ▲                                                  ▲
+  carriage                                    carriage
+  │◄─────────────────── L = 1200 mm ────────────────►│
+```
+
+**Given:**
+- Aluminum, $E = 70$ GPa $= 70{,}000$ MPa
+- Rectangular section, width $b = 40$ mm, height $h$ to be found
+- Span: $L = 1200$ mm, simply supported; load $P = 120$ N at mid-span
+- Largest allowed deflection: $L/2000$
+
+**Find:** the smallest whole-millimetre height $h$.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Allowed deflection:** $\delta_{allow} = 1200/2000 = 0.6$ mm. ✅
+
+2. **Second moment of area needed.** From $\delta = PL^3/(48EI)$:
+
+   $$I \geq \frac{P L^3}{48 E \delta_{allow}} = \frac{120 \times 1200^3}{48 \times 70{,}000 \times 0.6} = 102{,}900 \text{ mm}^4$$ ✅
+
+3. **Height.** For a rectangle $I = b h^3/12$, so
+
+   $$h \geq \sqrt[3]{\frac{12 I}{b}} = \sqrt[3]{\frac{12 \times 102{,}900}{40}} = 31.4 \text{ mm}$$
+
+   Choose $h = 32$ mm. ✅
+
+4. **Check with $h = 32$ mm.** $I = 40 \times 32^3/12 = 109{,}200$ mm⁴:
+
+   $$\delta = \frac{120 \times 1200^3}{48 \times 70{,}000 \times 109{,}200} = 0.565 \text{ mm}$$ ✅
+
+5. **Answer and check.** A beam 32 mm high deflects 0.565 mm, inside the 0.6 mm limit. A standard 40 mm high beam would deflect $0.565 \times (32/40)^3 = 0.29$ mm, about half: a little more height buys a lot of stiffness. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Clamp both ends, or rest them?
+
+A steel bar carries a linear guide rail and a cable chain on a pick-and-place machine, a load spread evenly along it. The guide maker asks for a sag of no more than 0.05 mm. Compare a bar that rests on its two end supports with one clamped at both ends.
+
+```text
+     w = 200 N/m along the whole bar
+   ▼   ▼   ▼   ▼   ▼   ▼   ▼   ▼   ▼   ▼
+  ┌───────────────────────────────────────┐
+  └───────────────────────────────────────┘
+  ◄────────────── L = 1.0 m ─────────────►
+  steel bar, 30 mm × 30 mm section
+```
+
+**Given:**
+- Steel bar, 30 mm × 30 mm, $E = 200$ GPa $= 200{,}000$ MPa
+- Span: $L = 1000$ mm
+- Even load: $w = 200$ N/m $= 0.2$ N/mm
+- Largest allowed sag: 0.05 mm
+
+**Find:** the sag with simple supports and with both ends clamped, and which one meets the limit.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Second moment of area:**
+
+   $$I = \frac{30 \times 30^3}{12} = 67{,}500 \text{ mm}^4$$ ✅
+
+2. **Simply supported:**
+
+   $$\delta = \frac{5 w L^4}{384 E I} = \frac{5 \times 0.2 \times 1000^4}{384 \times 200{,}000 \times 67{,}500} = 0.193 \text{ mm}$$
+
+   This is almost four times the limit. ✅
+
+3. **Clamped at both ends:**
+
+   $$\delta = \frac{w L^4}{384 E I} = \frac{0.2 \times 1000^4}{384 \times 200{,}000 \times 67{,}500} = 0.039 \text{ mm}$$
+
+   This meets the 0.05 mm limit. ✅
+
+4. **Answer and check.** Resting: 0.193 mm, which fails. Clamped: 0.039 mm, which passes, five times stiffer with the same bar. The price: a bar clamped at both ends cannot grow when it warms, so it pushes on the frame, as the gantry rail application above warned. Clamp it only where the temperature stays steady, or choose a deeper bar and keep a sliding end. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and next steps
 
 <InArticleAd />

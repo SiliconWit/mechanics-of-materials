@@ -515,30 +515,9 @@ An aluminum tie plate ($E = 70$ GPa) of constant thickness $t = 10$ mm tapers in
 
 </details>
 
-### Practice: Four variations to work yourself
+### Practice on your own
 
-<details>
-<summary>**Click to reveal the practice problems and their answers**</summary>
-
-Work each one with the four-step recipe, then compare with the answers.
-
-1. **Circular taper.** A steel bar ($E = 200$ GPa) tapers from $D_1 = 80$ mm to $D_2 = 40$ mm over $L = 1{,}200$ mm under $W = 45$ kN. Find the maximum stress, the total extension, and the stress at mid-length.
-
-   *Answers:* $\sigma_{max} = 4(45{,}000)/(\pi \times 40^2) = 35.81$ MPa at the small end; $\delta = 4(45{,}000)(1{,}200)/(\pi \times 200{,}000 \times 80 \times 40) = 0.1074$ mm; $d_{mid} = 60$ mm so $\sigma_{mid} = 45{,}000/2{,}827.4 = 15.92$ MPa. ✅
-
-2. **Flat taper.** An aluminum plate ($E = 70$ GPa), thickness 8 mm, tapers from 100 mm to 50 mm wide over 500 mm under 30 kN. Find the maximum stress and the extension.
-
-   *Answers:* $\sigma_{max} = 30{,}000/(8 \times 50) = 75.0$ MPa; $\delta = \dfrac{30{,}000 \times 500}{70{,}000 \times 8 \times 50}\ln 2 = 0.5357 \times 0.6931 = 0.3713$ mm. ✅
-
-3. **Design (inverse) problem.** A steel taper ($E = 200$ GPa) has $D_1 = 60$ mm, $L = 800$ mm, and carries $W = 35$ kN. The extension must not exceed 0.15 mm. What is the smallest permissible $D_2$, and what is the resulting maximum stress?
-
-   *Answers:* rearranging, $D_2 \geq \dfrac{4WL}{\pi E D_1 \delta_{allow}} = \dfrac{4(35{,}000)(800)}{\pi (200{,}000)(60)(0.15)} = 19.81$ mm, so use 20 mm. Then $\delta = 0.1485$ mm ✅ and $\sigma_{max} = 4(35{,}000)/(\pi \times 400) = 111.4$ MPa, a safety factor of 4.8 against a 530 MPa yield. ✅
-
-4. **Self-weight.** A uniform steel bar hangs vertically from its top end, $L = 12$ m, $\rho = 7{,}850$ kg/m³, $E = 200$ GPa, carrying no other load. Find the extension and the maximum stress.
-
-   *Answers:* $\delta = \rho g L^2/(2E) = (7{,}850)(9.81)(144)/(2 \times 200 \times 10^9) = 2.77 \times 10^{-5}$ m $= 0.0277$ mm; $\sigma_{max} = \rho g L = 0.924$ MPa at the top support, where the whole weight is carried. Note the area never entered either answer. ✅
-
-</details>
+Four more tapered and hanging bars, each with a worked solution, are in the [engineering problems](#engineering-problems) at the end of this lesson.
 
 ## Application 3: Interpreting a tensile test of a steel coupon
 
@@ -752,6 +731,248 @@ An anti-vibration mount is a layer of rubber (an elastomer) bonded between two m
 :::tip[Instrument it]
 You can measure the stiffness that sized the actuator shaft. Fix a dial indicator or an LVDT (a sensor that reads small movements) at the loaded end and read the real stretch under a known load. It is usually larger than the calculated one, because the joints and bearings also give a little. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) that logs the LVDT lets you [trend the measured stiffness on siliconwit.io](https://siliconwit.io) and confirm that the shaft meets its tolerance.
 :::
+
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Tapered tie rod of a hydraulic press
+
+A small hydraulic press has a steel tie rod on each side that holds the top plate to the base. To save mass, each rod tapers evenly from the base to the top plate.
+
+```text
+      D1 = 80 mm                                D2 = 40 mm
+  base    ▼                                          ▼    top plate
+  ┃┌────────────────────────────────────────────────────┐
+  ┃│   steel tie rod, tapers evenly from D1 to D2       │───► W = 45 kN
+  ┃└────────────────────────────────────────────────────┘
+  ┃◄────────────────────── L = 1200 mm ───────────────►│
+```
+
+**Given:**
+- Steel rod, $E = 200$ GPa $= 200{,}000$ MPa
+- Diameter at the base: $D_1 = 80$ mm; diameter at the top plate: $D_2 = 40$ mm
+- Length: $L = 1200$ mm
+- Pull on the rod: $W = 45$ kN $= 45{,}000$ N
+
+**Find:** the largest stress and where it acts, the total stretch of the rod, and the stress at mid-length.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Largest stress.** The force is the same at every section, so the stress is largest where the area is smallest, at the 40 mm end:
+
+   $$\sigma_{max} = \frac{4W}{\pi D_2^2} = \frac{4 \times 45{,}000}{\pi \times 40^2} = 35.81 \text{ MPa}$$ ✅
+
+2. **Total stretch**, from the Case A result:
+
+   $$\delta = \frac{4WL}{\pi E D_1 D_2} = \frac{4 \times 45{,}000 \times 1200}{\pi \times 200{,}000 \times 80 \times 40} = 0.1074 \text{ mm}$$ ✅
+
+3. **Stress at mid-length.** There the diameter is $(80 + 40)/2 = 60$ mm and the area is $2827.4$ mm²:
+
+   $$\sigma_{mid} = \frac{45{,}000}{2827.4} = 15.92 \text{ MPa}$$ ✅
+
+4. **Answer and check.** The stress is 35.81 MPa at the small end and 15.92 MPa at mid-length, and the rod stretches 0.107 mm. Check the stretch the wrong way, with the mid-length area as if the rod were uniform: $45{,}000 \times 1200/(2827.4 \times 200{,}000) = 0.0955$ mm, 11% too small, as the caution above warns. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Tapered aluminum strap on a robot base
+
+A flat aluminum strap ties the base of a robot to its frame. It is wide at the frame end and narrow at the robot end, with the same thickness all along.
+
+```text
+      b1 = 100 mm                         b2 = 50 mm
+  frame   ▼                                   ▼    robot base
+  ┃┌─────────────────────────────────────────────┐
+  ┃│  aluminum strap, t = 8 mm, width tapers     │───► W = 30 kN
+  ┃│  evenly from b1 to b2 (seen from above)     │
+  ┃└─────────────────────────────────────────────┘
+  ┃◄───────────────── L = 500 mm ──────────────►│
+```
+
+**Given:**
+- Aluminum, $E = 70$ GPa $= 70{,}000$ MPa
+- Thickness: $t = 8$ mm
+- Width: $b_1 = 100$ mm at the frame, $b_2 = 50$ mm at the robot end
+- Length: $L = 500$ mm
+- Pull: $W = 30$ kN $= 30{,}000$ N
+
+**Find:** the largest stress in the strap and its total stretch.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Largest stress**, at the narrow end, where the area is $8 \times 50 = 400$ mm²:
+
+   $$\sigma_{max} = \frac{W}{t\,b_2} = \frac{30{,}000}{400} = 75.0 \text{ MPa}$$ ✅
+
+2. **Stretch**, from the Case B result. The first factor is:
+
+   $$\frac{WL}{Et(b_1 - b_2)} = \frac{30{,}000 \times 500}{70{,}000 \times 8 \times 50} = 0.5357 \text{ mm}$$ ✅
+
+3. **Multiply by the logarithm** of the width ratio, $\ln(100/50) = \ln 2 = 0.6931$:
+
+   $$\delta = 0.5357 \times 0.6931 = 0.3713 \text{ mm}$$ ✅
+
+4. **Answer and check.** The largest stress is 75.0 MPa at the narrow end, and the strap stretches 0.371 mm. Check with the equivalent uniform width, $b_{eq} = 50/\ln 2 = 72.1$ mm: $\delta = 30{,}000 \times 500/(8 \times 72.1 \times 70{,}000) = 0.371$ mm, the same. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Smallest end of a tapered link in a tool changer
+
+A tapered steel link pulls the tool holder into the spindle of a CNC machine. The large end is fixed by the design. The link must not stretch more than 0.15 mm, or the tool does not seat. Find how small the other end can be.
+
+```text
+      D1 = 60 mm                          D2 = ?
+  spindle ▼                                    ▼    tool holder
+  ┃┌──────────────────────────────────────────────┐
+  ┃│   steel link, tapers evenly from D1 to D2    │───► W = 35 kN
+  ┃└──────────────────────────────────────────────┘
+  ┃◄────────────────── L = 800 mm ──────────────►│
+```
+
+**Given:**
+- Steel, $E = 200$ GPa $= 200{,}000$ MPa, $\sigma_{yield} = 530$ MPa
+- Large end: $D_1 = 60$ mm; length $L = 800$ mm
+- Pull: $W = 35$ kN $= 35{,}000$ N
+- Largest allowed stretch: $\delta_{allow} = 0.15$ mm
+
+**Find:** the smallest whole-millimetre diameter $D_2$ of the small end, and the safety factor at that end.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Turn the stretch formula around.** From $\delta = 4WL/(\pi E D_1 D_2)$, a smaller $D_2$ gives a larger stretch, so the limit gives the smallest $D_2$:
+
+   $$D_2 \geq \frac{4WL}{\pi E D_1 \delta_{allow}}$$ ✅
+
+2. **Put in the numbers:**
+
+   $$D_2 \geq \frac{4 \times 35{,}000 \times 800}{\pi \times 200{,}000 \times 60 \times 0.15} = 19.81 \text{ mm}$$
+
+   Choose $D_2 = 20$ mm. ✅
+
+3. **Check the stretch** with $D_2 = 20$ mm:
+
+   $$\delta = \frac{4 \times 35{,}000 \times 800}{\pi \times 200{,}000 \times 60 \times 20} = 0.1485 \text{ mm}$$
+
+   This is just inside the 0.15 mm limit. ✅
+
+4. **Stress and safety factor** at the 20 mm end:
+
+   $$\sigma_{max} = \frac{4 \times 35{,}000}{\pi \times 20^2} = 111.4 \text{ MPa}, \qquad \text{SF} = \frac{530}{111.4} = 4.8$$ ✅
+
+5. **Answer and check.** The small end can be 20 mm. The stretch limit decides the size, and the strength has a safety factor of 4.8 to spare. Rounding $D_2$ up, never down, keeps the stretch inside the limit. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Pump rod hanging in a borehole
+
+A pump at the bottom of a borehole is driven by a long steel rod that hangs from the drive head at the top. When the pump is not working, the rod carries only its own weight.
+
+```text
+      drive head
+  ━━━━━━━━┬━━━━━━━━━━
+          │   ▲
+          │   │
+          │   │
+          │   L = 12 m
+          │   │
+          │   │
+          │   ▼
+       free end
+```
+
+**Given:**
+- Uniform steel rod, length $L = 12$ m
+- Density: $\rho = 7850$ kg/m³; $g = 9.81$ m/s²
+- $E = 200$ GPa $= 200 \times 10^9$ Pa
+- No load other than the weight of the rod
+
+**Find:** the stretch of the rod under its own weight and the largest stress in it.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Stretch**, from the Case D result for a hanging uniform bar:
+
+   $$\delta = \frac{\rho g L^2}{2E} = \frac{7850 \times 9.81 \times 12^2}{2 \times 200 \times 10^9} = 2.77 \times 10^{-5} \text{ m} = 0.0277 \text{ mm}$$ ✅
+
+2. **Largest stress**, at the top, where the section carries the whole rod:
+
+   $$\sigma_{max} = \rho g L = 7850 \times 9.81 \times 12 = 924{,}000 \text{ Pa} = 0.924 \text{ MPa}$$ ✅
+
+3. **Answer and check.** The rod stretches 0.028 mm and the stress at the top is 0.924 MPa. The diameter of the rod is not needed: a thicker rod is heavier, but it also has more area to carry the weight, so the two cancel. The weight alone is no danger. The pump load at the bottom is what sizes this rod. ✅
+
+</Steps>
+
+</details>
+
+### Problem 5: Rubber mounts under a ventilation fan
+
+A ventilation fan stands on four bonded rubber mounts like the one in Application 4. A thicker rubber layer stops more vibration, but it also lets the fan move further sideways when it starts. The fan may move at most 1.5 mm.
+
+```text
+               600 N in total, shared by four mounts
+                    ────►
+  ┌────────────────────────────────┐   fan base plate
+  ├────────────────────────────────┤
+  │   rubber, thickness h = ?      │   pad 60 mm × 60 mm
+  ├────────────────────────────────┤
+  └────────────────────────────────┘   floor plate, fixed
+```
+
+**Given:**
+- Four mounts share a sideways force of 600 N when the fan starts
+- Each pad: 60 mm × 60 mm
+- Rubber: $E = 3.0$ MPa, $\nu = 0.49$
+- Largest allowed sideways movement: 1.5 mm
+
+**Find:** the thickest rubber layer, in whole millimetres, that keeps the movement within 1.5 mm.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Shear modulus of the rubber:**
+
+   $$G = \frac{E}{2(1 + \nu)} = \frac{3.0}{2 \times 1.49} = 1.007 \text{ MPa}$$ ✅
+
+2. **Shear stress in one mount.** Each mount carries $600/4 = 150$ N over an area of $60 \times 60 = 3600$ mm²:
+
+   $$\tau = \frac{150}{3600} = 0.0417 \text{ MPa}$$ ✅
+
+3. **Shear strain:**
+
+   $$\gamma = \frac{\tau}{G} = \frac{0.0417}{1.007} = 0.0414 \text{ rad}$$ ✅
+
+4. **Thickest layer.** The movement is $\delta_{shear} = \gamma h$, so
+
+   $$h \leq \frac{1.5}{0.0414} = 36.2 \text{ mm}$$
+
+   Choose $h = 36$ mm. Then $\delta_{shear} = 0.0414 \times 36 = 1.49$ mm. ✅
+
+5. **Answer and check.** Use a rubber layer 36 mm thick. The strain is 0.041 rad, about 2.4°, a small angle, so $\delta = \gamma h$ holds. The stress, 0.042 MPa, is far below the 1 to 2 MPa at which rubber tears. ✅
+
+</Steps>
+
+</details>
 
 ## Summary and Next Steps
 

@@ -257,14 +257,14 @@ See in the simulator how the section sets the bending stress and deflection:
 <InArticleAd />
 
 
-### Problem 1: Steel-concrete composite beam
+### Problem 1: Steel beam under a mineral-cast machine base
 
-A steel I-beam carries a concrete floor slab that is cast on its top flange, as in many buildings.
+The base of a large gantry machine is a steel I-beam with a layer of mineral casting cast on its top flange. Mineral casting, also called epoxy granite, is crushed stone held in epoxy resin. It damps vibration far better than steel, but it is much less stiff. Each beam carries a 1000 mm wide strip of the base.
 
 ```text
    ◄──────────── 1000 mm ────────────►
    ┌─────────────────────────────────┐ ▲
-   │          concrete slab          │ │ 100 mm
+   │         mineral casting         │ │ 100 mm
    └────────────┬───────┬────────────┘ ▼
                 └──┐ ┌──┘              ▲
                    │ │   steel I-beam  │ 200 mm
@@ -274,61 +274,74 @@ A steel I-beam carries a concrete floor slab that is cast on its top flange, as 
 
 **Given:**
 - Steel I-beam W200×36: area $A = 4580$ mm², second moment of area $I = 40.5 \times 10^6$ mm⁴, 200 mm tall, centroid 100 mm above its bottom
-- Concrete slab: 1000 mm wide and 100 mm thick
-- Simply supported span $L = 6000$ mm, with an even load $w = 15$ kN/m that includes the weight of the beam
-- $E_{steel} = 200$ GPa, $E_{concrete} = 25$ GPa
-- Perfect bond between steel and concrete
+- Mineral casting layer: 1000 mm wide and 100 mm thick
+- Simply supported span $L = 4$ m, with an even load $w = 25$ kN/m from the machine, the casting and the beam
+- $E_{steel} = 200$ GPa, $\sigma_{yield} = 250$ MPa; $E_{casting} = 30$ GPa
+- Perfect bond between the steel and the casting
 
-**Find:** the largest stress in the steel and in the concrete.
+**Find:** the largest stress in the steel and in the mineral casting.
 
 <details>
-<summary>**Click to reveal solution**</summary>
+<summary>**Solution**</summary>
 
 <Steps>
 
-1. **Transformation ratio**, with steel as the reference. Concrete is less stiff than steel, so $n$ is below 1 and the slab becomes narrower:
+1. **Transformation ratio**, with steel as the reference. The casting is less stiff than steel, so $n$ is below 1 and the layer becomes narrower:
 
-   $$n = \frac{E_{\text{concrete}}}{E_{\text{steel}}} = \frac{25}{200} = 0.125 \qquad b_t = 0.125 \times 1000 = 125\ \text{mm}$$ ✅
+   $$n = \frac{E_{\text{casting}}}{E_{\text{steel}}} = \frac{30}{200} = 0.15 \qquad b_t = 0.15 \times 1000 = 150\ \text{mm}$$ ✅
 
-2. **Neutral axis**, measured from the bottom of the steel. Steel: $A_1 = 4580$ mm², centroid at $\bar{y}_1 = 100$ mm. Transformed slab: $A_2 = 125 \times 100 = 12{,}500$ mm², centroid at $\bar{y}_2 = 200 + 50 = 250$ mm:
+2. **Neutral axis**, measured from the bottom of the steel. Steel: $A_1 = 4580$ mm², centroid at $\bar{y}_1 = 100$ mm. Transformed layer: $A_2 = 150 \times 100 = 15{,}000$ mm², centroid at $\bar{y}_2 = 200 + 50 = 250$ mm:
 
-   $$\bar{y} = \frac{A_1 \bar{y}_1 + A_2 \bar{y}_2}{A_1 + A_2} = \frac{4580 \times 100 + 12{,}500 \times 250}{4580 + 12{,}500} = 209.8\ \text{mm}$$ ✅
+   $$\bar{y} = \frac{A_1 \bar{y}_1 + A_2 \bar{y}_2}{A_1 + A_2} = \frac{4580 \times 100 + 15{,}000 \times 250}{4580 + 15{,}000} = 214.9\ \text{mm}$$ ✅
 
-3. **Second moment of area of the transformed slab** about its own centroid:
+3. **Second moment of area of the transformed layer** about its own centroid:
 
-   $$I_{\text{slab}} = \frac{125 \times 100^3}{12} = 10.4 \times 10^6\ \text{mm}^4$$ ✅
+   $$I_{\text{layer}} = \frac{150 \times 100^3}{12} = 12.5 \times 10^6\ \text{mm}^4$$ ✅
 
 4. **Second moment of area of the whole section**, by the parallel axis theorem. Each part adds its own value and its area times the square of its distance from the neutral axis:
 
-   $$I_{\text{composite}} = 40.5 \times 10^6 + 4580 \times (209.8 - 100)^2 + 10.4 \times 10^6 + 12{,}500 \times (250 - 209.8)^2$$
+   $$I_{\text{composite}} = 40.5 \times 10^6 + 4580 \times (214.9 - 100)^2 + 12.5 \times 10^6 + 15{,}000 \times (250 - 214.9)^2$$
 
-   $$I_{\text{composite}} = (40.5 + 55.2 + 10.4 + 20.2) \times 10^6 = 126.3 \times 10^6\ \text{mm}^4$$ ✅
+   $$I_{\text{composite}} = (40.5 + 60.5 + 12.5 + 18.5) \times 10^6 = 132.0 \times 10^6\ \text{mm}^4$$ ✅
 
 5. **Largest bending moment**, at the middle of the span:
 
-   $$M_{max} = \frac{wL^2}{8} = \frac{15 \text{ kN/m} \times (6 \text{ m})^2}{8} = 67.5\ \text{kN}\cdot\text{m} = 67.5 \times 10^6\ \text{N}\cdot\text{mm}$$ ✅
+   $$M_{max} = \frac{wL^2}{8} = \frac{25 \text{ kN/m} \times (4 \text{ m})^2}{8} = 50\ \text{kN}\cdot\text{m} = 50 \times 10^6\ \text{N}\cdot\text{mm}$$ ✅
 
-6. **Stress in the steel**, at its bottom surface (tension), $c_s = 209.8$ mm from the neutral axis:
+6. **Stress in the steel**, at its bottom surface (tension), $c_s = 214.9$ mm from the neutral axis:
 
-   $$\sigma_s = \frac{M c_s}{I} = \frac{67.5 \times 10^6 \times 209.8}{126.3 \times 10^6} = 112.1\ \text{MPa}$$ ✅
+   $$\sigma_s = \frac{M c_s}{I} = \frac{50 \times 10^6 \times 214.9}{132.0 \times 10^6} = 81.4\ \text{MPa}$$ ✅
 
-7. **Stress in the concrete**, at its top surface (compression), $c_c = 300 - 209.8 = 90.2$ mm from the neutral axis. Multiply by $n$ to return to the real concrete:
+7. **Stress in the casting**, at its top surface (compression), $c_c = 300 - 214.9 = 85.1$ mm from the neutral axis. Multiply by $n$ to return to the real casting:
 
-   $$\sigma_c = n \times \frac{M c_c}{I} = 0.125 \times \frac{67.5 \times 10^6 \times 90.2}{126.3 \times 10^6} = 6.0\ \text{MPa}$$
+   $$\sigma_c = n \times \frac{M c_c}{I} = 0.15 \times \frac{50 \times 10^6 \times 85.1}{132.0 \times 10^6} = 4.8\ \text{MPa}$$ ✅
 
-   The neutral axis lies 9.8 mm inside the slab. That thin strip of concrete is in tension, and its stress is below $0.7$ MPa, so it is kept in the section here. ✅
+8. **Answer and check.** The steel carries 81.4 MPa, a safety factor of $250/81.4 = 3.1$, and the casting 4.8 MPa in compression. The neutral axis lies 14.9 mm inside the casting, so a thin strip of casting at its bottom is in tension, at less than 0.9 MPa, which it can carry. The casting works at a low stress: it is there to damp vibration, and the steel carries the load. ✅
 
 </Steps>
 
 </details>
 
-### Problem 2: Aluminum-steel hybrid beam
+### Problem 2: Hybrid arm of a pick-and-place machine
 
-A light beam has an upright steel web between two aluminum flanges, one on top and one below.
+The arm of a pick-and-place machine sticks out from its carriage and carries the gripper at its end. To save mass it is built as an upright steel web between two aluminum flanges, one on top and one below.
+
+```text
+  ┃                                P = 5000 N     ┌──────────────┐ ▲
+  ┃                                     │         └─────┐  ┌─────┘ ▼ 20 mm
+  ┃                                     ▼               │  │
+  ┃┌────────────────────────────────────┐               │  │  steel web
+  ┃│            hybrid arm              │               │  │  8 mm × 200 mm
+  ┃└────────────────────────────────────┘               │  │
+  ┃◄─────────── L = 1200 mm ──────────►│          ┌─────┘  └─────┐ ▲
+ carriage (fixed)                                 └──────────────┘ ▼ 20 mm
+                                                  ◄─── 150 mm ───►
+                                                  aluminum flanges
+```
 
 **Given:**
-- Steel web: 200 mm tall and 8 mm thick, $E_{steel} = 200$ GPa
-- Aluminum flanges: 150 mm wide and 20 mm thick, top and bottom, $E_{aluminum} = 70$ GPa
+- Steel web: 200 mm tall and 8 mm thick, $E_{steel} = 200$ GPa, $\sigma_{yield} = 250$ MPa
+- Aluminum flanges: 150 mm wide and 20 mm thick, top and bottom, $E_{aluminum} = 70$ GPa, $\sigma_{yield} = 270$ MPa
 - Cantilever (fixed at one end, free at the other) of length $L = 1200$ mm
 - Point load $P = 5000$ N at the free end
 - Perfect bond between the materials
@@ -336,7 +349,7 @@ A light beam has an upright steel web between two aluminum flanges, one on top a
 **Find:** the largest bending stress in the steel and in the aluminum.
 
 <details>
-<summary>**Click to reveal solution**</summary>
+<summary>**Solution**</summary>
 
 <Steps>
 
@@ -362,17 +375,28 @@ A light beam has an upright steel web between two aluminum flanges, one on top a
 
 6. **Stress in the aluminum flanges**, at the outer surface, $c = 120$ mm. Multiply by $n$:
 
-   $$\sigma_{\text{aluminum}} = n \times \frac{M c}{I_{\text{transformed}}} = 0.35 \times \frac{6 \times 10^6 \times 120}{30.8 \times 10^6} = 8.2\ \text{MPa}$$
+   $$\sigma_{\text{aluminum}} = n \times \frac{M c}{I_{\text{transformed}}} = 0.35 \times \frac{6 \times 10^6 \times 120}{30.8 \times 10^6} = 8.2\ \text{MPa}$$ ✅
 
-   The steel stress is higher although the steel is closer to the neutral axis, because steel is stiffer. ✅
+7. **Answer and check.** The steel carries 19.5 MPa and the aluminum 8.2 MPa. The steel stress is higher although the steel is closer to the neutral axis, because steel is stiffer. Both safety factors are large ($250/19.5 = 12.8$ and $270/8.2 = 33$): an arm that moves a gripper to a position is sized for stiffness, not strength. ✅
 
 </Steps>
 
 </details>
 
-### Problem 3: Carbon fiber-aluminum composite beam
+### Problem 3: Carbon fiber strips on a linear axis beam
 
-An aluminum bar has a thin carbon fiber strip bonded to its top and to its bottom.
+The beam of a light inspection machine carries a camera along a linear axis. To make it stiffer without adding much mass, a thin carbon fiber strip is bonded to its top and to its bottom.
+
+```text
+          w = 2000 N/m along the span                 ┌──────────────┐ 3 mm carbon fiber
+    ▼   ▼   ▼   ▼   ▼   ▼   ▼   ▼   ▼   ▼             ├──────────────┤
+  ┌───────────────────────────────────────┐           │              │
+  └───────────────────────────────────────┘           │  aluminum    │ 80 mm
+  ▲                                       ▲           │              │
+  A                                       B           ├──────────────┤
+  │◄──────────── L = 800 mm ─────────────►│           └──────────────┘ 3 mm carbon fiber
+                                                      ◄─── 60 mm ───►
+```
 
 **Given:**
 - Aluminum bar: 60 mm wide and 80 mm tall, $E_{aluminum} = 70$ GPa
@@ -383,7 +407,7 @@ An aluminum bar has a thin carbon fiber strip bonded to its top and to its botto
 **Find:** the largest stress in each material, and the stresses at the bond line.
 
 <details>
-<summary>**Click to reveal solution**</summary>
+<summary>**Solution**</summary>
 
 <Steps>
 
@@ -416,6 +440,69 @@ An aluminum bar has a thin carbon fiber strip bonded to its top and to its botto
    $$\sigma_{\text{CF}} = n \times \frac{Mc}{I} = \frac{2.14 \times 160 \times 10^3 \times 43}{3.889 \times 10^6} = 3.79\ \text{MPa}$$ ✅
 
 8. **Stresses at the bond line** ($y = 40$ mm). The strain is the same in both materials there, but the stress steps from $1.65$ MPa in the aluminum to $2.14 \times 1.65 = 3.53$ MPa in the carbon fiber. ✅
+
+9. **Answer and check.** 1.65 MPa in the aluminum, 3.79 MPa at the outside of the carbon fiber, and a step from 1.65 to 3.53 MPa at the bond line. The two 3 mm strips raise $I$ by 52%, from 2.56 to $3.889 \times 10^6$ mm⁴, so the beam bends a third less. That stiffness, not strength, is why they are there. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: How thick a steel strip for an aluminum gantry beam
+
+The aluminum gantry beam of a CNC router, 40 mm wide and 60 mm deep, carries a largest bending moment of 1.2 kN·m. Its largest stress is then 50 MPa, and the designer wants at most 40 MPa so that the beam lasts for many millions of load cycles. One fix is to bond a steel strip, 40 mm wide, to the bottom face. Strips of 3, 5 and 8 mm are in stock.
+
+```text
+          ┌──────────────┐   ▲
+          │              │   │
+          │   aluminum   │   60 mm
+          │              │   │
+          ├──────────────┤   ▼
+          └──────────────┘   steel strip, t = ?
+          ◄─── 40 mm ───►
+     M = 1.2 kN·m, the beam sags: tension at the bottom
+```
+
+**Given:**
+- Aluminum beam: 40 mm × 60 mm, $E = 70$ GPa
+- Steel strip: 40 mm wide, thickness $t$ = 3, 5 or 8 mm, $E = 200$ GPa
+- Bending moment: $M = 1.2$ kN·m $= 1.2 \times 10^6$ N·mm, sagging
+- Largest allowed stress in the aluminum: 40 MPa
+- Perfect bond
+
+**Find:** the thinnest strip in stock that keeps the aluminum at or below 40 MPa, and the stress in that strip.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Without a strip.** $I = 40 \times 60^3/12 = 720{,}000$ mm⁴ and $\sigma = 1.2 \times 10^6 \times 30/720{,}000 = 50.0$ MPa. ✅
+
+2. **Transformed strip**, with aluminum as the reference: $n = 200/70 = 2.857$, so the strip is drawn $40 \times 2.857 = 114.3$ mm wide. Its height does not change. ✅
+
+3. **Neutral axis with the 3 mm strip**, measured from the bottom of the strip. Aluminum: $2400$ mm² at $y = 3 + 30 = 33$ mm. Strip: $114.3 \times 3 = 342.9$ mm² at $y = 1.5$ mm:
+
+   $$\bar{y} = \frac{2400 \times 33 + 342.9 \times 1.5}{2400 + 342.9} = 29.06 \text{ mm}$$ ✅
+
+4. **Second moment of area with the 3 mm strip:**
+
+   $$I = 720{,}000 + 2400 \times (33 - 29.06)^2 + \frac{114.3 \times 3^3}{12} + 342.9 \times (29.06 - 1.5)^2 = 1.018 \times 10^6 \text{ mm}^4$$ ✅
+
+5. **Aluminum stress with the 3 mm strip.** The top face is the aluminum fibre farthest from the neutral axis, $63 - 29.06 = 33.94$ mm away:
+
+   $$\sigma_{Al} = \frac{1.2 \times 10^6 \times 33.94}{1.018 \times 10^6} = 40.01 \text{ MPa}$$
+
+   This is just above 40 MPa, so the 3 mm strip fails, by a hair. ✅
+
+6. **The 5 mm strip**, the same way. Strip area $571.4$ mm² at $y = 2.5$ mm, aluminum at $y = 35$ mm:
+
+   $$\bar{y} = 28.75 \text{ mm}, \qquad I = 1.209 \times 10^6 \text{ mm}^4, \qquad \sigma_{Al} = \frac{1.2 \times 10^6 \times (65 - 28.75)}{1.209 \times 10^6} = 36.0 \text{ MPa}$$ ✅
+
+7. **Stress in the 5 mm steel strip**, at its bottom face, 28.75 mm from the neutral axis. Multiply by $n$:
+
+   $$\sigma_{st} = 2.857 \times \frac{1.2 \times 10^6 \times 28.75}{1.209 \times 10^6} = 81.6 \text{ MPa}$$ ✅
+
+8. **Answer and check.** Use the 5 mm strip: the aluminum falls to 36.0 MPa and the steel carries 81.6 MPa, far below its yield. The 8 mm strip would give 31.7 MPa, more than needed. A strip on one face pulls the neutral axis toward it, so the top of the aluminum moves further from the axis: its stress falls less than $I$ rises (by 28% while $I$ rises by 68% with the 5 mm strip). ✅
 
 </Steps>
 

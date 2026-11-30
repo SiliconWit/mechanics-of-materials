@@ -162,6 +162,23 @@ $J = \pi \times 30^4/32 = 79521.56\ \text{mm}^4$. The stresses are: $r = 0$ mm: 
 
 A designer proposes drilling out the central 10 mm of the 30 mm shaft ($d_i = 10\ \text{mm}$) to lighten it. By how much does $J$ change, and by how much does $\tau_{\max}$ change? Is the strength penalty small enough to be worth the weight saving?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Change in $J$.** For a hollow shaft $J = J_{solid}(1 - k^4)$ with $k = d_i/d_o = 10/30 = 1/3$. Then $k^4 = 1/81 = 0.0123$: $J$ falls by only 1.2 percent, from 79 522 to 78 540 mm⁴. ✅
+
+2. **Change in $\tau_{\max}$.** $\tau_{\max} = T r/J$ with the same $T$ and $r$, so it rises by $1/(1 - 0.0123) = 1.0125$: 1.25 percent, from 37.73 to 38.20 MPa. ✅
+
+3. **Weight saving.** The area falls by $(10/30)^2 = 1/9$, 11.1 percent. ✅
+
+4. **Answer.** $J$ falls by 1.2 percent and $\tau_{\max}$ rises by 1.25 percent, for 11 percent less mass. The strength penalty is very small, because the core near the axis carries almost no stress: the bore is worth it. The bore can also carry wires or coolant. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 2: Angle of Twist Versus Shaft Length
@@ -253,6 +270,25 @@ $J = 79521.56\ \text{mm}^4$. The five $\varphi$ values are 0.1824, 0.3648, 0.547
 
 A Geneva indexing mechanism requires that the drive crankshaft twists no more than 0.5 degrees. The shaft is solid steel with $d_o = 30\ \text{mm}$ carrying $T = 200\ \text{N·m}$. What is the maximum allowable shaft length, and how does that compare with the 500 mm length of the solid-steel preset?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Twist limit in radians.** $0.5° = 0.5 \times \pi/180 = 0.008727\ \text{rad}$. ✅
+
+2. **Longest shaft.** From $\varphi = TL/(GJ)$, $L = \varphi\,G\,J/T$. With $G = 79\,000\ \text{MPa}$, $J = 79\,522\ \text{mm}^4$ and $T = 200\,000\ \text{N·mm}$:
+
+   $$L = \frac{0.008727 \times 79\,000 \times 79\,522}{200\,000} = 274\ \text{mm}$$ ✅
+
+3. **Compare with the preset.** The 500 mm preset twists 0.912°, almost twice the limit. The shaft may be at most 274 mm long, 55 percent of the preset. ✅
+
+4. **Answer.** At most 274 mm. If the layout needs 500 mm, a larger diameter is the fix: $J$ must rise by $500/274 = 1.82$ times, so $d = 30 \times 1.82^{1/4} = 34.8\ \text{mm}$, about 35 mm. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 3: Sizing a Shaft from a Motor Power Rating
@@ -337,6 +373,23 @@ $\omega = 100.5310\ \text{rad/s}$; $T = 79.5775\ \text{N·m}$ (the simulator pre
 ### Design Question
 
 A second motor runs at 1440 rpm but still delivers 8 kW. Does the higher speed change the minimum shaft diameter, and by how much? Explain the result using $T = P/\omega$ without doing any new stress calculation.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Torque at the new speed.** $\omega = 2\pi \times 1440/60 = 150.8\ \text{rad/s}$, so $T = 8000/150.8 = 53.05\ \text{N·m}$, two thirds of the 79.58 N·m at 960 rpm. ✅
+
+2. **Effect on the diameter.** $d_{\min} \propto T^{1/3}$, so the diameter scales by $(960/1440)^{1/3} = 0.874$: $d_{\min} = 16.51 \times 0.874 = 14.43\ \text{mm}$. ✅
+
+3. **Standard size.** The next size up is 15 mm, with $\tau = 80.1\ \text{MPa}$ and $\text{SF} = 1.12$; 16 mm gives $\text{SF} = 1.36$. ✅
+
+4. **Answer.** Yes: the same power at 1.5 times the speed means two thirds of the torque, and the minimum diameter falls by 12.6 percent, from 16.51 to 14.43 mm. Power is torque times speed, so a faster shaft carries the same power with less torque. This is also why a gearbox output shaft is thicker than its input shaft. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -436,6 +489,23 @@ Solid ($d_o = 30$): $J = 79521.56\ \text{mm}^4$, $\tau = 37.73\ \text{MPa}$, $A 
 ### Design Question
 
 The hollow shaft has $d_i = 26\ \text{mm}$. If $d_i$ were increased to 30 mm (keeping $d_o = 36\ \text{mm}$), by what fraction would $J$ decrease? Use the $1 - k^4$ factor to argue whether removing the last few millimetres of the core is still worth the wall-thickness reduction in manufacturing terms.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **New $J$.** $k = 30/36 = 0.833$, $1 - k^4 = 0.518$ (it was 0.728 with the 26 mm bore). $J = \pi(36^4 - 30^4)/32 = 85\,374\ \text{mm}^4$, down from 120 032 mm⁴: a fall of 28.9 percent. ✅
+
+2. **New stress.** $\tau = 200\,000 \times 18/85\,374 = 42.2\ \text{MPa}$, up from 30.0 MPa, still far below 120 MPa. ✅
+
+3. **Area saved.** The area falls from 486.9 to 311.0 mm², 36 percent less. The wall goes from 5 mm to 3 mm. ✅
+
+4. **Answer.** $J$ falls by 29 percent for a further 36 percent saving in mass, so on stress alone the larger bore is still acceptable. In manufacture it is less attractive: a 3 mm wall on a 36 mm shaft is hard to machine true, flexes under the cutting tool and under clamping, and a thin wall can buckle under torsion or dent where a coupling or a bearing is pressed on. Keep the 5 mm wall unless the extra mass saving really matters. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -549,6 +619,23 @@ The computed ratios match the theoretical $(30/d)^3$ and $(d/30)^4$ columns exac
 ### Design Question
 
 You need to reduce the shaft mass by 30 percent without exceeding $\tau_{\text{allow}} = 120\ \text{MPa}$. Mass is proportional to $d^2$ (for a fixed length). What is the target diameter, and does the stress check pass at that diameter for $T = 200\ \text{N·m}$?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Target diameter.** Mass $\propto d^2$, so 70 percent of the mass needs $d = 30\sqrt{0.70} = 25.1\ \text{mm}$. ✅
+
+2. **Stress at 25.1 mm.** $\tau = 16T/(\pi d^3) = 16 \times 200\,000/(\pi \times 25.1^3) = 64.4\ \text{MPa}$. ✅
+
+3. **Check.** $64.4 < 120\ \text{MPa}$, so the stress check passes, with $\text{SF} = 1.86$. ✅
+
+4. **Answer.** $d = 25.1\ \text{mm}$ (use 25 mm), which passes at 64.4 MPa. Check the twist too: it rises as $(30/25.1)^4 = 2.04$ times, to about 3.7 deg/m. If the shaft has a stiffness budget, that, not the stress, decides whether the lighter shaft is acceptable. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -670,6 +757,23 @@ Precision-shaft: $\tau = 26.08\ \text{MPa}$ ($SF = 3.45$ against 90 MPa, stress 
 ### Design Question
 
 Aluminium is about 65 percent lighter per unit volume than steel (about $2700\ \text{kg/m}^3$ against $7850\ \text{kg/m}^3$). If each shaft must meet the 1.5 deg/m stiffness budget at its own preset torque, compare the cross-sectional areas of the minimum steel shaft ($d_{\text{req}}$ from the precision calculation, $G = 79\ \text{GPa}$, $T = 80\ \text{N·m}$) and the minimum aluminium shaft ($G = 26\ \text{GPa}$, $T = 120\ \text{N·m}$). Multiply each area by its density to get the mass per metre. Which material actually gives the lighter shaft once the stiffness requirement is enforced?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Steel shaft at the budget.** $d_{req} = 25.05\ \text{mm}$, area $= \pi \times 25.05^2/4 = 493\ \text{mm}^2$, mass per metre $= 493 \times 10^{-6} \times 7850 = 3.87\ \text{kg/m}$. ✅
+
+2. **Aluminium shaft at the budget.** $d_{req} = 36.6\ \text{mm}$, area $= 1052\ \text{mm}^2$, mass per metre $= 1052 \times 10^{-6} \times 2700 = 2.84\ \text{kg/m}$. ✅
+
+3. **Compare.** The aluminium shaft needs 2.1 times the area, but its density is 0.34 times that of steel, so it is 27 percent lighter, and it carries 50 percent more torque. ✅
+
+4. **Answer.** Aluminium gives the lighter shaft, 2.84 kg/m against 3.87 kg/m, even with the stiffness budget enforced. The larger diameter raises $J$ with the fourth power, which more than makes up for the low $G$. The aluminium shaft needs more space, which is its real cost. ✅
+
+</Steps>
+
+</details>
 
 ---
 

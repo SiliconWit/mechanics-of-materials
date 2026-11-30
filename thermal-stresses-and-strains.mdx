@@ -479,6 +479,197 @@ When two joined materials are heated by the same amount, the one with the higher
 Put a thermocouple on each part and a displacement sensor across the clearance, and you can watch the gap change as the parts heat. An [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) that reads both lets you [trend the clearance on siliconwit.io](https://siliconwit.io) and show that the part grows freely.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Heated bed of a 3D printer
+
+The aluminum bed of a 3D printer is heated from room temperature to 100 °C before a print. It is held to the frame by one bolt at its centre, which does not let it move, and by bolts in slots near each end. Each slot lets the bed slide 0.5 mm each way.
+
+```text
+     slot              fixed bolt               slot
+      ▼                    ▼                     ▼
+  ┌─────────────────────────────────────────────────┐
+  │                  aluminum bed                   │
+  └─────────────────────────────────────────────────┘
+     ◄──────── 150 mm ────►◄────── 150 mm ───────►
+```
+
+**Given:**
+- Aluminum bed, $\alpha = 23 \times 10^{-6}$ per °C
+- Distance between the two slots: $L = 300$ mm, with the fixed bolt in the middle
+- Temperature rise: $\Delta T = 100 - 20 = 80$ °C
+- Free movement in each slot: 0.5 mm
+
+**Find:** how much the bed grows between the slots, and whether the slots let it grow freely.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Free growth over the full length:**
+
+   $$\delta_T = \alpha L \Delta T = 23 \times 10^{-6} \times 300 \times 80 = 0.552 \text{ mm}$$ ✅
+
+2. **Movement at each slot.** The bed is held at its centre, so each half grows from there, and each slot sees half of the growth:
+
+   $$\delta_{slot} = \frac{0.552}{2} = 0.276 \text{ mm}$$ ✅
+
+3. **Compare with the slot.** 0.276 mm is less than the 0.5 mm the slot allows, so the bed never reaches the end of a slot. ✅
+
+4. **Answer and check.** The bed grows 0.552 mm, 0.276 mm at each slot, and it grows freely, so it has no thermal stress. If the bed were fixed at one end, the far slot would need 0.552 mm, more than the 0.5 mm it has. Fixing the bed at its centre halves the movement that each slot must allow. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Copper busbar between two rigid insulators
+
+In an electrical cabinet a copper busbar carries a large current and becomes 50 °C warmer than when it was installed. It is bolted at each end to a rigid insulator, so it cannot grow.
+
+```text
+  insulator                                   insulator
+  ┃┌────────────────────────────────────────────┐┃
+  ┃│   copper busbar, 60 mm × 10 mm section     │┃
+  ┃└────────────────────────────────────────────┘┃
+  ┃◄──────────────── L = 600 mm ────────────────►┃
+```
+
+**Given:**
+- Copper: $E = 117$ GPa $= 117{,}000$ MPa, $\alpha = 17 \times 10^{-6}$ per °C, $\sigma_{yield} = 120$ MPa
+- Busbar section: 60 mm × 10 mm, length $L = 600$ mm
+- Temperature rise: $\Delta T = 50$ °C
+- Required safety factor: 2.0
+
+**Find:** the thermal stress in the busbar, its safety factor, and the force it puts on each insulator.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Thermal stress.** The busbar cannot grow, so the full thermal strain is pushed back:
+
+   $$\sigma_T = E \alpha \Delta T = 117{,}000 \times 17 \times 10^{-6} \times 50 = 99.5 \text{ MPa (compression)}$$ ✅
+
+2. **Safety factor:**
+
+   $$\text{SF} = \frac{120}{99.5} = 1.21$$
+
+   This is below the required 2.0. ✅
+
+3. **Force on each insulator**, stress times area. The area is $60 \times 10 = 600$ mm²:
+
+   $$F = 99.5 \times 600 = 59{,}700 \text{ N} \approx 59.7 \text{ kN}$$ ✅
+
+4. **Answer and check.** The busbar is at 99.5 MPa in compression, a safety factor of only 1.21, and it pushes on each insulator with almost 60 kN, the weight of a six-tonne mass. The length did not enter the stress: a short busbar held this way is in the same trouble. This is why busbars are joined with flexible links. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: A gap that protects the busbar
+
+The busbar of Problem 2 is changed so that one end can slide a small distance before it presses on its insulator. How large must this gap be for a safety factor of 2.0?
+
+```text
+  insulator                                     gap g   insulator
+  ┃┌────────────────────────────────────────────┐   ┃
+  ┃│   copper busbar, 60 mm × 10 mm section     │   ┃
+  ┃└────────────────────────────────────────────┘   ┃
+  ┃◄──────────────── L = 600 mm ───────────────►│
+```
+
+**Given:**
+- The busbar of Problem 2: $E = 117{,}000$ MPa, $\alpha = 17 \times 10^{-6}$ per °C, $\sigma_{yield} = 120$ MPa, $L = 600$ mm, area 600 mm²
+- Temperature rise: $\Delta T = 50$ °C
+- Required safety factor: 2.0
+
+**Find:** the smallest gap $g$, rounded up to 0.05 mm, and the stress and force with that gap.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Free growth:**
+
+   $$\delta_T = \alpha L \Delta T = 17 \times 10^{-6} \times 600 \times 50 = 0.510 \text{ mm}$$
+
+   A gap of 0.51 mm or more gives no stress at all. ✅
+
+2. **Allowed stress:** $\sigma_{allow} = 120/2.0 = 60$ MPa. ✅
+
+3. **Smallest gap.** From $\sigma_T = E(\alpha \Delta T - g/L)$, the growth the wall may stop is $\sigma_{allow} L / E$, and the gap must take the rest:
+
+   $$g \geq \delta_T - \frac{\sigma_{allow} L}{E} = 0.510 - \frac{60 \times 600}{117{,}000} = 0.510 - 0.308 = 0.202 \text{ mm}$$
+
+   Choose $g = 0.25$ mm. ✅
+
+4. **Stress with the 0.25 mm gap:**
+
+   $$\sigma_T = 117{,}000 \times \left(17 \times 10^{-6} \times 50 - \frac{0.25}{600}\right) = 50.7 \text{ MPa}, \qquad \text{SF} = \frac{120}{50.7} = 2.37$$ ✅
+
+5. **Answer and check.** A gap of 0.25 mm gives 50.7 MPa, a safety factor of 2.37, and a force on the insulator of $50.7 \times 600 = 30.4$ kN, half of what it was. A gap of a quarter of a millimetre halves the force, because it removes half of the growth that the insulators must stop. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Steel bolt through an aluminum spacer
+
+A steel bolt holds a power module to its heat sink through an aluminum spacer tube. The bolt passes through the spacer, and the two have the same length. At 20 °C the joint is just snug, with no force in it. In service the joint runs at 80 °C.
+
+```text
+   bolt head                                    nut
+      ┃┌──────────────────────────────────────────┐┃
+      ┃│          aluminum spacer tube            │┃
+      ┃├──────────────────────────────────────────┤┃
+      ┃│ ═══════ steel bolt, d = 8 mm ═══════════ │┃
+      ┃├──────────────────────────────────────────┤┃
+      ┃│          aluminum spacer tube            │┃
+      ┃└──────────────────────────────────────────┘┃
+        spacer: outer diameter 16 mm, inner 9 mm
+```
+
+**Given:**
+- Steel bolt: shank diameter 8 mm, $E_s = 200$ GPa, $\alpha_s = 12 \times 10^{-6}$ per °C
+- Aluminum spacer: outer diameter 16 mm, inner diameter 9 mm, $E_a = 70$ GPa, $\alpha_a = 23 \times 10^{-6}$ per °C
+- Temperature rise: $\Delta T = 80 - 20 = 60$ °C
+- No force in the joint at 20 °C
+
+**Find:** the force that the heating puts into the bolt, and the stress in the bolt and in the spacer.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Which part is pushed, which is pulled.** The aluminum has the larger $\alpha$, so it tries to grow more. The bolt holds it back: the spacer ends in compression and the bolt in tension, with the same force $P$ in both. ✅
+
+2. **Areas.** Bolt: $A_s = \pi \times 8^2/4 = 50.3$ mm². Spacer: $A_a = \pi (16^2 - 9^2)/4 = 137.4$ mm². ✅
+
+3. **Stiffness terms** in the compatibility formula, with $E$ in MPa:
+
+   $$\frac{1}{A_a E_a} = \frac{1}{137.4 \times 70{,}000} = 1.040 \times 10^{-7}, \qquad \frac{1}{A_s E_s} = \frac{1}{50.3 \times 200{,}000} = 0.995 \times 10^{-7} \text{ per N}$$ ✅
+
+4. **Force from the compatibility formula:**
+
+   $$P = \frac{(\alpha_a - \alpha_s)\Delta T}{\dfrac{1}{A_a E_a} + \dfrac{1}{A_s E_s}} = \frac{11 \times 10^{-6} \times 60}{2.034 \times 10^{-7}} = 3245 \text{ N}$$ ✅
+
+5. **Stresses:**
+
+   $$\sigma_{bolt} = \frac{3245}{50.3} = 64.6 \text{ MPa (tension)}, \qquad \sigma_{spacer} = \frac{3245}{137.4} = 23.6 \text{ MPa (compression)}$$ ✅
+
+6. **Answer and check.** The heating adds 3.2 kN to the bolt, 64.6 MPa, and squeezes the spacer at 23.6 MPa. The length of the joint did not enter. In a real joint this force adds to the tightening force of the bolt, so the bolt must be checked hot, not only as it was tightened. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and Next Steps
 
 <InArticleAd />

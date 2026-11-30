@@ -182,6 +182,23 @@ $R_A = 1850.0\ \text{N}$, $R_B = 1650.0\ \text{N}$. The shear diagram reads: $V 
 
 The maximum moment sits at $x = 300\ \text{mm}$, under the larger load $P_1 = 2000\ \text{N}$. Both loads are the same distance, $200\ \text{mm}$, from the midspan. If you moved $P_2$ from $x = 700\ \text{mm}$ to $x = 500\ \text{mm}$ while keeping everything else fixed, would $M_{max}$ increase or decrease? Use the reaction equations to argue why.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **New reactions.** Moments about A: $R_B = (2000 \times 300 + 1500 \times 500)/1000 = 1350\ \text{N}$, so $R_A = 3500 - 1350 = 2150\ \text{N}$. Moving $P_2$ toward A puts more of its weight on A. ✅
+
+2. **New shear.** $V = +2150\ \text{N}$ up to 300 mm, $+150\ \text{N}$ from 300 to 500 mm, and $-1350\ \text{N}$ after 500 mm. The shear now changes sign at $P_2$, not at $P_1$. ✅
+
+3. **New moments.** $M(300) = 2150 \times 300 = 645\,000\ \text{N·mm}$ and $M(500) = 2150 \times 500 - 2000 \times 200 = 675\,000\ \text{N·mm}$. ✅
+
+4. **Answer.** $M_{max}$ increases, from 555 000 to 675 000 N·mm (22 percent), and it moves to $x = 500\ \text{mm}$, under $P_2$. A load placed nearer mid-span has a longer lever arm to both supports, and it raises the reaction at A that multiplies every distance. The stress rises from 13.0 to 15.8 MPa. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 2: Cantilever Under a Uniformly Distributed Load
@@ -291,6 +308,23 @@ Wall reaction $R_A = 2800.0\ \text{N}$. Fixed-end moment $M_0 = -980\,000\ \text
 
 The preset uses aluminium ($E = 69\ \text{GPa}$) rather than steel ($E = 200\ \text{GPa}$). If you swapped to steel but kept every other parameter the same, by what factor would the tip deflection change, and why does Young's modulus appear only in the denominator of the deflection formula but not in the bending stress formula?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Deflection with steel.** $\delta = wL^4/(8EI)$ has $E$ in the denominator, so the deflection scales as $1/E$: factor $69/200 = 0.345$, and $\delta = 1.0194 \times 0.345 = 0.352\ \text{mm}$. ✅
+
+2. **Stress with steel.** $\sigma = Mc/I$ does not change: 22.97 MPa. ✅
+
+3. **Why.** The moment comes from equilibrium (loads and lengths) and $c/I$ from the shape, so the stress needed to carry the load does not depend on the material. $E$ only sets how much strain that stress produces, and the deflection is the strain added up along the beam. ✅
+
+4. **Answer.** The tip deflection falls to 0.345 of its value, from 1.019 mm to 0.352 mm, while the bending stress stays at 22.97 MPa. A stiffer material makes a beam bend less, not carry less stress. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 3: Locating Maximum Bending Stress with the Flexure Formula
@@ -372,6 +406,23 @@ Default section ($40 \times 80$): $I = 1\,706\,667\ \text{mm}^4$, $c = 40\ \text
 ### Design Question
 
 A beam must carry the same $M_{max}$ but the allowable stress is fixed. You can use any rectangular section with the same cross-sectional area. Argue from $S = b \cdot h^2/6$ why a narrow, tall section is more efficient than a wide, flat one, and state the practical limit that prevents you from making the section arbitrarily tall.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Write $S$ with the area fixed.** With $A = bh$, $S = bh^2/6 = A\,h/6$. For a fixed area, $S$ grows in direct proportion to the height. ✅
+
+2. **Example from Experiment 4.** The same 3200 mm² as $40 \times 80$ gives $S = 42\,667\ \text{mm}^3$; as $20 \times 160$ it gives $85\,333\ \text{mm}^3$, so the stress halves. Material far from the neutral axis does more work. ✅
+
+3. **The limit.** A very tall, thin section is weak sideways. Under load its compression edge can buckle sideways and twist (lateral-torsional buckling), and a thin wall can crumple locally. The available height in the machine is the other limit. ✅
+
+4. **Answer.** Tall and narrow is more efficient because $S = A h/6$ grows with height at no cost in area. Stop before the section becomes so thin that it buckles sideways, or brace it sideways. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -477,6 +528,23 @@ All three sections have area = $3200\ \text{mm}^2$. Default ($40 \times 80$): $I
 
 An I-beam concentrates material near the flanges (large h, thin web) rather than distributing it evenly. Using the $b \cdot h^3/12$ principle, explain qualitatively why an I-beam achieves a large S without using more material than a solid rectangle of the same height, and name one failure mode the thin web introduces that the solid rectangle avoids.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Where the I-beam puts its metal.** Each small area counts by the square of its distance from the neutral axis, so the flanges, far from the axis, give most of $I$. The web near the axis gives little and mostly joins the flanges and carries shear. ✅
+
+2. **Example.** An I-beam 80 mm tall with $40 \times 10$ flanges and a 5 mm web has an area of 1100 mm², 34 percent of the $40 \times 80$ solid, but $I = 40 \times 80^3/12 - 35 \times 60^3/12 = 1\,076\,667\ \text{mm}^4$, 63 percent of the solid's $I$. ✅
+
+3. **The price of the thin web.** A thin web can buckle under shear or under a concentrated load at a support (web crippling), and thin flanges can buckle locally in compression. The solid rectangle has neither problem. ✅
+
+4. **Answer.** The I-beam gets a large $S$ because almost all of its metal sits far from the neutral axis, where it counts most. Its thin web brings a failure mode the solid avoids: web buckling or crippling, usually prevented with stiffener plates at the supports and under point loads. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 5: Deflection and the Strong Dependence on Span
@@ -571,6 +639,23 @@ Section $50 \times 100$: $I = 4\,166\,667\ \text{mm}^4$. The four spans print: $
 ### Design Question
 
 A designer reduces the span from 1200 mm to 1000 mm but simultaneously reduces the section height from 100 mm to 80 mm to save weight (area drops from $5000\ \text{mm}^2$ to $4000\ \text{mm}^2$). The deflection formula $\delta = 5 \cdot w \cdot L^4/(384 \cdot E \cdot I)$ contains both L and I. Work out whether the shorter, shallower beam deflects more or less than the original, and by what factor.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Ratio of second moments.** With $b = 50\ \text{mm}$ in both, $I \propto h^3$: $I_{new}/I_{old} = (80/100)^3 = 0.512$. ✅
+
+2. **Ratio of span terms.** $L^4$: $(1000/1200)^4 = 0.482$. ✅
+
+3. **Combine.** $\delta_{new}/\delta_{old} = 0.482/0.512 = 0.942$, so $\delta_{new} = 0.1620 \times 0.942 = 0.153\ \text{mm}$. ✅
+
+4. **Answer.** The shorter, shallower beam deflects slightly less: 0.153 mm against 0.162 mm, a factor of 0.94. The shorter span gains more ($L^4$) than the lower height loses ($h^3$). Check the stress too: $M = 5 \times 1000^2/8 = 625\,000\ \text{N·mm}$ and $\sigma = 625\,000 \times 40/2\,133\,333 = 11.7\ \text{MPa}$, slightly above the 10.8 MPa of the original. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -700,6 +785,23 @@ Two-point simply supported preset: $M_{max} = 555\,000\ \text{N}\cdot\text{mm}$ 
 ### Design Question
 
 Superposition holds because the beam is linear elastic. Name two practical situations in which superposition would break down (that is, where the principle cannot be applied), and explain what physical nonlinearity causes each failure of the principle.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Material that yields.** Superposition adds responses, which works only while stress is proportional to strain. Past the yield point a little more load gives much more strain, so two loads that each stay elastic can together yield the beam, and their sum is wrong. ✅
+
+2. **Large deflections.** The formulas assume the beam keeps its original shape when the equations are written. A thin strip that bends a lot, or a beam that also carries a large axial force, changes the lever arms as it bends (the axial force times the deflection adds moment), so the response is no longer proportional to the load. ✅
+
+3. **Contact and gaps.** A beam that lifts off a support or closes a gap onto a stop changes its supports partway through the loading. The response to the sum then differs from the sum of the responses. ✅
+
+4. **Answer.** Two cases: yielding (a nonlinear material) and large deflection or axial load with bending (a nonlinear geometry). A third common one in machines is a support that lifts off or a gap that closes. ✅
+
+</Steps>
+
+</details>
 
 ---
 

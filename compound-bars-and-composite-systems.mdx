@@ -491,6 +491,219 @@ The aluminum segment gives 63 percent of the total elongation with 57 percent of
 You cannot see how a parallel system shares its load, but you can measure it. Bond a strain gauge (a thin resistor whose resistance changes when it is stretched) to each material; both must read the same strain. That strain times each $EA$ is the force in each material. Read the gauges with an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) and you can [watch the split live on siliconwit.io](https://siliconwit.io). Two readings that differ tell you that the end plates are not seating flat.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Leg of a press fixture
+
+Each leg of a press fixture is a solid steel rod inside a brass tube. Both stand between the same two rigid plates, so both shorten by the same amount: a parallel arrangement.
+
+```text
+                 P = 60 kN
+                     │
+                     ▼
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  rigid plate
+       ┌──────┬──────────┬──────┐   ▲
+       │brass │  steel   │ brass│   │
+       │ tube │   rod    │ tube │   L = 150 mm
+       │      │          │      │   │
+       └──────┴──────────┴──────┘   ▼
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  rigid plate
+```
+
+**Given:**
+- Steel rod: diameter 20 mm, $E_s = 200$ GPa, $\sigma_{y} = 250$ MPa
+- Brass tube: outer diameter 40 mm, inner diameter 22 mm, $E_b = 100$ GPa, $\sigma_{y} = 200$ MPa
+- Length of both: $L = 150$ mm
+- Load: $P = 60$ kN $= 60{,}000$ N, in compression
+
+**Find:** the force and the stress in each material, the safety factor of each, and how much the leg shortens.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Areas.** Steel: $A_s = \pi \times 20^2/4 = 314.2$ mm². Brass: $A_b = \pi (40^2 - 22^2)/4 = 876.5$ mm². ✅
+
+2. **Axial stiffness of each**, $E$ times $A$, with $E$ in MPa:
+
+   $$E_s A_s = 200{,}000 \times 314.2 = 62.83 \times 10^6 \text{ N}, \qquad E_b A_b = 100{,}000 \times 876.5 = 87.65 \times 10^6 \text{ N}$$ ✅
+
+3. **Load split.** Each material carries its share of the total $EA$:
+
+   $$F_s = 60{,}000 \times \frac{62.83}{62.83 + 87.65} = 25{,}050 \text{ N}, \qquad F_b = 60{,}000 - 25{,}050 = 34{,}950 \text{ N}$$ ✅
+
+4. **Stresses**, force over area:
+
+   $$\sigma_s = \frac{25{,}050}{314.2} = 79.7 \text{ MPa}, \qquad \sigma_b = \frac{34{,}950}{876.5} = 39.9 \text{ MPa}$$
+
+   The steel stress is twice the brass stress, as the ratio of the moduli says. ✅
+
+5. **Safety factors:** steel $250/79.7 = 3.1$, brass $200/39.9 = 5.0$. ✅
+
+6. **Shortening**, the same for both:
+
+   $$\delta = \frac{P L}{E_s A_s + E_b A_b} = \frac{60{,}000 \times 150}{150.48 \times 10^6} = 0.060 \text{ mm}$$ ✅
+
+7. **Answer and check.** The steel carries 25.1 kN at 79.7 MPa (SF 3.1), the brass 35.0 kN at 39.9 MPa (SF 5.0), and the leg shortens 0.060 mm. Check with the steel alone: $\sigma_s L/E_s = 79.7 \times 150/200{,}000 = 0.060$ mm, the same, so both parts do shorten together. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Stepped push rod of a linear actuator
+
+The output rod of a linear actuator is steel near the actuator, where it passes through a seal, and aluminum beyond it to save mass. The two parts are screwed end to end, so the same force passes through both: a series arrangement.
+
+```text
+  actuator                                     load
+  ┃┌────────────┬─────────────────────────────┐
+  ┃│ steel      │ aluminum                    │──► F = 8 kN
+  ┃│ d1 = 16 mm │ d2 = 20 mm                  │
+  ┃└────────────┴─────────────────────────────┘
+  ┃◄ L1 = 120 ─►│◄──────── L2 = 250 mm ──────►│
+```
+
+**Given:**
+- Steel part: $d_1 = 16$ mm, $L_1 = 120$ mm, $E_1 = 200$ GPa, $\sigma_{y1} = 530$ MPa
+- Aluminum part: $d_2 = 20$ mm, $L_2 = 250$ mm, $E_2 = 70$ GPa, $\sigma_{y2} = 270$ MPa
+- Pull on the rod: $F = 8$ kN $= 8000$ N
+
+**Find:** the stress and the safety factor in each part, and the total stretch of the rod.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Areas.** Steel: $A_1 = \pi \times 16^2/4 = 201.1$ mm². Aluminum: $A_2 = \pi \times 20^2/4 = 314.2$ mm². ✅
+
+2. **Stresses.** The force is 8000 N in both parts:
+
+   $$\sigma_1 = \frac{8000}{201.1} = 39.8 \text{ MPa}, \qquad \sigma_2 = \frac{8000}{314.2} = 25.5 \text{ MPa}$$ ✅
+
+3. **Safety factors:** steel $530/39.8 = 13.3$, aluminum $270/25.5 = 10.6$. ✅
+
+4. **Stretch of each part**, $FL/(AE)$:
+
+   $$\delta_1 = \frac{8000 \times 120}{201.1 \times 200{,}000} = 0.024 \text{ mm}, \qquad \delta_2 = \frac{8000 \times 250}{314.2 \times 70{,}000} = 0.091 \text{ mm}$$ ✅
+
+5. **Total stretch**, the sum:
+
+   $$\delta_{total} = 0.024 + 0.091 = 0.115 \text{ mm}$$ ✅
+
+6. **Answer and check.** The steel carries 39.8 MPa (SF 13.3), the aluminum 25.5 MPa (SF 10.6), and the rod stretches 0.115 mm. The aluminum has the lower stress, yet it gives 79% of the stretch: it is longer and its $E$ is lower. To make this rod stiffer, change the aluminum part first. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Equal load share in a motor mount column
+
+A column under a heavy motor is a steel rod inside an aluminum tube, both between rigid plates. The designer wants the aluminum to carry at least half of the load, so that a crack in either part leaves the other part able to hold the motor for a while. The inner diameter of the tube is fixed at 22 mm by the fit over the rod.
+
+```text
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  motor plate
+       ┌─────────┬──────────┬─────────┐
+       │aluminum │  steel   │ aluminum│
+       │  tube   │   rod    │   tube  │
+       └─────────┴──────────┴─────────┘
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  base plate
+       ◄──── outer diameter D = ? ────►
+```
+
+**Given:**
+- Steel rod: diameter 20 mm, $E_s = 200$ GPa
+- Aluminum tube: inner diameter 22 mm, $E_a = 70$ GPa
+- Requirement: the aluminum carries at least half of the load
+
+**Find:** the smallest whole-millimetre outer diameter of the aluminum tube.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Condition for an equal share.** Each material carries its share of the total $EA$, so the shares are equal when $E_a A_a = E_s A_s$:
+
+   $$A_a = A_s \times \frac{E_s}{E_a}$$ ✅
+
+2. **Area of the steel:** $A_s = \pi \times 20^2/4 = 314.2$ mm². ✅
+
+3. **Area the aluminum needs:**
+
+   $$A_a = 314.2 \times \frac{200}{70} = 897.6 \text{ mm}^2$$
+
+   The aluminum needs 2.86 times the area of the steel to carry the same load. ✅
+
+4. **Outer diameter.** The tube area is $\pi (D^2 - 22^2)/4$, so
+
+   $$D = \sqrt{22^2 + \frac{4 \times 897.6}{\pi}} = \sqrt{484 + 1142.9} = 40.3 \text{ mm}$$
+
+   Round up to $D = 41$ mm. ✅
+
+5. **Check the share** with $D = 41$ mm: $A_a = \pi (41^2 - 22^2)/4 = 940.1$ mm², and
+
+   $$\frac{E_a A_a}{E_a A_a + E_s A_s} = \frac{70{,}000 \times 940.1}{70{,}000 \times 940.1 + 200{,}000 \times 314.2} = 0.512$$ ✅
+
+6. **Answer and check.** A 41 mm tube carries 51% of the load. A 40 mm tube would carry 49.4%, just short, which is why the diameter is rounded up and not to the nearest millimetre. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Largest load on a compound column
+
+A compound column, a steel rod inside an aluminum tube between rigid plates, holds up one corner of a machine. Both materials must keep a safety factor of at least 2.0 against yield. Find the largest load the column may carry, and which material sets it.
+
+```text
+                    P = ?
+                      │
+                      ▼
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  rigid plate
+       ┌─────────┬──────────┬─────────┐
+       │aluminum │  steel   │ aluminum│
+       │  tube   │   rod    │   tube  │
+       └─────────┴──────────┴─────────┘
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  rigid plate
+       ◄─────────── 50 mm ────────────►
+```
+
+**Given:**
+- Steel rod: diameter 20 mm, $E_s = 200$ GPa, $\sigma_{y} = 250$ MPa
+- Aluminum tube: outer diameter 50 mm, inner diameter 22 mm, $E_a = 70$ GPa, $\sigma_{y} = 270$ MPa
+- Required safety factor: 2.0 for each material
+
+**Find:** the largest load $P$, and which material limits it.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Allowed stress** in each material, yield over 2.0: steel $125$ MPa, aluminum $135$ MPa. ✅
+
+2. **Both materials have the same strain**, so find the strain at which each one reaches its allowed stress:
+
+   $$\varepsilon_s = \frac{125}{200{,}000} = 6.25 \times 10^{-4}, \qquad \varepsilon_a = \frac{135}{70{,}000} = 19.3 \times 10^{-4}$$ ✅
+
+3. **The smaller strain governs.** The steel reaches its limit first, at $\varepsilon = 6.25 \times 10^{-4}$. At that strain the aluminum carries only $70{,}000 \times 6.25 \times 10^{-4} = 43.8$ MPa. ✅
+
+4. **Areas.** Steel: $A_s = 314.2$ mm². Aluminum: $A_a = \pi (50^2 - 22^2)/4 = 1583.4$ mm². ✅
+
+5. **Largest load**, the strain times the total $EA$:
+
+   $$P = \varepsilon (E_s A_s + E_a A_a) = 6.25 \times 10^{-4} \times (62.83 + 110.84) \times 10^6 = 108{,}500 \text{ N}$$ ✅
+
+6. **Answer and check.** The column may carry 108.5 kN, and the steel sets the limit: it carries 39.3 kN at 125 MPa, while the aluminum carries 69.3 kN at only 43.8 MPa (SF 6.2). The steel is the smaller part, but it is stiffer, so it reaches its limit first. Adding area to the aluminum raises the limit; a stronger aluminum alloy does not. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and Next Steps
 
 <InArticleAd />

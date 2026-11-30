@@ -776,6 +776,216 @@ The plot rounds its labels to one decimal place: its +0.1 kN·m is the 96 N·m f
 You can read the bending moment from a beam in service. Bond a strain gauge to the top or bottom face where the moment is largest: the surface strain times Young's modulus times the section modulus is the bending moment there, and a few gauges along the span give the whole moment diagram. Read them with a quarter-bridge into an HX711 or an instrumentation amplifier and an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/), and you can [watch the live moment on siliconwit.io](https://siliconwit.io) and catch an overload before the beam yields.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Beam under a conveyor drive
+
+A short beam under a conveyor carries the drive motor and the gearbox. It rests on a pin at A and a roller at B.
+
+```text
+              300 N              200 N
+             motor              gearbox
+               │                   │
+               ▼                   ▼
+   ┌───────────────────────────────────────────┐
+   └───────────────────────────────────────────┘
+   ▲                                           ▲
+   A pin                                       B roller
+   │◄─ 0.4 m ─►│◄───── 0.7 m ─────►│◄─ 0.4 m ─►│
+```
+
+**Given:**
+- Span: $L = 1.5$ m, pin at A ($x = 0$), roller at B ($x = 1.5$ m)
+- Motor: 300 N at $x = 0.4$ m
+- Gearbox: 200 N at $x = 1.1$ m
+- The weight of the beam is small and is ignored
+
+**Find:** the support reactions, the shear force in each part of the beam, and the largest bending moment and where it acts.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Reaction at B**, from moments about A (clockwise loads balance the counterclockwise reaction):
+
+   $$R_B \times 1.5 = 300 \times 0.4 + 200 \times 1.1 = 340 \quad \Rightarrow \quad R_B = 226.7 \text{ N}$$ ✅
+
+2. **Reaction at A**, from the vertical forces:
+
+   $$R_A = 300 + 200 - 226.7 = 273.3 \text{ N}$$ ✅
+
+3. **Shear force**, from the left: $V = +273.3$ N up to the motor, $273.3 - 300 = -26.7$ N between the motor and the gearbox, and $-26.7 - 200 = -226.7$ N from the gearbox to B. The last value equals $-R_B$, so the diagram closes. ✅
+
+4. **Where the moment is largest.** The moment is largest where the shear changes sign, at the motor, $x = 0.4$ m. ✅
+
+5. **Moments under the loads:**
+
+   $$M(0.4) = 273.3 \times 0.4 = 109.3 \text{ N·m}, \qquad M(1.1) = 273.3 \times 1.1 - 300 \times 0.7 = 90.7 \text{ N·m}$$
+
+   Check from the right: $M(1.1) = 226.7 \times 0.4 = 90.7$ N·m. ✅
+
+6. **Answer and check.** $R_A = 273.3$ N, $R_B = 226.7$ N, and the largest moment is 109.3 N·m (sagging) under the motor. The heavier load is nearer A, so A carries more, as expected. Both moments are positive, so the whole beam sags. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Sensor arm fixed to a machine frame
+
+A steel arm is bolted to a machine frame at one end and carries a camera at the other, to watch a production line. The arm also carries its own weight.
+
+```text
+  ┃                                          50 N camera
+  ┃                                              │
+  ┃                                              ▼
+  ┃┌─────────────────────────────────────────────┐
+  ┃│  own weight w = 30 N/m along the arm        │
+  ┃└─────────────────────────────────────────────┘
+  ┃◄─────────────────── L = 0.8 m ──────────────►│
+ frame (fixed support)                       free end
+```
+
+**Given:**
+- Cantilever, fixed at the frame ($x = 0$), length $L = 0.8$ m
+- Weight of the arm: $w = 30$ N/m along its whole length
+- Camera at the free end: $P = 50$ N
+
+**Find:** the reactions at the frame, the bending moment at the frame and at mid-length, and where the shear force is largest.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Vertical reaction**, the total load:
+
+   $$R_y = wL + P = 30 \times 0.8 + 50 = 24 + 50 = 74 \text{ N}$$ ✅
+
+2. **Moment held by the frame.** The weight of the arm acts at its middle, 0.4 m from the frame:
+
+   $$M_{base} = \frac{wL^2}{2} + PL = \frac{30 \times 0.8^2}{2} + 50 \times 0.8 = 9.6 + 40 = 49.6 \text{ N·m}$$ ✅
+
+3. **Moment at the frame**, with the sign convention of this lesson: $M(0) = -49.6$ N·m. It is negative because the arm hogs: the top is stretched. ✅
+
+4. **Moment at mid-length**, $x = 0.4$ m:
+
+   $$M(0.4) = -49.6 + 74 \times 0.4 - 30 \times \frac{0.4^2}{2} = -49.6 + 29.6 - 2.4 = -22.4 \text{ N·m}$$ ✅
+
+5. **Largest shear force.** $V(x) = 74 - 30x$ falls from 74 N at the frame to 50 N at the tip, so it is largest at the frame. ✅
+
+6. **Answer and check.** The frame pushes up with 74 N and holds a moment of 49.6 N·m; at mid-length the moment is $-22.4$ N·m. The camera gives 40 of the 49.6 N·m, so a lighter camera helps more than a lighter arm. The bolts at the frame carry the largest moment, so they are what to check next. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Battery tray on part of a cabinet rail
+
+A rail in an electrical cabinet rests on supports at its two ends. A row of batteries stands on the left 1.2 m of the rail; the rest of the rail carries nothing.
+
+```text
+     w = 400 N/m over 1.2 m
+   ▼   ▼   ▼   ▼   ▼   ▼   ▼
+   ┌───────────────────────────────────────────┐
+   └───────────────────────────────────────────┘
+   ▲                                           ▲
+   A pin                                       B roller
+   │◄──────── 1.2 m ───────────►│◄── 0.8 m ───►│
+```
+
+**Given:**
+- Span: $L = 2.0$ m, pin at A, roller at B
+- Load: $w = 400$ N/m from $x = 0$ to $x = 1.2$ m
+- The weight of the rail is ignored
+
+**Find:** the reactions, where the shear force is zero, and the largest bending moment.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Total load and where it acts.** $400 \times 1.2 = 480$ N, at the middle of the loaded length, $x = 0.6$ m. ✅
+
+2. **Reactions**, from moments about A and then the vertical forces:
+
+   $$R_B = \frac{480 \times 0.6}{2.0} = 144 \text{ N}, \qquad R_A = 480 - 144 = 336 \text{ N}$$ ✅
+
+3. **Where the shear is zero.** Under the load $V(x) = 336 - 400x$, which is zero at
+
+   $$x = \frac{336}{400} = 0.84 \text{ m}$$
+
+   This is inside the loaded length, so it is a true zero. ✅
+
+4. **Largest moment**, at $x = 0.84$ m:
+
+   $$M_{max} = 336 \times 0.84 - 400 \times \frac{0.84^2}{2} = 282.2 - 141.1 = 141.1 \text{ N·m}$$ ✅
+
+5. **Check at the end of the load**, $x = 1.2$ m. From the left: $336 \times 1.2 - 400 \times 1.2^2/2 = 115.2$ N·m. From the right: $144 \times 0.8 = 115.2$ N·m. The two agree. ✅
+
+6. **Answer and check.** $R_A = 336$ N, $R_B = 144$ N, and the largest moment is 141.1 N·m at 0.84 m from A. It is not under the centre of the batteries (0.6 m) and not at mid-span (1.0 m): always find it from $V = 0$, not by guessing. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Beam with a pump on an overhang
+
+A beam on a packaging machine rests on a pin at A and a roller at B. A motor stands between the supports, and a vacuum pump hangs from the end of the beam, past B. Where on the beam is the bending moment zero? That is the best place for a bolt hole.
+
+```text
+               800 N motor                    600 N pump
+                   │                              │
+                   ▼                              ▼
+   ┌──────────────────────────────────────────────┐
+   └──────────────────────────────────────────────┘
+   ▲                                  ▲
+   A pin                              B roller
+   │◄─ 0.6 m ─►│◄────── 0.6 m ───────►│◄─ 0.4 m ─►│
+```
+
+**Given:**
+- Pin at A ($x = 0$), roller at B ($x = 1.2$ m), free end at $x = 1.6$ m
+- Motor: 800 N at $x = 0.6$ m
+- Pump: 600 N at the free end, $x = 1.6$ m
+
+**Find:** the reactions, the bending moment under the motor and at B, and where between the supports the moment is zero.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Reaction at B**, from moments about A:
+
+   $$R_B \times 1.2 = 800 \times 0.6 + 600 \times 1.6 = 480 + 960 = 1440 \quad \Rightarrow \quad R_B = 1200 \text{ N}$$ ✅
+
+2. **Reaction at A:**
+
+   $$R_A = 800 + 600 - 1200 = 200 \text{ N}$$
+
+   The pump on the overhang lifts load off A, so A carries little. ✅
+
+3. **Moment under the motor:**
+
+   $$M(0.6) = 200 \times 0.6 = 120 \text{ N·m (sagging)}$$ ✅
+
+4. **Moment at B.** From the right, only the pump acts: $M(1.2) = -600 \times 0.4 = -240$ N·m (hogging). From the left: $200 \times 1.2 - 800 \times 0.6 = -240$ N·m, the same. ✅
+
+5. **Where the moment is zero.** Between the motor and B:
+
+   $$M(x) = 200x - 800(x - 0.6) = 480 - 600x = 0 \quad \Rightarrow \quad x = 0.8 \text{ m}$$ ✅
+
+6. **Answer and check.** $R_A = 200$ N and $R_B = 1200$ N. The moment is 120 N·m under the motor, $-240$ N·m at B (the largest size), and zero at $x = 0.8$ m. The beam sags between A and 0.8 m and hogs from there to the pump. A bolt hole at 0.8 m takes nothing from the bending strength. Support B carries 1200 N, 86% of the 1400 N on the beam, so check its bolts. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and next steps
 
 <InArticleAd />

@@ -873,6 +873,216 @@ The largest stress is $\sigma_{max} = M/S$, with $M$ in N·mm and $S = 88{,}000\
 You cannot see bending stress, but you can measure the strain that comes with it. Bond a foil strain gauge to the extreme fibre on the tension face, where the moment is largest; the strain times Young's modulus is the bending stress you calculated from $Mc/I$. A quarter-bridge read by an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) gives a measured value that you can [trend on siliconwit.io](https://siliconwit.io) and compare with the allowable stress before the part bends permanently.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Flat or on edge for a robot arm link
+
+A robot arm link is cut from a flat aluminum bar, 40 mm × 10 mm. At its root the link carries a bending moment of 60 N·m. Compare the bar lying flat with the bar on its edge.
+
+```text
+       lying flat                    on edge
+                                     ┌──────┐  ▲
+  ┌────────────────────────┐  ▲      │      │  │
+  │                        │  10 mm  │      │  │
+  └────────────────────────┘  ▼      │      │  40 mm
+  ◄──────── 40 mm ────────►          │      │  │
+                                     │      │  │
+         load acts downward          └──────┘  ▼
+                                       10 mm
+```
+
+**Given:**
+- Aluminum bar, 40 mm × 10 mm, $\sigma_{yield} = 270$ MPa
+- Bending moment: $M = 60$ N·m $= 60{,}000$ N·mm, about the horizontal axis
+
+**Find:** the largest bending stress and the safety factor with the bar flat and on its edge.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Section modulus, lying flat** ($b = 40$ mm, $h = 10$ mm):
+
+   $$S = \frac{b h^2}{6} = \frac{40 \times 10^2}{6} = 666.7 \text{ mm}^3$$ ✅
+
+2. **Stress and safety factor, lying flat:**
+
+   $$\sigma = \frac{M}{S} = \frac{60{,}000}{666.7} = 90.0 \text{ MPa}, \qquad \text{SF} = \frac{270}{90.0} = 3.0$$ ✅
+
+3. **Section modulus, on edge** ($b = 10$ mm, $h = 40$ mm):
+
+   $$S = \frac{10 \times 40^2}{6} = 2666.7 \text{ mm}^3$$ ✅
+
+4. **Stress and safety factor, on edge:**
+
+   $$\sigma = \frac{60{,}000}{2666.7} = 22.5 \text{ MPa}, \qquad \text{SF} = \frac{270}{22.5} = 12.0$$ ✅
+
+5. **Answer and check.** Flat: 90.0 MPa, SF 3.0. On edge: 22.5 MPa, SF 12.0. The same bar is four times as strong on its edge, because the depth is squared in $S$ and the depth went up four times while the width went down four times. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Smooth rod of a 3D printer
+
+The print head of a 3D printer slides on two steel smooth rods. Each rod rests in a block at each end. When the head is in the middle, each rod carries half of its weight and of the push from the belt, 25 N in all.
+
+```text
+                    P = 25 N
+                       │
+                       ▼
+  ┌─────────────────────────────────────────┐
+  └─────────────────────────────────────────┘
+  ▲                                         ▲
+  end block            d = 8 mm     end block
+  │◄────────────── L = 300 mm ─────────────►│
+```
+
+**Given:**
+- Steel rod, diameter $d = 8$ mm, $\sigma_{yield} = 250$ MPa
+- Span between the end blocks: $L = 300$ mm, treated as simply supported
+- Load at mid-span: $P = 25$ N
+
+**Find:** the largest bending stress in the rod and its safety factor.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Largest bending moment**, at mid-span:
+
+   $$M = \frac{P L}{4} = \frac{25 \times 300}{4} = 1875 \text{ N·mm}$$ ✅
+
+2. **Section modulus of a round rod.** $I = \pi d^4/64$ and $c = d/2$, so
+
+   $$S = \frac{I}{c} = \frac{\pi d^3}{32} = \frac{\pi \times 8^3}{32} = 50.3 \text{ mm}^3$$ ✅
+
+3. **Largest stress:**
+
+   $$\sigma = \frac{M}{S} = \frac{1875}{50.3} = 37.3 \text{ MPa}$$ ✅
+
+4. **Answer and check.** The rod carries 37.3 MPa, a safety factor of 6.7. The rod is strong enough. Small rods like this are chosen for how little they bend, not for strength: an 8 mm rod over 300 mm sags enough to show in the print, which the lesson on beam deflection works out. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Size a motor bracket
+
+A steel bracket sticks out from a machine frame and carries a motor at its end. Its section is a rectangle three times as deep as it is wide. Find the smallest size.
+
+```text
+  ┃                                1.2 kN motor
+  ┃                                     │
+  ┃                                     ▼
+  ┃┌────────────────────────────────────┐        ┌──────┐  ▲
+  ┃│          steel bracket             │        │      │  │
+  ┃└────────────────────────────────────┘        │      │  h = 3b
+  ┃◄──────────── 150 mm ───────────────►│        │      │  │
+ frame                                           └──────┘  ▼
+                                                 ◄─ b ─►
+```
+
+**Given:**
+- Cantilever, length 150 mm, load $P = 1.2$ kN $= 1200$ N at the free end
+- Section: rectangle, $h = 3b$
+- Steel: $\sigma_{yield} = 250$ MPa; required safety factor: 2.5
+
+**Find:** the smallest whole-millimetre width $b$, the depth $h = 3b$, and the safety factor of that bracket.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Largest bending moment**, at the frame:
+
+   $$M = P L = 1200 \times 150 = 180{,}000 \text{ N·mm}$$ ✅
+
+2. **Allowed stress:** $\sigma_{allow} = 250/2.5 = 100$ MPa. ✅
+
+3. **Section modulus in terms of $b$.** With $h = 3b$:
+
+   $$S = \frac{b h^2}{6} = \frac{b (3b)^2}{6} = 1.5\,b^3$$ ✅
+
+4. **Smallest width.** The stress $M/S$ must not pass $\sigma_{allow}$:
+
+   $$b \geq \sqrt[3]{\frac{M}{1.5\,\sigma_{allow}}} = \sqrt[3]{\frac{180{,}000}{1.5 \times 100}} = \sqrt[3]{1200} = 10.6 \text{ mm}$$
+
+   Choose $b = 11$ mm and $h = 33$ mm. ✅
+
+5. **Check the chosen bracket:**
+
+   $$S = 1.5 \times 11^3 = 1996.5 \text{ mm}^3, \qquad \sigma = \frac{180{,}000}{1996.5} = 90.2 \text{ MPa}, \qquad \text{SF} = \frac{250}{90.2} = 2.77$$ ✅
+
+6. **Answer and check.** An 11 mm × 33 mm bar, with a safety factor of 2.77. The stress is a hog at the frame: tension on the top face, where the bolt holes should not be placed. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Which way up for a cast iron T-section
+
+A cast iron rib under a machine table has a T-shaped section. Cast iron is weak in tension and strong in compression. The rib sags under the table load. Should the flange of the T be on top or at the bottom?
+
+```text
+     flange on top                flange at the bottom
+  ┌─────────────────┐  ▲                 ┌───┐
+  └──────┐   ┌──────┘  10 mm             │   │
+         │   │     ▲                     │   │
+         │   │     │                     │   │
+         │   │     50 mm                 │   │
+         │   │     │               ┌─────┘   └─────┐
+         └───┘     ▼               └───────────────┘
+  ◄───── 80 mm ────►                the same T, turned over
+       web 10 mm thick
+```
+
+**Given:**
+- Flange: 80 mm wide, 10 mm thick; web: 10 mm thick, 50 mm tall; total depth 60 mm
+- Cast iron: allowed tension 40 MPa, allowed compression 120 MPa
+- The bending moment is sagging (positive): tension on the bottom face
+
+**Find:** the neutral axis, the second moment of area, and the largest sagging moment the rib can carry each way up.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Neutral axis**, with the flange on top, measured from the bottom. Flange: $A = 800$ mm² at $y = 55$ mm. Web: $A = 500$ mm² at $y = 25$ mm:
+
+   $$\bar{y} = \frac{800 \times 55 + 500 \times 25}{800 + 500} = 43.5 \text{ mm}$$
+
+   The flange face is $60 - 43.5 = 16.5$ mm from the neutral axis, and the web tip is 43.5 mm from it. ✅
+
+2. **Second moment of area**, each part about its own centroid plus its area times the square of its distance:
+
+   $$I = \frac{80 \times 10^3}{12} + 800 \times 11.5^2 + \frac{10 \times 50^3}{12} + 500 \times 18.5^2 = 3.88 \times 10^5 \text{ mm}^4$$ ✅
+
+3. **Flange on top.** Tension is at the web tip, 43.5 mm away; compression is at the flange face, 16.5 mm away. Each limit gives a moment, $M = \sigma_{allow} I / c$:
+
+   $$M_{tension} = \frac{40 \times 3.88 \times 10^5}{43.5} = 357 \text{ N·m}, \qquad M_{compression} = \frac{120 \times 3.88 \times 10^5}{16.5} = 2813 \text{ N·m}$$
+
+   The smaller one governs: 357 N·m. ✅
+
+4. **Flange at the bottom.** The same section turned over: now tension is at the flange face, 16.5 mm away, and compression at the web tip, 43.5 mm away:
+
+   $$M_{tension} = \frac{40 \times 3.88 \times 10^5}{16.5} = 938 \text{ N·m}, \qquad M_{compression} = \frac{120 \times 3.88 \times 10^5}{43.5} = 1071 \text{ N·m}$$
+
+   The smaller one governs: 938 N·m. ✅
+
+5. **Answer and check.** Put the flange at the bottom, on the tension side. The rib then carries 938 N·m instead of 357 N·m, 2.6 times as much, with the same metal. The rule for a material weak in tension: keep its tension face close to the neutral axis. For steel, equal in tension and compression, the two ways up would carry the same moment. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and next steps
 
 <InArticleAd />

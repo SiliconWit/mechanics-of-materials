@@ -168,6 +168,23 @@ For $d = 20\ \text{mm}$: $A = 314.16\ \text{mm}^2$, $\sigma = 47.75\ \text{MPa}$
 
 The bar must fit inside a housing that limits the diameter to 12 mm. The load remains $15\,000\ \text{N}$ and the material is still steel. Compute the safety factor at $d = 12\ \text{mm}$ and state whether the bar survives, then find the minimum diameter (in whole millimetres) that keeps $\text{SF}$ above 2.0.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Stress at 12 mm.** $A = \pi \times 12^2/4 = 113.10\ \text{mm}^2$, so $\sigma = 15\,000/113.10 = 132.63\ \text{MPa}$. ✅
+
+2. **Safety factor at 12 mm.** $\text{SF} = 250/132.63 = 1.88$. The bar does not yield (SF above 1), but it misses the target of 2.0. ✅
+
+3. **Smallest diameter for SF 2.0.** The stress may be at most $250/2.0 = 125\ \text{MPa}$, so $A \geq 15\,000/125 = 120\ \text{mm}^2$ and $d \geq \sqrt{4 \times 120/\pi} = 12.36\ \text{mm}$. In whole millimetres: $d = 13\ \text{mm}$, which gives $\sigma = 113.01\ \text{MPa}$ and $\text{SF} = 2.21$. ✅
+
+4. **Answer.** At 12 mm the safety factor is 1.88: the bar survives but is not acceptable. It needs 13 mm, which the housing does not allow. To keep 12 mm, use a steel with a yield strength of at least $2.0 \times 132.63 = 265\ \text{MPa}$, or lower the load. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 2: Compound Bar in Parallel, Load Splitting by Stiffness
@@ -273,6 +290,23 @@ $A_1 = 490.87\ \text{mm}^2$, $A_2 = 706.86\ \text{mm}^2$, $k_1 = 327\,249\ \text
 ### Design Question
 
 A designer replaces the 30 mm aluminium member with one of the same diameter in brass ($E = 100\ \text{GPa}$, $\sigma_{\text{yield}} = 200\ \text{MPa}$). Without running the simulator, predict whether steel now carries a larger or smaller fraction of the total load than in the original aluminium case, and which member will govern the safety-factor check.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Prediction.** Brass ($E = 100\ \text{GPa}$) is stiffer than aluminium ($69\ \text{GPa}$), so the second member takes a larger share and steel a smaller one. ✅
+
+2. **Check by numbers.** $k_1 = 490.87 \times 200\,000/300 = 327\,249\ \text{N/mm}$ and $k_2 = 706.86 \times 100\,000/300 = 235\,619\ \text{N/mm}$. Steel carries $327\,249/562\,868 = 58.1$ percent, down from 66.8 percent: $F_1 = 11\,628\ \text{N}$, $F_2 = 8\,372\ \text{N}$. ✅
+
+3. **Stresses and safety factors.** Steel: $11\,628/490.87 = 23.69\ \text{MPa}$, $\text{SF}_1 = 250/23.69 = 10.6$. Brass: $8\,372/706.86 = 11.84\ \text{MPa}$, $\text{SF}_2 = 200/11.84 = 16.9$. ✅
+
+4. **Answer.** Steel now carries a smaller fraction, 58.1 percent, and steel still governs with $\text{SF} = 10.6$. In a parallel bar the stress ratio equals the modulus ratio, so the brass stress is half the steel stress ($200/100 = 2$), while the brass yield strength is only 20 percent lower. Steel keeps the smaller safety factor. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -386,6 +420,23 @@ Segment A (aluminium, $d = 28\ \text{mm}$): $A_A = 615.75\ \text{mm}^2$, $\sigma
 
 If the designer was allowed to change only one segment's diameter to equalise the safety factors of both segments, which segment should be changed and to what diameter? Derive the required area from the condition $\text{SF}_A = \text{SF}_B$.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Write each safety factor with the same force.** $\text{SF}_A = 240 A_A/P$ and $\text{SF}_B = 200 A_B/P$. Setting them equal gives $240\,A_A = 200\,A_B$. ✅
+
+2. **Option 1: enlarge the brass segment** (the one that governs). $A_B = 1.2\,A_A = 1.2 \times 615.75 = 738.90\ \text{mm}^2$, so $d_B = 30.67\ \text{mm}$. Both safety factors become 12.32. ✅
+
+3. **Option 2: reduce the aluminium segment.** $A_A = A_B/1.2 = 452.39/1.2 = 376.99\ \text{mm}^2$, so $d_A = 21.91\ \text{mm}$. Both safety factors become 7.54. ✅
+
+4. **Answer.** Change the brass segment, the weak link, to $d_B = 30.7\ \text{mm}$: both segments then reach $\text{SF} = 12.3$. Reducing the aluminium to 21.9 mm also equalises them, but only by lowering the aluminium to the brass value of 7.54; choose it only if the margin of 7.54 is enough and mass matters more. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 4: Material Comparison, Steel versus Aluminium at a Stiffness Target
@@ -486,6 +537,23 @@ At $d = 20\ \text{mm}$: $\sigma = 47.75\ \text{MPa}$ (identical for both, same g
 
 If the design team adds a weight budget that says "the bar must weigh less than 0.5 kg" (density of aluminium $= 2700\ \text{kg/m}^3$, density of steel $= 7850\ \text{kg/m}^3$), compute whether the steel or aluminium bar at its minimum stiffness-governed diameter satisfies the weight constraint. State which material simultaneously meets both the deflection limit and the weight budget.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Steel bar at its minimum diameter**, $d = 13.82\ \text{mm}$, $L = 400\ \text{mm}$: volume $= \pi \times 13.82^2/4 \times 400 = 60\,000\ \text{mm}^3 = 6.00 \times 10^{-5}\ \text{m}^3$, mass $= 7850 \times 6.00 \times 10^{-5} = 0.471\ \text{kg}$. ✅
+
+2. **Aluminium bar at its minimum diameter**, $d = 23.53\ \text{mm}$: volume $= 173\,940\ \text{mm}^3$, mass $= 2700 \times 1.739 \times 10^{-4} = 0.470\ \text{kg}$. ✅
+
+3. **Why they are almost equal.** At the stiffness limit the area needed goes with $1/E$, so the mass goes with $\rho/E$: steel $7850/200 = 39.3$, aluminium $2700/69 = 39.1$. The two metals have almost the same stiffness per kilogram. ✅
+
+4. **Answer.** Both bars meet the deflection limit and the 0.5 kg budget: steel at 0.471 kg and aluminium at 0.470 kg. Aluminium is lighter by about 1 g, which is no real difference, so choose on cost, space (steel is 13.8 mm, aluminium 23.5 mm) or corrosion. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 5: Stiffness Matching, Resizing the Softer Member for Equal Load Share
@@ -574,6 +642,23 @@ $k_1$ (steel, $d_1 = 25\ \text{mm}$) $= 327\,249.23\ \text{N/mm}$. The required 
 ### Design Question
 
 Instead of enlarging the aluminium diameter, a designer proposes shortening the aluminium member's length (keeping $L_{\text{steel}} = 300\ \text{mm}$). Derive the aluminium length that would also equalise the stiffnesses, state whether it is physically possible in this configuration, and explain the constraint.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Condition for equal stiffness.** $k_2 = A_2 E_2/L_2 = k_1$, so $L_2 = A_2 E_2/k_1$. ✅
+
+2. **Put in the numbers.** $L_2 = 706.86 \times 69\,000/327\,249 = 149.0\ \text{mm}$, about half the 300 mm of the steel member. ✅
+
+3. **Is it possible?** No. In a parallel bar both members sit between the same two rigid end plates, so both must have the same length, 300 mm. That shared length is the reason both shorten by the same amount. A 149 mm aluminium rod would not reach the second plate. ✅
+
+4. **Answer.** On paper $L_2 = 149\ \text{mm}$, but it cannot be built in this arrangement: equal lengths are what make it a parallel bar. To match stiffness at the same length, change the area (the 42.56 mm diameter of this experiment) or the material. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -682,6 +767,23 @@ $A_1 = 314.16\ \text{mm}^2$, $A_2 = 380.13\ \text{mm}^2$, $k_1 = 251\,327.41\ \t
 ### Design Question
 
 A revised design requirement raises the required safety factor to $\text{SF} \geq 6.0$. The titanium member's area is fixed. Determine whether the designer should increase or decrease $d_1$ to meet $\text{SF}_1 = 6.0$ on steel, explain why the direction is counterintuitive (hint: consider how $F_1$ changes as $A_1$ grows), and compute the required $d_1$.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Steel stress in terms of $A_1$.** Both members have the same strain, $\varepsilon = P/(E_1A_1 + E_2A_2)$, so $\sigma_1 = E_1 P/(E_1A_1 + E_2A_2)$. A larger $A_1$ makes the bottom larger, so $\sigma_1$ falls: increase $d_1$. ✅
+
+2. **Why it feels wrong.** A larger steel member is stiffer, so it attracts more of the load: $F_1$ rises as $A_1$ grows. The stress still falls, but more slowly than $1/A_1$, so the steel must grow more than a single-bar calculation suggests. ✅
+
+3. **Required size.** For $\text{SF}_1 = 6.0$, $\sigma_1 = 250/6.0 = 41.67\ \text{MPa}$. Then $E_1A_1 + E_2A_2 = E_1 P/\sigma_1 = 200\,000 \times 30\,000/41.67 = 1.440 \times 10^8\ \text{N}$. With $E_2A_2 = 114\,000 \times 380.13 = 0.433 \times 10^8\ \text{N}$, $A_1 = 503.3\ \text{mm}^2$ and $d_1 = 25.3\ \text{mm}$. ✅
+
+4. **Answer.** Increase $d_1$ from 20 mm to at least 25.3 mm; with $d_1 = 26\ \text{mm}$ the steel has $\text{SF} = 6.23$ and the titanium about 38. The steel now carries 21.3 kN of the 30 kN, more than before, yet its stress is lower. ✅
+
+</Steps>
+
+</details>
 
 ---
 

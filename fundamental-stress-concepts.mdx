@@ -428,6 +428,225 @@ Normal stress and shear stress are checked separately. A pin that is safe when p
 You cannot measure stress directly, but you can measure strain. Bond a foil strain gauge (a thin resistor whose resistance changes when it is stretched) to the part along the load direction. Multiply the strain it reads by Young's modulus, and you have the real stress. A quarter-bridge circuit into an HX711 or an instrumentation amplifier, read by an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/), gives a value that you can [trend on siliconwit.io](https://siliconwit.io) and compare with the yield limit.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Piston rod of a pneumatic gripper
+
+A pneumatic cylinder closes the jaws of a gripper on a packing line. When the jaws grip, the steel piston rod is pulled along its length.
+
+```text
+  cylinder                                gripper jaw
+  ┃┌──────────────────────────────────┐
+  ┃│   steel piston rod, d = 12 mm    │──────► F = 5.0 kN
+  ┃└──────────────────────────────────┘
+  ┃◄──────────── L = 180 mm ─────────►│
+```
+
+**Given:**
+- Piston rod: solid round steel, diameter $d = 12$ mm, length $L = 180$ mm
+- Pull on the rod: $F = 5.0$ kN $= 5000$ N
+- Steel: $E = 200$ GPa $= 200{,}000$ MPa, $\sigma_{yield} = 350$ MPa
+
+**Find:** the tensile stress in the rod, its safety factor against yield, and how much the rod stretches.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Area of the rod.** The rod is round:
+
+   $$A = \frac{\pi d^2}{4} = \frac{\pi \times 12^2}{4} = 113.1 \text{ mm}^2$$ ✅
+
+2. **Tensile stress**, force over area:
+
+   $$\sigma = \frac{F}{A} = \frac{5000 \text{ N}}{113.1 \text{ mm}^2} = 44.2 \text{ MPa}$$ ✅
+
+3. **Safety factor**, yield strength over stress:
+
+   $$\text{SF} = \frac{\sigma_{yield}}{\sigma} = \frac{350}{44.2} = 7.9$$ ✅
+
+4. **Stretch of the rod.** The strain is $\sigma/E = 44.2/200{,}000 = 2.21 \times 10^{-4}$, and the stretch is strain times length:
+
+   $$\delta_L = \epsilon L = 2.21 \times 10^{-4} \times 180 \text{ mm} = 0.040 \text{ mm}$$ ✅
+
+5. **Answer and check.** 44.2 MPa, a safety factor of 7.9, and a stretch of 0.040 mm (40 micrometres). The stretch is far smaller than the travel of the jaws, so the gripper does not notice it. The large safety factor leaves room for the shock when the jaws close fast. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Pin in the elbow joint of a robot arm
+
+The elbow of a small robot arm joins two links with one steel pin. The links overlap, as in panel (a) of the figure above, so the pin would be cut at one plane.
+
+```text
+                     pin, d = 6 mm
+                          ┃
+  4.2 kN ◄────── ┌────────┼───┐
+                 │ link A ┃   │
+                 └────────┼───┘   shear plane
+                     ┌────┼───────────┐
+                     │    ┃  link B   │ ──────► 4.2 kN
+                     └────┼───────────┘
+                          ┃
+```
+
+**Given:**
+- Pin: steel, diameter $d = 6$ mm, $\sigma_{yield} = 350$ MPa
+- Load through the joint: $F = 4.2$ kN $= 4200$ N
+- Shear yield strength: $\tau_{yield} \approx 0.577\,\sigma_{yield}$
+- Required safety factor: 3.0
+
+**Find:** the safety factor of the pin as it is, and the smallest whole-millimetre pin that reaches a safety factor of 3.0 if the joint is changed to a clevis (double shear).
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Shear yield strength** of the pin steel:
+
+   $$\tau_{yield} = 0.577 \times 350 = 202 \text{ MPa}$$ ✅
+
+2. **Area of one section of the pin:**
+
+   $$A = \frac{\pi d^2}{4} = \frac{\pi \times 6^2}{4} = 28.3 \text{ mm}^2$$ ✅
+
+3. **Single shear, as built.** One section carries the whole load:
+
+   $$\tau = \frac{F}{A} = \frac{4200}{28.3} = 148.5 \text{ MPa}, \qquad \text{SF} = \frac{202}{148.5} = 1.36$$
+
+   This is far below 3.0. ✅
+
+4. **The same pin in a clevis.** Two sections share the load, so the stress halves and the safety factor doubles: $\tau = 74.3$ MPa and $\text{SF} = 2.72$. It is still below 3.0. ✅
+
+5. **Shear area needed in double shear** for a safety factor of 3.0:
+
+   $$A_{shear} = \frac{F \times \text{SF}}{\tau_{yield}} = \frac{4200 \times 3.0}{202} = 62.4 \text{ mm}^2$$ ✅
+
+6. **Smallest pin.** In double shear $A_{shear} = 2 \times \pi d^2/4$, so
+
+   $$d = \sqrt{\frac{2 A_{shear}}{\pi}} = \sqrt{\frac{2 \times 62.4}{\pi}} = 6.30 \text{ mm}$$
+
+   Choose a 7 mm pin. Check: $\tau = 4200/(2 \times 38.5) = 54.6$ MPa and $\text{SF} = 202/54.6 = 3.70$. ✅
+
+7. **Answer and check.** As built the pin has a safety factor of only 1.36. A 7 mm pin in a clevis gives 3.70. Changing the joint alone doubles the safety factor, and a slightly larger pin does the rest. If the next standard pin size in your parts store is 8 mm, use it: the safety factor rises to 4.8. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Aluminum spacer in a press fixture
+
+A press fixture holds a part between two plates. Four aluminum spacers set the gap between the plates, and each spacer slides in a reamed hole of diameter 20.01 mm. Each spacer carries a quarter of the press force.
+
+```text
+              F = 12 kN
+                  │
+                  ▼
+           ┌─────────────┐
+           │             │
+           │  aluminum   │   L = 60 mm
+           │   spacer    │
+           │             │
+           └─────────────┘
+           ◄─ d = 20 mm ─►
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+              base plate
+```
+
+**Given:**
+- Spacer: solid aluminum, diameter $d = 20$ mm, length $L = 60$ mm
+- Force on one spacer: $F = 12$ kN $= 12{,}000$ N, in compression
+- Aluminum: $E = 70$ GPa $= 70{,}000$ MPa, Poisson's ratio $\nu = 0.33$
+- Hole for the spacer: 20.01 mm
+
+**Find:** how much the spacer shortens, how much its diameter grows, and whether it still slides in its hole under load.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Area and stress:**
+
+   $$A = \frac{\pi \times 20^2}{4} = 314.2 \text{ mm}^2, \qquad \sigma = \frac{12{,}000}{314.2} = 38.2 \text{ MPa (compression)}$$ ✅
+
+2. **Strain along the spacer:**
+
+   $$\epsilon = \frac{\sigma}{E} = \frac{38.2}{70{,}000} = 5.46 \times 10^{-4}$$ ✅
+
+3. **Shortening**, strain times length:
+
+   $$\delta_L = 5.46 \times 10^{-4} \times 60 = 0.033 \text{ mm}$$ ✅
+
+4. **Lateral strain.** A spacer that is squeezed along its length becomes fatter. Poisson's ratio gives the size of the lateral strain:
+
+   $$\epsilon_{lateral} = \nu \, \epsilon = 0.33 \times 5.46 \times 10^{-4} = 1.80 \times 10^{-4}$$ ✅
+
+5. **Growth of the diameter**, lateral strain times diameter:
+
+   $$\Delta d = 1.80 \times 10^{-4} \times 20 = 0.0036 \text{ mm}$$
+
+   The new diameter is 20.0036 mm, less than the 20.01 mm hole. ✅
+
+6. **Answer and check.** The spacer shortens by 0.033 mm and its diameter grows by 0.0036 mm, so it still slides in the hole with 0.006 mm to spare. Sanity check: the lateral change is about a third of the strain along the spacer, as $\nu = 0.33$ says, and both are small because the stress is far below the yield strength of aluminum. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Tie rod for a CNC router frame
+
+A steel tie rod holds the two side plates of a CNC router frame at a fixed distance. The cutting forces pull on the rod. The rod must be strong enough, and it must also stretch very little, or the gantry moves out of square.
+
+```text
+  side plate                                   side plate
+  ┃┌────────────────────────────────────────────┐┃
+  ┃│         steel tie rod, diameter d          │┃
+  ┃└────────────────────────────────────────────┘┃
+  ┃◄──────────────── L = 400 mm ────────────────►┃
+           the rod carries a pull of 8 kN
+```
+
+**Given:**
+- Pull on the rod: $F = 8$ kN $= 8000$ N
+- Length: $L = 400$ mm
+- Largest allowed stretch: $\delta_{allow} = 0.05$ mm
+- Required safety factor against yield: 3.0
+- Steel: $E = 200$ GPa $= 200{,}000$ MPa, $\sigma_{yield} = 350$ MPa
+
+**Find:** the smallest whole-millimetre rod diameter that meets both the strength limit and the stretch limit, and which of the two limits decides it.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Area needed for strength.** The stress must stay below $\sigma_{yield}/\text{SF} = 350/3 = 116.7$ MPa:
+
+   $$A_{strength} = \frac{F}{116.7} = \frac{8000}{116.7} = 68.6 \text{ mm}^2 \quad \Rightarrow \quad d = \sqrt{\frac{4A}{\pi}} = 9.3 \text{ mm}$$ ✅
+
+2. **Area needed for stiffness.** The stretch is $\delta = FL/(AE)$, so the area must be at least:
+
+   $$A_{stiffness} = \frac{FL}{E\,\delta_{allow}} = \frac{8000 \times 400}{200{,}000 \times 0.05} = 320 \text{ mm}^2 \quad \Rightarrow \quad d = 20.2 \text{ mm}$$ ✅
+
+3. **Choose the rod.** The larger diameter governs, so choose $d = 21$ mm. The stretch limit decides the size. ✅
+
+4. **Check the 21 mm rod.** $A = 346.4$ mm², so
+
+   $$\delta = \frac{8000 \times 400}{346.4 \times 200{,}000} = 0.046 \text{ mm}, \qquad \sigma = \frac{8000}{346.4} = 23.1 \text{ MPa}, \qquad \text{SF} = 15.2$$ ✅
+
+5. **Answer and check.** A 21 mm rod. The stretch limit needs more than four times the area that the strength limit needs. A rod sized only for strength (10 mm) would stretch 0.20 mm, four times the limit. On a machine that must hold a position, check the stretch first. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and Next Steps
 
 <InArticleAd />

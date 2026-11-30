@@ -167,6 +167,23 @@ The ratio is exactly 2.00 for every wall thickness because $\sigma_{\text{hoop}}
 
 A cylinder and a sphere are both designed to hold the same internal pressure. The cylinder splits lengthwise under overpressure while the sphere does not split along any preferred line. What does the 2:1 ratio of hoop to longitudinal stress tell you about which seam orientation on a welded cylinder is the most critical to inspect?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Which stress opens which seam.** A seam that runs along the length of the cylinder is pulled apart by the stress across it, which is the hoop stress. A seam that runs around the circumference is pulled apart by the longitudinal stress. ✅
+
+2. **Numbers for the air-tank preset.** The long seam carries $\sigma_{\text{hoop}} = 50\ \text{MPa}$; the round seam carries $\sigma_{\text{long}} = 25\ \text{MPa}$, half as much. ✅
+
+3. **Link to the failure shape.** This is why an overpressured cylinder splits lengthwise: the crack runs along the length, at right angles to the hoop stress. A sphere has the same stress in every direction, so it has no preferred line. ✅
+
+4. **Answer.** Inspect the longitudinal seams first: they carry twice the stress of the circumferential seams. Pressure vessel rules ask for more inspection, and a better joint efficiency, on the long seams for the same reason. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 2: Wall-Thickness Sizing for a Target Safety Factor
@@ -255,6 +272,23 @@ The existing 10 mm wall gives a von Mises safety factor of only 1.73, which is b
 ### Design Question
 
 The pipeline is upgraded to a higher-grade steel with $\sigma_{\text{yield}} = 500\ \text{MPa}$. Keeping $\text{SF} = 2.5$, what is the new $t_{\min}$, and by what percentage has the required wall thickness decreased compared with the $360\ \text{MPa}$ grade?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Sizing formula from this experiment.** $t_{\min} = \sqrt{0.75}\; p\, r\, \text{SF}/\sigma_{\text{yield}}$. ✅
+
+2. **New minimum wall.** $t_{\min} = 0.866 \times 8 \times 300 \times 2.5/500 = 10.39\ \text{mm}$. ✅
+
+3. **Change.** From 14.43 mm to 10.39 mm, a decrease of $1 - 10.39/14.43 = 28\ \text{percent}$, which is the same as $1 - 360/500$, because $t_{\min}$ is inversely proportional to the yield strength. ✅
+
+4. **Answer.** $t_{\min} = 10.4\ \text{mm}$, 28 percent thinner than with the 360 MPa steel. The existing 10 mm wall is still just too thin: it would give $\text{SF} = 2.41$. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -372,6 +406,23 @@ The sphere wall stress is exactly $100\ \text{MPa}$ (equal in both directions, $
 
 A designer proposes using a hemispherical end cap on a cylindrical pressure vessel rather than a flat plate or an ellipsoidal head. What wall thickness should the hemispherical cap have relative to the cylinder body to carry the same hoop safety factor, and why do pressure vessel codes often specify a thinner hemispherical cap?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Stress in each part.** Cylinder body: $\sigma_{\text{hoop}} = pr/t_{cyl}$. Hemispherical cap, a half sphere of the same radius: $\sigma = pr/(2t_{cap})$ in every direction. ✅
+
+2. **Same largest stress.** $pr/(2t_{cap}) = pr/t_{cyl}$ gives $t_{cap} = t_{cyl}/2$. For the air tank, a 4 mm body would need only a 2 mm cap for the same 50 MPa. ✅
+
+3. **On the von Mises basis of the simulator.** Cylinder: $\sigma_{vm} = 0.866\,pr/t_{cyl}$; cap: $\sigma_{vm} = pr/(2t_{cap})$. Equal when $t_{cap} = 0.577\,t_{cyl}$, a little more than half. ✅
+
+4. **Answer.** About half the body thickness (0.5 on the largest stress, 0.58 on von Mises). Codes allow a thinner hemispherical head because a sphere carries pressure with half the stress of a cylinder. Where the two meet, the thickness must change gradually, with a taper, because the cylinder and the cap grow by different amounts under pressure and a sudden step adds bending stress at the joint. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 4: Thin-Wall Validity Boundary
@@ -487,6 +538,25 @@ At $r/t = 4$ the thin-wall formula underestimates the true inner-surface hoop st
 
 A hydraulic cylinder operates at $35\ \text{MPa}$ with a bore of $80\ \text{mm}$ ($r = 40\ \text{mm}$) and a wall of $15\ \text{mm}$ ($r/t = 2.7$). Is the thin-wall formula appropriate here? If not, what does the Lame inner-surface stress give, and how does it compare with the thin-wall prediction?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Check the ratio.** $r/t = 40/15 = 2.7$, far below 10. The thin-wall formula is not appropriate. ✅
+
+2. **Thin-wall value.** $\sigma_{\text{hoop}} = pr/t = 35 \times 40/15 = 93.3\ \text{MPa}$. ✅
+
+3. **Lamé value at the inner surface**, with $r_i = 40\ \text{mm}$ and $r_o = 55\ \text{mm}$:
+
+   $$\sigma_{\theta,inner} = p\,\frac{r_o^2 + r_i^2}{r_o^2 - r_i^2} = 35 \times \frac{3025 + 1600}{3025 - 1600} = 113.6\ \text{MPa}$$ ✅
+
+4. **Answer.** No: at $r/t = 2.7$ the thin-wall formula gives 93.3 MPa while the true inner-surface stress is 113.6 MPa. The thin-wall value is 18 percent too low, on the unsafe side, which fits the trend of the table above (12 percent at $r/t = 4$). Hydraulic cylinders are thick-walled and need the Lamé equations. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 5: Biaxial Failure Check via von Mises
@@ -593,6 +663,25 @@ The von Mises $\sigma_{\text{vm}} = 108.25\ \text{MPa}$, not $125\ \text{MPa}$ (
 ### Design Question
 
 For a pure pressure vessel wall ($\sigma_{\text{hoop}} = 2 \sigma_{\text{long}}$, $\sigma_3 = 0$), prove algebraically that $\sigma_{\text{vm}} = \sqrt{0.75}\, \sigma_{\text{hoop}}$ and that the Tresca equivalent stress equals $\sigma_{\text{hoop}}$. Which criterion is more conservative for this state, and by what percentage?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Put the cylinder state into von Mises.** With $\sigma_1 = \sigma_h$, $\sigma_2 = \sigma_h/2$, $\sigma_3 = 0$:
+
+   $$\sigma_{vm} = \sqrt{\sigma_h^2 - \sigma_h \cdot \tfrac{\sigma_h}{2} + \tfrac{\sigma_h^2}{4}} = \sigma_h\sqrt{1 - 0.5 + 0.25} = \sqrt{0.75}\,\sigma_h = 0.866\,\sigma_h$$ ✅
+
+2. **Tresca.** The largest difference between any two principal stresses is $\sigma_1 - \sigma_3 = \sigma_h - 0 = \sigma_h$, so the Tresca equivalent stress is $\sigma_h$. ✅
+
+3. **Compare.** Tresca/von Mises $= 1/0.866 = 1.155$. Tresca gives an equivalent stress 15.5 percent higher, so a safety factor 13.4 percent lower. ✅
+
+4. **Answer.** $\sigma_{vm} = \sqrt{0.75}\,\sigma_h$ and the Tresca equivalent is $\sigma_h$. Tresca is the more conservative criterion for a pressure vessel wall, by 15.5 percent in equivalent stress, as the boiler result shows (SF 2.00 against 2.31). ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -729,6 +818,23 @@ At the rated fill pressure of $23\ \text{MPa}$, $\text{SF} = 1.77$, which means 
 ### Design Question
 
 The cylinder is to be redesigned to achieve $\text{SF} = 2.0$ at $p = 23\ \text{MPa}$ while keeping the same diameter ($d = 170\ \text{mm}$) and the same yield-strength steel ($\sigma_{\text{yield}} = 500\ \text{MPa}$). What new wall thickness is required, and by what percentage does the vessel mass increase compared with the current $6\ \text{mm}$ wall (assume mass is proportional to wall cross-sectional area, approximately $2 \pi r t$ per unit length)?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Wall for SF 2.0.** $t = \sqrt{0.75}\; p\, r\, \text{SF}/\sigma_{\text{yield}} = 0.866 \times 23 \times 85 \times 2.0/500 = 6.77\ \text{mm}$. ✅
+
+2. **Practical size.** Round up to 7.0 mm. Check: $\sigma_{vm} = 0.866 \times 23 \times 85/7 = 241.9\ \text{MPa}$ and $\text{SF} = 500/241.9 = 2.07$. ✅
+
+3. **Mass increase.** Mass goes with $t$: $6.77/6 = 1.129$, so 12.9 percent heavier at the exact thickness, and $7/6 = 1.167$, 16.7 percent heavier at 7 mm. ✅
+
+4. **Answer.** A wall of 6.77 mm (7 mm in practice) gives $\text{SF} = 2.0$ at 23 MPa, for 13 to 17 percent more mass. For a cylinder that a diver carries, that extra mass is a real cost. ✅
+
+</Steps>
+
+</details>
 
 ---
 

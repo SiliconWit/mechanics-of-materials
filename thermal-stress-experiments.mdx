@@ -165,6 +165,23 @@ For $L = 1000$ mm and $\Delta T = 80$ °C, the free expansions are: Steel 0.9600
 
 A machine has an aluminium column and a steel frame, both $L = 400$ mm, heated by 60 °C. If the ends are free, how much does each part grow, and which direction does the relative motion go? If the parts were then bolted together at both ends, which one would end up in compression?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Free growth of each part.** Aluminium: $\delta = 23 \times 10^{-6} \times 400 \times 60 = 0.552\ \text{mm}$. Steel: $\delta = 12 \times 10^{-6} \times 400 \times 60 = 0.288\ \text{mm}$. ✅
+
+2. **Relative motion.** The aluminium grows $0.552 - 0.288 = 0.264\ \text{mm}$ more than the steel, so the free end of the column moves past the end of the frame by 0.264 mm. ✅
+
+3. **Bolted at both ends.** Now both must end at one common length, between the two free lengths. The aluminium is held back from its free growth, and the steel is pulled beyond its own. ✅
+
+4. **Answer.** Free: aluminium 0.552 mm, steel 0.288 mm, a difference of 0.264 mm in favour of the aluminium. Bolted: the aluminium column (larger $\alpha$) ends in compression and the steel frame in tension, with equal and opposite forces and no external load. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 2: Fully Constrained Member
@@ -260,6 +277,23 @@ $\sigma = -360.00$ MPa for every length. The steel yield strength is 250 MPa, so
 ### Design Question
 
 A steam pipe runs at 250 °C and is installed at 20 °C, giving $\Delta T = 230$ °C. If the pipe material is steel (yield 250 MPa), what is the thermal stress under full constraint, and what is the minimum gap per metre of pipe length that would keep the stress below yield?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Stress under full constraint.** $\sigma = E\alpha\Delta T = 200\,000 \times 12 \times 10^{-6} \times 230 = 552\ \text{MPa}$ in compression, more than twice the 250 MPa yield. ✅
+
+2. **Strain the walls may stop.** The pipe stays elastic while the stopped strain is at most $\sigma_{yield}/E = 250/200\,000 = 0.00125$. ✅
+
+3. **Gap per metre.** The free strain is $\alpha\Delta T = 12 \times 10^{-6} \times 230 = 0.00276$, so the gap must take $0.00276 - 0.00125 = 0.00151$ of the length: 1.51 mm per metre. ✅
+
+4. **Answer.** Fully constrained, 552 MPa: the pipe yields. A gap of at least 1.51 mm per metre keeps it at yield, with no margin; for a safety factor of 2 the gap must be $1000 \times (0.00276 - 0.000625) = 2.14\ \text{mm}$ per metre. In practice steam lines use expansion loops or bellows to take this growth. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -368,6 +402,23 @@ Contact threshold: $\Delta T_c = 5/(17 \times 10^{-6} \times 800) = 367.65$ °C.
 
 The same copper member operates at a maximum $\Delta T$ of 450 °C. With the current gap of 5 mm the stress reaches 163.80 MPa. What gap (to the nearest 0.5 mm) would keep the stress below 100 MPa at $\Delta T = 450$ °C, and what would the new contact threshold be?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Condition.** $\sigma = E(\alpha\Delta T - g/L) \leq 100\ \text{MPa}$, so $g \geq L(\alpha\Delta T - 100/E)$. ✅
+
+2. **Put in the numbers.** $g \geq 800 \times (17 \times 10^{-6} \times 450 - 100/117\,000) = 800 \times (0.00765 - 0.000855) = 5.44\ \text{mm}$. To the next 0.5 mm: $g = 5.5\ \text{mm}$. ✅
+
+3. **Check.** $\sigma = 117\,000 \times (0.00765 - 5.5/800) = 90.7\ \text{MPa}$, below 100 MPa. ✅
+
+4. **Answer.** A gap of 5.5 mm gives 90.7 MPa at $\Delta T = 450$ °C. The new contact threshold is $\Delta T_c = 5.5/(17 \times 10^{-6} \times 800) = 404.4$ °C, up from 367.65 °C. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 4: Material Comparison
@@ -475,6 +526,23 @@ Ranked by compressive stress magnitude at $\Delta T = 100$ °C: Steel -240.00 MP
 
 You need a constrained structural tie that can survive a full 200 °C temperature rise without yielding. Using only the simulator's five materials, which one gives the largest safety factor at that temperature rise, and what is the SF? Explain why titanium's very high yield strength dominates the answer.
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Stress at 200 °C under full constraint**, $\sigma = E\alpha \times 200$: steel 480.0, aluminium 317.4, copper 397.8, brass 380.0, titanium 196.1 MPa. ✅
+
+2. **Safety factors**, yield over stress: steel 0.52, aluminium 0.76, copper 0.53, brass 0.53, titanium $880/196.1 = 4.49$. ✅
+
+3. **Why titanium.** Its $E\alpha$, 0.98 MPa per °C, is the lowest of the five, but not by much: aluminium has 1.59. What sets titanium apart is its yield strength of 880 MPa, more than three times that of the others. The other four all yield. ✅
+
+4. **Answer.** Titanium, with $\text{SF} = 4.49$; every other material yields. A low $E\alpha$ lowers the stress, and a high yield strength raises the limit; titanium has both, and the yield strength is the larger effect. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 5: Safe Temperature Rise
@@ -575,6 +643,23 @@ Steel, $L = 1000$ mm, gap = 0: $\Delta T_{\text{safe}} = 104.17$ °C. Steel, gap
 ### Design Question
 
 A steel pipe (yield 250 MPa, $\alpha$ $12 \times 10^{-6}$/°C, $E$ 200 GPa) is 1500 mm long and experiences a maximum temperature rise of 200 °C during operation. The current design has no gap and the pipe yields. What is the minimum gap (to the nearest 0.5 mm) that keeps the pipe in the elastic range, and what safety factor does that gap give at $\Delta T = 200$ °C?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Smallest gap to stay elastic.** $g \geq L(\alpha\Delta T - \sigma_{yield}/E) = 1500 \times (12 \times 10^{-6} \times 200 - 250/200\,000) = 1500 \times (0.00240 - 0.00125) = 1.725\ \text{mm}$. ✅
+
+2. **Round to 0.5 mm.** Rounding must go up, or the pipe yields: $g = 2.0\ \text{mm}$. ✅
+
+3. **Stress and safety factor with 2.0 mm.** $\sigma = 200\,000 \times (0.00240 - 2.0/1500) = 213.3\ \text{MPa}$, so $\text{SF} = 250/213.3 = 1.17$. ✅
+
+4. **Answer.** A 2.0 mm gap keeps the pipe elastic at $\Delta T = 200$ °C, with a safety factor of 1.17. That is a thin margin for a part that heats and cools many times; a gap of 2.5 mm would give $\sigma = 146.7\ \text{MPa}$ and $\text{SF} = 1.70$. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -685,6 +770,23 @@ No gap: $\sigma = -288.00$ MPa, which exceeds the steel yield of 250 MPa (YIELDS
 ### Design Question
 
 The same rail segment must now survive a service temperature range from -30 °C (cold installation) to +90 °C (hot summer rail surface), giving $\Delta T = 120$ °C. If the track has a segment-to-segment spacing that means you can only accommodate a total gap of 0.8 mm per metre of rail, what material from the simulator's library would give the highest safety factor at that gap allocation, and why?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Stress with a gap of 0.8 mm per metre.** $\sigma = E(\alpha\Delta T - 0.0008)$ with $\Delta T = 120$ °C. ✅
+
+2. **Each material.** Steel: $200\,000 \times (0.00144 - 0.0008) = 128.0\ \text{MPa}$, SF 1.95. Aluminium: 135.2 MPa, SF 1.77. Copper: 145.1 MPa, SF 1.45. Brass: 148.0 MPa, SF 1.35. Titanium: $114\,000 \times (0.001032 - 0.0008) = 26.4\ \text{MPa}$, SF 33. ✅
+
+3. **Why titanium.** Its free strain at 120 °C, 0.00103, is only a little more than the 0.0008 the gap takes up, so very little growth is stopped, and its yield strength is high. ✅
+
+4. **Answer.** Titanium gives by far the highest safety factor, about 33. For a real rail, titanium would cost far too much; among the practical materials, steel is best, with $\text{SF} = 1.95$, because its low $\alpha$ means the 0.8 mm per metre takes up more than half of its growth. ✅
+
+</Steps>
+
+</details>
 
 ---
 

@@ -149,7 +149,24 @@ As a check, $\sigma_1 + \sigma_2$ must equal $\sigma_x + \sigma_y$: $94.0 + (-34
 
 ### Design question
 
-If you doubled only $\tau_{xy}$, would $\sigma_1$ grow faster or slower than the increase in $\tau_{xy}$? Use the $R$ expression to argue why a state already dominated by shear is less sensitive to extra shear than a state dominated by normal stress.
+If you doubled only $\tau_{xy}$, would $\sigma_1$ grow faster or slower than the increase in $\tau_{xy}$? Use the $R$ expression to argue whether a state already dominated by shear is more or less sensitive to extra shear than a state dominated by normal stress.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Double the shear in the preset.** With $\tau_{xy} = 80\ \text{MPa}$: $R = \sqrt{50^2 + 80^2} = 94.3\ \text{MPa}$ and $\sigma_1 = 30 + 94.3 = 124.3\ \text{MPa}$. The shear rose by 40 MPa; $\sigma_1$ rose by only 30.3 MPa, from 94.0. ✅
+
+2. **Why slower.** $R = \sqrt{a^2 + \tau^2}$ with $a = (\sigma_x - \sigma_y)/2$. The two terms add as the sides of a right triangle, so $R$ grows by less than $\tau$ does: $dR/d\tau = \tau/R$, which is below 1. ✅
+
+3. **Shear-dominated against normal-dominated.** Double $\tau$ from 40 to 80 MPa with $a = 10\ \text{MPa}$: $R$ goes from 41.2 to 80.6 MPa, almost doubling. With $a = 100\ \text{MPa}$: $R$ goes from 107.7 to 128.1 MPa, only 19 percent more. ✅
+
+4. **Answer.** $\sigma_1$ grows more slowly than $\tau_{xy}$. A state already dominated by shear is the more sensitive one: there $\tau/R$ is close to 1 and $R$ follows the shear almost one to one. In a state dominated by normal stress, extra shear only tilts the triangle and adds little to $R$. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -248,6 +265,23 @@ Your table must read 70.0 and $-50.0$ MPa at 45 degrees, and $-20.0$ and $-40.0$
 
 A rosette is bonded with its reference axis 30 degrees off the principal direction. For the General plane stress preset, by how many megapascals does the measured $\sigma_{x'}$ fall below the true $\sigma_1$, and why does a small misalignment in angle cause only a second-order error in the peak normal stress?
 
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Stress on a plane turned by $\theta$ from the principal direction.** On Mohr's circle the point moves through $2\theta$ from $\sigma_1$: $\sigma_{x'} = \sigma_{avg} + R\cos 2\theta$. ✅
+
+2. **At 30 degrees.** $\sigma_{x'} = 30 + 64.0 \times \cos 60° = 30 + 32.0 = 62.0\ \text{MPa}$, which is 32.0 MPa below $\sigma_1 = 94.0\ \text{MPa}$, an error of 34 percent. ✅
+
+3. **Why a small error in angle matters little.** Near the peak, $\cos 2\theta \approx 1 - 2\theta^2$, so the error is about $2R\theta^2$: it grows with the square of the angle. At 5 degrees it is only $64.0 \times (1 - \cos 10°) = 0.97\ \text{MPa}$. ✅
+
+4. **Answer.** At 30 degrees the gauge reads 62.0 MPa, 32.0 MPa below $\sigma_1$. The peak of a cosine is flat, so a gauge a few degrees off the principal direction still reads almost the full value; 30 degrees is far from small. A three-gauge rosette removes the need to know the direction at all. ✅
+
+</Steps>
+
+</details>
+
 ---
 
 ## Experiment 3: Maximum shear and its plane
@@ -317,6 +351,23 @@ In the simulator the shear reads 64.0 MPa at 154 and at 155 degrees, and the nor
 ### Design question
 
 For a shaft in pure torsion the normal stresses $\sigma_x$ and $\sigma_y$ are both zero. Where do the maximum-shear planes lie relative to the shaft axis, and how does that explain a ductile shaft failing on a flat transverse face?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **The stress state.** Pure torsion gives $\sigma_x = \sigma_y = 0$ and $\tau_{xy} = \tau$, with $x$ along the axis. Mohr's circle is centred on the origin with radius $\tau$. ✅
+
+2. **Planes of maximum shear.** The points on the circle with the largest shear are the x face and the y face themselves: the plane across the shaft (transverse) and the plane along it (longitudinal). ✅
+
+3. **Ductile failure.** A ductile metal yields when the shear reaches its limit, and the cross-section is where each slice slides over the next. The shaft twists off on a flat face at right angles to its axis. ✅
+
+4. **Answer.** The maximum-shear planes are at 0 and 90 degrees to the axis: across the shaft and along it. A ductile shaft yields in shear, so it fails on the flat transverse face. The principal planes, at 45 degrees, matter for brittle materials. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -392,6 +443,23 @@ $\sigma_1 = +80\ \text{MPa}$, $\sigma_2 = -80\ \text{MPa}$, $\theta_p = 45$ deg.
 ### Design question
 
 Cast iron is roughly four times stronger in compression than in tension. Using the principal stresses of pure shear, predict which forty-five-degree surface (the one normal to $\sigma_1$ or the one normal to $\sigma_2$) a cast-iron shaft cracks on, and sketch the helix direction.
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Principal stresses in pure shear.** $\sigma_1 = +\tau$ and $\sigma_2 = -\tau$, at 45 degrees to the axis. Both have the same size. ✅
+
+2. **Which one cast iron cannot carry.** Cast iron is about four times weaker in tension, so the tension $\sigma_1$ reaches its limit first; the compression $\sigma_2$ is far from its limit. ✅
+
+3. **The crack surface.** The crack opens at right angles to $\sigma_1$, so the crack surface is the plane normal to $\sigma_1$. On the outside of the shaft the crack runs along the direction of $\sigma_2$, at 45 degrees to the axis, as a helix around the shaft. ✅
+
+4. **Answer.** It cracks on the surface normal to $\sigma_1$. Draw the shaft, draw the torque, and find the diagonal along which the surface is stretched: the crack runs across that diagonal, in a 45 degree helix. Twist a piece of chalk with your fingers and you will see it. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -469,6 +537,23 @@ Torsion brings one principal stress into compression although nothing pushes on 
 ### Design question
 
 Hold $T$ fixed and increase $M$. As bending grows, does $\theta_p$ move toward the shaft axis or away from it, and what does that say about where a fatigue crack will start to point as a shaft becomes bending-dominated?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Angle of the principal plane.** $\tan 2\theta_p = 2\tau_{xy}/\sigma_x$. With $T$ fixed and $M$ rising, $\sigma_x$ grows and $\tau_{xy}$ does not, so $\theta_p$ falls. ✅
+
+2. **Numbers.** With the values of this experiment, $\theta_p = \tfrac12 \arctan(2 \times 114.1/130.4) = 30.1°$. Double the moment, so $\sigma_x = 260.8\ \text{MPa}$: $\theta_p = \tfrac12 \arctan(228.2/260.8) = 20.6°$. ✅
+
+3. **Limit.** With no torsion, $\theta_p = 0$: $\sigma_1$ acts along the axis. ✅
+
+4. **Answer.** $\theta_p$ moves toward the shaft axis as bending grows. A fatigue crack grows at right angles to $\sigma_1$, so in a shaft that becomes bending-dominated the crack turns toward a plane across the shaft, at right angles to the axis, instead of the 45 degree helix of torsion. ✅
+
+</Steps>
+
+</details>
 
 ---
 
@@ -563,6 +648,23 @@ At $\tau_{xy} = 120\ \text{MPa}$ the von Mises stress is 250.6 MPa, just above y
 ### Design question
 
 Your shaft has a von Mises safety factor of 1.30 and a Tresca safety factor of 1.15. The design code you must follow specifies Tresca. Is the part acceptable for a required safety factor of 1.25, and what is the cheapest single change (material, diameter, or load path) to bring it into compliance?
+
+<details>
+<summary>**Answer**</summary>
+
+<Steps>
+
+1. **Verdict.** The code says Tresca, so the safety factor is 1.15, below the required 1.25. The part is not acceptable, although von Mises gives 1.30. ✅
+
+2. **Change of material.** The safety factor scales with the yield strength: it must rise by $1.25/1.15 = 1.087$, 8.7 percent. ✅
+
+3. **Change of diameter.** Both $\sigma$ and $\tau$ scale as $1/d^3$, so the safety factor scales as $d^3$: the diameter must rise by $(1.087)^{1/3} = 1.028$, 2.8 percent. ✅
+
+4. **Answer.** Not acceptable: Tresca gives 1.15. The cheapest single change is usually a diameter 2.8 percent larger, for example 35 mm to 36 mm, if the bearings and parts on the shaft allow it. Otherwise choose a steel with a yield strength 9 percent higher, or shorten the overhang that makes the bending moment. ✅
+
+</Steps>
+
+</details>
 
 ---
 

@@ -609,6 +609,209 @@ The largest bending stress and the largest shear stress are at different points,
 No single strain gauge can read a combined stress, but a rosette can: three gauges on one patch, at 0°, 45° and 90°. Bond it to the shaft surface at the critical section. Its three strains give, through Hooke's law, the normal stress and the shear stress that this lesson combines. Read the three channels with an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) and you can [trend the von Mises stress on siliconwit.io](https://siliconwit.io) and set an alarm well below the yield strength.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Motor shaft with a belt pulley
+
+A belt pulley on a motor shaft pulls the shaft sideways, which bends it, while the shaft also carries the motor torque. At the bearing next to the pulley both loads are largest.
+
+```text
+   motor          bearing      pulley
+  ┌───────┐         ┃         ┌───┐
+  │       ├═════════╋═════════┤   │
+  │       │  d = 20 mm        └───┘
+  └───────┘         ┃           │
+                                ▼ belt pull
+     at the bearing: M = 40 N·m, T = 30 N·m
+```
+
+**Given:**
+- Solid steel shaft, diameter $d = 20$ mm, $\sigma_{yield} = 350$ MPa
+- At the bearing: bending moment $M = 40$ N·m $= 40{,}000$ N·mm, torque $T = 30$ N·m $= 30{,}000$ N·mm
+
+**Find:** the bending stress, the torsional shear stress, the von Mises stress and the safety factor, and the safety factor by Tresca.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Bending stress** at the surface. For a solid round shaft $\sigma = Mc/I = 32M/(\pi d^3)$:
+
+   $$\sigma = \frac{32 \times 40{,}000}{\pi \times 20^3} = 50.9 \text{ MPa}$$ ✅
+
+2. **Torsional shear stress** at the surface, $\tau = Tr/J = 16T/(\pi d^3)$:
+
+   $$\tau = \frac{16 \times 30{,}000}{\pi \times 20^3} = 19.1 \text{ MPa}$$ ✅
+
+3. **Von Mises stress:**
+
+   $$\sigma_{vM} = \sqrt{\sigma^2 + 3\tau^2} = \sqrt{50.9^2 + 3 \times 19.1^2} = 60.7 \text{ MPa}$$ ✅
+
+4. **Safety factors.** Von Mises: $350/60.7 = 5.8$. Tresca: $\sqrt{50.9^2 + 4 \times 19.1^2} = 63.7$ MPa, so $350/63.7 = 5.5$. ✅
+
+5. **Answer and check.** $\sigma = 50.9$ MPa, $\tau = 19.1$ MPa, von Mises 60.7 MPa, a safety factor of 5.8 (5.5 by Tresca). The combined stress is larger than either stress alone and smaller than their sum, as the two-walks picture says. A shaft turns, so each point goes from tension to compression every turn: a factor near 5 is a sensible margin against fatigue. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Size the shaft of a fan with an overhung impeller
+
+A ventilation fan has its impeller on the end of the shaft, 120 mm past the last bearing. The weight of the impeller bends the shaft at that bearing, and the motor drives it through the same shaft.
+
+```text
+   motor           bearing          impeller
+  ┌──────┐            ┃            ┌──┐
+  │      ├════════════╋════════════┤  │
+  │      │            ┃            └──┘
+  └──────┘            ┃◄─ 120 mm ─►│
+                                   ▼ 150 N
+```
+
+**Given:**
+- Impeller weight: 150 N, at 120 mm from the bearing
+- Motor: 2.2 kW at 1450 rpm
+- Shaft steel: $\sigma_{yield} = 350$ MPa
+- Safety factor: 3.0 (the load repeats every turn)
+- Standard shaft sizes: 12, 15, 17, 20 mm
+
+**Find:** the bending moment and torque at the bearing, the smallest diameter, and the standard size to use.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Bending moment** at the bearing:
+
+   $$M = 150 \times 120 = 18{,}000 \text{ N·mm}$$ ✅
+
+2. **Torque** from the motor power and speed, $\omega = 2\pi \times 1450/60 = 151.8$ rad/s:
+
+   $$T = \frac{P}{\omega} = \frac{2200}{151.8} = 14.49 \text{ N·m} = 14{,}490 \text{ N·mm}$$ ✅
+
+3. **Smallest diameter**, from the sizing formula:
+
+   $$d = \sqrt[3]{\frac{32 \times SF}{\pi\,\sigma_{yield}} \sqrt{M^2 + 0.75\,T^2}} = \sqrt[3]{\frac{32 \times 3.0}{\pi \times 350} \sqrt{18{,}000^2 + 0.75 \times 14{,}490^2}} = 12.4 \text{ mm}$$ ✅
+
+4. **Choose a standard size.** 12 mm is too small, so use 15 mm. ✅
+
+5. **Check the 15 mm shaft:**
+
+   $$\sigma = \frac{32 \times 18{,}000}{\pi \times 15^3} = 54.3 \text{ MPa}, \quad \tau = \frac{16 \times 14{,}490}{\pi \times 15^3} = 21.9 \text{ MPa}, \quad \sigma_{vM} = 66.2 \text{ MPa}, \quad \text{SF} = 5.3$$ ✅
+
+6. **Answer and check.** The shaft needs at least 12.4 mm; use 15 mm, with a safety factor of 5.3. Here the bending moment is larger than the torque, so bending decides most of the size. A longer overhang raises $M$ in direct proportion: keep the impeller close to the bearing. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Tube of a robot tool arm with a side load
+
+A robot carries a tool on a short side bracket at the end of an aluminum tube. A force on the tool bends the tube and also twists it, because the force acts off the axis of the tube.
+
+```text
+  ┃                                             side bracket
+  ┃┌──────────────────────────────────────┐─────────────┐
+  ┃│      aluminum tube, 40 / 32 mm       │             │
+  ┃└──────────────────────────────────────┘             ▼ F = 300 N
+  ┃◄──────────── L = 500 mm ────────────►│◄─ 200 mm ──►│
+ robot flange (fixed)    the force acts 200 mm off the axis
+```
+
+**Given:**
+- Aluminum tube: outer diameter 40 mm, inner diameter 32 mm, $\sigma_{yield} = 240$ MPa
+- Length from the robot flange to the bracket: $L = 500$ mm
+- Force on the tool: $F = 300$ N, downward, 200 mm to the side of the tube axis
+
+**Find:** the bending moment and torque at the robot flange, the stresses there, and the safety factor by von Mises.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Loads at the flange.** The force bends the tube over its length and twists it through the bracket:
+
+   $$M = F L = 300 \times 500 = 150{,}000 \text{ N·mm}, \qquad T = F a = 300 \times 200 = 60{,}000 \text{ N·mm}$$ ✅
+
+2. **Section properties of the tube:**
+
+   $$I = \frac{\pi (40^4 - 32^4)}{64} = 74{,}190 \text{ mm}^4, \qquad J = 2I = 148{,}380 \text{ mm}^4$$ ✅
+
+3. **Bending stress** at the top of the tube, $c = 20$ mm:
+
+   $$\sigma = \frac{M c}{I} = \frac{150{,}000 \times 20}{74{,}190} = 40.4 \text{ MPa}$$ ✅
+
+4. **Torsional shear stress** at the surface, $r = 20$ mm:
+
+   $$\tau = \frac{T r}{J} = \frac{60{,}000 \times 20}{148{,}380} = 8.1 \text{ MPa}$$ ✅
+
+5. **Von Mises stress and safety factor:**
+
+   $$\sigma_{vM} = \sqrt{40.4^2 + 3 \times 8.1^2} = 42.8 \text{ MPa}, \qquad \text{SF} = \frac{240}{42.8} = 5.6$$ ✅
+
+6. **Answer and check.** At the flange $M = 150$ N·m and $T = 60$ N·m, giving 40.4 MPa and 8.1 MPa, von Mises 42.8 MPa and a safety factor of 5.6. The torsion adds only 6% to the bending stress here, because $\tau$ is small and it counts as $3\tau^2$ under a square root. Move the tool further to the side and that changes quickly. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Ball screw of an electric press
+
+An electric press pushes with a ball screw. The screw is squeezed along its length by the press force and twisted by the torque that drives it. There is no bending, so the normal stress comes from the axial force, $P/A$.
+
+```text
+   motor + belt          nut                         press ram
+  ┌──────────┐    ┌───────────────┐
+  │  T = 30  ├════╪═══════════════╪══════════════════════►  20 kN
+  │   N·m    │    └───────────────┘    root d = 16.5 mm
+  └──────────┘
+```
+
+**Given:**
+- Ball screw, root diameter (the smallest section) $d = 16.5$ mm
+- Press force carried by the screw: $P = 20$ kN $= 20{,}000$ N, in compression
+- Driving torque: $T = 30$ N·m $= 30{,}000$ N·mm
+- Screw steel: $\sigma_{yield} = 600$ MPa
+
+**Find:** the axial stress, the torsional shear stress, the von Mises stress and the safety factor.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Area at the root:**
+
+   $$A = \frac{\pi \times 16.5^2}{4} = 213.8 \text{ mm}^2$$ ✅
+
+2. **Axial stress**, the same at every point of the section:
+
+   $$\sigma = \frac{P}{A} = \frac{20{,}000}{213.8} = 93.5 \text{ MPa (compression)}$$ ✅
+
+3. **Torsional shear stress** at the surface:
+
+   $$\tau = \frac{16 T}{\pi d^3} = \frac{16 \times 30{,}000}{\pi \times 16.5^3} = 34.0 \text{ MPa}$$ ✅
+
+4. **Von Mises stress.** The sign of $\sigma$ does not matter, because it is squared:
+
+   $$\sigma_{vM} = \sqrt{93.5^2 + 3 \times 34.0^2} = 110.5 \text{ MPa}$$ ✅
+
+5. **Safety factor:**
+
+   $$\text{SF} = \frac{600}{110.5} = 5.4 \quad \text{(Tresca: } \sqrt{93.5^2 + 4 \times 34.0^2} = 115.7 \text{ MPa, SF} = 5.2\text{)}$$ ✅
+
+6. **Answer and check.** 93.5 MPa in compression and 34.0 MPa in shear give 110.5 MPa by von Mises, a safety factor of 5.4. The screw does not yield. A long screw in compression must also be checked for buckling, and the balls and the nut have their own load rating: those, not this stress, usually set the size of a ball screw. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and Next Steps
 
 <InArticleAd />

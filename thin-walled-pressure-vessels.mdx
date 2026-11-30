@@ -526,6 +526,201 @@ The strains are small, a fifth of a millimetre on an 800 mm diameter, but they o
 A pressure sensor reads the internal pressure, and a strain gauge bonded around the circle reads the hoop strain. A second gauge along the length reads the longitudinal strain. On the steam drum above the two strains are $2.66 \times 10^{-4}$ and $6.25 \times 10^{-5}$, a ratio of about 4 to 1, not 2 to 1: the stresses are 2 to 1, and the Poisson effect changes the ratio of the strains. Read both gauges with an [ESP32 or STM32](/education/sensor-actuator-interfacing-stm32/) and [stream the readings to siliconwit.io](https://siliconwit.io) to compare them with your calculation. A monitor does not replace the safety valve or the inspections that the code requires.
 :::
 
+## Engineering problems
+
+<InArticleAd />
+
+
+### Problem 1: Barrel of a pneumatic cylinder
+
+A standard pneumatic cylinder has an aluminum barrel with a 63 mm bore. Check the wall at the usual supply pressure of 10 bar.
+
+```text
+      ┌───────────────────────────┐
+      │  ┌─────────────────────┐  │
+      │  │                     │  │◄─ wall t = 3 mm
+      │  │   air, p = 1.0 MPa  │  │
+      │  │                     │  │
+      │  └─────────────────────┘  │
+      └───────────────────────────┘
+         ◄──── bore 63 mm ────►
+          aluminum barrel, section
+```
+
+**Given:**
+- Bore (inner diameter): 63 mm, so $r = 31.5$ mm
+- Wall thickness: $t = 3$ mm
+- Pressure: $p = 10$ bar $= 1.0$ MPa
+- Aluminum: $\sigma_{yield} = 240$ MPa
+
+**Find:** whether the thin-wall formulas apply, the hoop and longitudinal stresses, and the safety factor against yield.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Thin-wall check:**
+
+   $$\frac{r}{t} = \frac{31.5}{3} = 10.5$$
+
+   This is at least 10, so the thin-wall formulas apply, with an error of about 5%. ✅
+
+2. **Hoop stress:**
+
+   $$\sigma_{hoop} = \frac{p r}{t} = \frac{1.0 \times 31.5}{3} = 10.5 \text{ MPa}$$ ✅
+
+3. **Longitudinal stress**, half the hoop stress:
+
+   $$\sigma_{long} = \frac{p r}{2t} = \frac{1.0 \times 31.5}{2 \times 3} = 5.25 \text{ MPa}$$ ✅
+
+4. **Safety factor**, against the larger stress:
+
+   $$\text{SF} = \frac{240}{10.5} = 22.9$$ ✅
+
+5. **Answer and check.** The barrel carries 10.5 MPa around the circle and 5.25 MPa along it, a safety factor of 22.9. Pressure does not size this wall. The barrel is thick so that it stays round and straight for the piston seal, and so that it can carry the end caps, the mounting and knocks in service. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Wall of a compressor air receiver
+
+A workshop compressor stores air in a welded steel receiver. The long weld along the side is weaker than the plate. Find the wall thickness.
+
+```text
+   ╭───────────────────────────────────────────╮
+   │        steel receiver, D = 400 mm         │
+   │═══════════════ long weld ═════════════════│
+   │          air inside at p = 1.2 MPa        │
+   ╰───────────────────────────────────────────╯
+```
+
+**Given:**
+- Inner diameter: $D = 400$ mm, so $r = 200$ mm
+- Working pressure: $p = 1.2$ MPa (12 bar)
+- Steel: ultimate tensile strength $\sigma_{UTS} = 400$ MPa
+- Safety factor: 4.0
+- Efficiency of the long weld: $\eta = 0.85$
+
+**Find:** the smallest wall thickness, in whole millimetres, and the safety factor with that thickness.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Allowed stress:**
+
+   $$\sigma_{allow} = \frac{\sigma_{UTS}}{SF} = \frac{400}{4.0} = 100 \text{ MPa}$$ ✅
+
+2. **Smallest thickness.** The long weld is pulled open by the hoop stress, so it sets the thickness:
+
+   $$t_{min} = \frac{p r}{\sigma_{allow}\,\eta} = \frac{1.2 \times 200}{100 \times 0.85} = 2.82 \text{ mm}$$
+
+   Choose $t = 3$ mm. ✅
+
+3. **Thin-wall check:** $r/t = 200/3 = 67$, far above 10. ✅
+
+4. **Stress at the weld** with $t = 3$ mm. The plate carries $pr/t = 1.2 \times 200/3 = 80$ MPa, and the weld acts as if it carried $80/0.85 = 94.1$ MPa:
+
+   $$\text{SF} = \frac{400}{94.1} = 4.25$$ ✅
+
+5. **Answer and check.** Use a 3 mm wall, which gives a safety factor of 4.25 at the weld. Without the weld factor the result would have been 2.4 mm. In practice a receiver also gets a few millimetres more for corrosion inside, where water from the air collects. ✅
+
+</Steps>
+
+</details>
+
+### Problem 3: Sphere or cylinder for a nitrogen tank
+
+A test rig needs a small nitrogen tank, 300 mm across inside. Compare the wall a sphere needs with the wall a cylinder of the same diameter needs.
+
+```text
+       sphere                       cylinder
+      ╭───────╮            ╭─────────────────────────╮
+     ╱         ╲           │                         │
+    │   300 mm  │          │      300 mm inside      │
+     ╲         ╱           │                         │
+      ╰───────╯            ╰─────────────────────────╯
+```
+
+**Given:**
+- Inner diameter: 300 mm, so $r = 150$ mm
+- Pressure: $p = 2.0$ MPa
+- Steel: $\sigma_{yield} = 350$ MPa
+- Safety factor against yield: 3.0
+
+**Find:** the smallest wall for the sphere and for the cylinder, and the safety factor of a 1.5 mm sphere wall.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Allowed stress:** $\sigma_{allow} = 350/3.0 = 116.7$ MPa. ✅
+
+2. **Sphere.** The stress is $pr/(2t)$ in every direction, so
+
+   $$t_{sphere} = \frac{p r}{2\,\sigma_{allow}} = \frac{2.0 \times 150}{2 \times 116.7} = 1.29 \text{ mm}$$ ✅
+
+3. **Cylinder.** The hoop stress $pr/t$ governs, so
+
+   $$t_{cylinder} = \frac{p r}{\sigma_{allow}} = \frac{2.0 \times 150}{116.7} = 2.57 \text{ mm}$$ ✅
+
+4. **A 1.5 mm sphere wall.** $r/t = 100$, a thin wall. The stress and the safety factor are:
+
+   $$\sigma = \frac{2.0 \times 150}{2 \times 1.5} = 100 \text{ MPa}, \qquad \text{SF} = \frac{350}{100} = 3.5$$ ✅
+
+5. **Answer and check.** The sphere needs 1.29 mm and the cylinder 2.57 mm, twice as much, as the two formulas say. A 1.5 mm sphere has a safety factor of 3.5. A sphere costs more to form, so it pays where pressure or mass matter most. ✅
+
+</Steps>
+
+</details>
+
+### Problem 4: Reading pressure from a strain gauge
+
+A strain gauge is bonded around the outside of a steel hydraulic cylinder, along the hoop direction. Its reading lets you watch the pressure without opening the hydraulic circuit. The gauge reads 250 microstrain.
+
+```text
+        hoop strain gauge, bonded around the barrel
+                  │
+                  ▼
+      ┌──────────────────────────────────────────┐
+      │                                          │  r = 40 mm inside
+      │        oil at pressure p = ?             │  t = 4 mm wall
+      │                                          │
+      └──────────────────────────────────────────┘
+```
+
+**Given:**
+- Steel cylinder: inner radius $r = 40$ mm, wall $t = 4$ mm, closed ends
+- Steel: $E = 200$ GPa $= 200{,}000$ MPa, $\nu = 0.3$
+- Hoop strain read by the gauge: $\varepsilon_{hoop} = 250 \times 10^{-6}$
+
+**Find:** the pressure in the cylinder.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Write the stresses in terms of $p$.** With closed ends, $\sigma_{hoop} = pr/t$ and $\sigma_{long} = pr/(2t)$. ✅
+
+2. **Hoop strain in terms of $p$:**
+
+   $$\varepsilon_{hoop} = \frac{\sigma_{hoop} - \nu\,\sigma_{long}}{E} = \frac{p r}{t E}\left(1 - \frac{\nu}{2}\right)$$ ✅
+
+3. **Solve for $p$:**
+
+   $$p = \frac{\varepsilon_{hoop}\, E\, t}{r\,(1 - \nu/2)} = \frac{250 \times 10^{-6} \times 200{,}000 \times 4}{40 \times 0.85} = 5.88 \text{ MPa}$$ ✅
+
+4. **Answer and check.** The pressure is 5.88 MPa, about 59 bar. Check: at that pressure $\sigma_{hoop} = 5.88 \times 40/4 = 58.8$ MPa and $\sigma_{long} = 29.4$ MPa, so $\varepsilon_{hoop} = (58.8 - 0.3 \times 29.4)/200{,}000 = 250 \times 10^{-6}$, the reading. Forget the Poisson term and you would read 5.00 MPa, 15% low. ✅
+
+</Steps>
+
+</details>
+
 ## Summary and Next Steps
 
 <InArticleAd />

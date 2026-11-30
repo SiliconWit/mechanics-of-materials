@@ -260,21 +260,90 @@ With a required safety factor of 4, the allowed stress is $470/4 = 117.5$ MPa.
 <InArticleAd />
 
 
-### Problem 1: Pressure vessel joint analysis
+### Problem 1: Principal stresses from a strain gauge rosette
 
-A joint in the wall of a spherical pressure vessel carries the stress from the internal pressure and an extra stress from heating.
+A strain gauge rosette on the base plate of a robot, next to a bolt hole, gives the stress state at that point while the robot lifts its heaviest payload: $\sigma_x = 60$ MPa, $\sigma_y = -20$ MPa and $\tau_{xy} = 30$ MPa.
+
+```text
+                  σy = -20 MPa
+                       │
+                       ▼
+                  ┌─────────┐
+   σx = 60 MPa ◄──┤         ├──► σx = 60 MPa
+                  │  τxy =  │
+                  │  30 MPa │
+                  └─────────┘
+                       ▲
+                       │
+                  σy = -20 MPa (compression)
+```
 
 **Given:**
-- Spherical pressure vessel: inner radius $R = 500$ mm, wall thickness $t = 20$ mm
+- $\sigma_x = 60$ MPa (tension), $\sigma_y = -20$ MPa (compression), $\tau_{xy} = 30$ MPa
+- Plate steel: $\sigma_{yield} = 250$ MPa
+- The point is on the free surface of the plate, so the third principal stress is zero
+
+**Find:** the principal stresses and their direction, the largest shear stress in the plane, and the safety factor by von Mises and by Tresca.
+
+<details>
+<summary>**Solution**</summary>
+
+<Steps>
+
+1. **Centre and radius of Mohr's circle:**
+
+   $$C = \frac{60 + (-20)}{2} = 20 \text{ MPa}, \qquad R = \sqrt{\left(\frac{60 - (-20)}{2}\right)^2 + 30^2} = \sqrt{40^2 + 30^2} = 50 \text{ MPa}$$ ✅
+
+2. **Principal stresses**, the centre plus and minus the radius:
+
+   $$\sigma_1 = 20 + 50 = 70 \text{ MPa}, \qquad \sigma_2 = 20 - 50 = -30 \text{ MPa}$$ ✅
+
+3. **Direction of $\sigma_1$:**
+
+   $$\tan(2\theta_p) = \frac{2 \times 30}{60 - (-20)} = 0.75 \quad \Rightarrow \quad 2\theta_p = 36.9°, \quad \theta_p = 18.4°$$
+
+   $\sigma_1$ acts at 18.4° from the x direction. ✅
+
+4. **Largest shear stress in the plane:** $\tau_{max} = R = 50$ MPa, on planes at 45° to the principal planes. ✅
+
+5. **Von Mises stress and safety factor:**
+
+   $$\sigma_{eq} = \sqrt{70^2 - 70 \times (-30) + (-30)^2} = \sqrt{7900} = 88.9 \text{ MPa}, \qquad \text{SF} = \frac{250}{88.9} = 2.8$$ ✅
+
+6. **Tresca.** With $\sigma_3 = 0$, the largest and smallest principal stresses are 70 and $-30$ MPa, so $\tau_{abs,max} = (70 + 30)/2 = 50$ MPa. Yield is at $\sigma_{yield}/2 = 125$ MPa, so $\text{SF} = 125/50 = 2.5$. ✅
+
+7. **Answer and check.** $\sigma_1 = 70$ MPa at 18.4°, $\sigma_2 = -30$ MPa, $\tau_{max} = 50$ MPa, and a safety factor of 2.8 by von Mises (2.5 by Tresca). The largest normal stress, 70 MPa, is above both $\sigma_x$ and $\sigma_y$: the gauge must be read as a rosette, or the worst stress is missed. ✅
+
+</Steps>
+
+</details>
+
+### Problem 2: Bracket weld on a compressor air receiver
+
+A compressor stores air in a spherical receiver. A pipe bracket is welded to its wall, and at the weld the load from the pipe adds a stress of 50 MPa in one direction along the wall, on top of the stress from the pressure.
+
+```text
+          ╭─────────────────────╮
+          │                     │
+          │  air, p = 2.5 MPa   ├──────┐  pipe bracket,
+          │  R = 500 mm         │      │  welded to the wall
+          │  wall t = 20 mm     │      │
+          │                     │
+          ╰─────────────────────╯
+             spherical receiver
+```
+
+**Given:**
+- Spherical receiver: inner radius $R = 500$ mm, wall thickness $t = 20$ mm
 - Internal pressure: $p = 2.5$ MPa
-- Extra thermal stress: $\sigma_{\text{thermal}} = 50$ MPa, in one direction along the wall
+- Extra stress from the bracket at the weld: 50 MPa, in one direction along the wall
 - Material: steel, $\sigma_{yield} = 250$ MPa
 - Required safety factor: 3.0
 
-**Find:** the principal stresses, and the safety factor by the von Mises theory.
+**Find:** the principal stresses at the weld, and the safety factor by the von Mises theory.
 
 <details>
-<summary>**Click to reveal solution**</summary>
+<summary>**Solution**</summary>
 
 <Steps>
 
@@ -282,7 +351,7 @@ A joint in the wall of a spherical pressure vessel carries the stress from the i
 
    $$\sigma = \frac{pR}{2t} = \frac{2.5 \text{ MPa} \times 500 \text{ mm}}{2 \times 20 \text{ mm}} = 31.25 \text{ MPa}$$ ✅
 
-2. **Principal stresses.** Add the thermal stress in its own direction: $31.25 + 50 = 81.25$ MPa. No shear stress acts on these faces, so the values are already principal stresses: $\sigma_1 = 81.25$ MPa, $\sigma_2 = 31.25$ MPa and $\sigma_3 = 0$ (through the thickness). ✅
+2. **Principal stresses.** Add the bracket stress in its own direction: $31.25 + 50 = 81.25$ MPa. No shear stress acts on these faces, so the values are already principal stresses: $\sigma_1 = 81.25$ MPa, $\sigma_2 = 31.25$ MPa and $\sigma_3 = 0$ (through the thickness). ✅
 
 3. **Von Mises stress.** With three principal stresses, the general form uses the three differences:
 
@@ -290,29 +359,38 @@ A joint in the wall of a spherical pressure vessel carries the stress from the i
 
    $$\sigma_{\text{eq}} = \frac{\sqrt{(81.25-31.25)^2 + (31.25-0)^2 + (0-81.25)^2}}{\sqrt{2}} = \frac{\sqrt{2500 + 976.6 + 6601.6}}{\sqrt{2}} = 71.0 \text{ MPa}$$ ✅
 
-4. **Safety factor.** It is above the required 3.0, so the design is adequate:
+4. **Safety factor:**
 
    $$\text{SF} = \frac{\sigma_{yield}}{\sigma_{\text{eq}}} = \frac{250 \text{ MPa}}{71.0 \text{ MPa}} = 3.52$$ ✅
+
+5. **Answer and check.** $\sigma_1 = 81.25$ MPa, $\sigma_2 = 31.25$ MPa, $\sigma_3 = 0$, and a safety factor of 3.52, above the required 3.0. The von Mises stress, 71.0 MPa, is below $\sigma_1$: the second tension along the wall helps a little, because yield comes from a difference between the stresses. ✅
 
 </Steps>
 
 </details>
 
-### Problem 2: Shaft with keyway under combined loading
+### Problem 3: Gearbox shaft with a keyway
 
-A motor shaft has a keyway, the slot for the key that locks a gear to the shaft. Its sharp corners multiply the stress near them by the stress concentration factor $K_t$.
+A gearbox shaft has a keyway, the slot for the key that locks a gear to the shaft. Its sharp corners multiply the stress near them by the stress concentration factor $K_t$. The shaft is bent by the gear forces and twisted by the torque it carries.
+
+```text
+        gear on a key
+          ┌─────┐
+  ════════╪═════╪═══════════  shaft, d = 50 mm
+          └─────┘
+     keyway under the gear: M = 800 N·m, T = 1200 N·m
+```
 
 **Given:**
 - Solid round shaft: diameter $d = 50$ mm
-- Bending moment: $M = 800$ N·m
-- Torque: $T = 1200$ N·m
+- At the keyway: bending moment $M = 800$ N·m, torque $T = 1200$ N·m
 - Material: steel 4140, $\sigma_{yield} = 415$ MPa
 - Stress concentration factor for the keyway: $K_t = 2.5$
 
 **Find:** the principal stresses at the keyway, and the safety factor.
 
 <details>
-<summary>**Click to reveal solution**</summary>
+<summary>**Solution**</summary>
 
 <Steps>
 
@@ -340,17 +418,29 @@ A motor shaft has a keyway, the slot for the key that locks a gear to the shaft.
 
    $$\sigma_{\text{eq}} = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} = \sqrt{228.4^2 - 228.4 \times (-65.4) + (-65.4)^2} = 267.2 \text{ MPa}$$ ✅
 
-7. **Safety factor.** The shaft does not yield, but the margin is small:
+7. **Safety factor:**
 
    $$\text{SF} = \frac{415}{267.2} = 1.55$$ ✅
+
+8. **Answer and check.** $\sigma_1 = 228.4$ MPa, $\sigma_2 = -65.4$ MPa, and a safety factor of 1.55. The shaft does not yield, but the margin is small for a part that turns and is loaded again every turn. Without the keyway the safety factor would be $2.5 \times 1.55 = 3.9$: the slot, not the size, is the weak point, so a keyway with rounded corners (a lower $K_t$) is the first fix. ✅
 
 </Steps>
 
 </details>
 
-### Problem 3: Bolted joint under eccentric loading
+### Problem 4: Bolt of a motor bracket under an off-centre load
 
-A bolt is pulled by a load that does not act along its centre line (an eccentric load), so the bolt is also bent.
+A motor hangs from a bracket held by one bolt. The weight does not act along the centre line of the bolt (an eccentric load), so the bolt is pulled and also bent.
+
+```text
+   ━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━  frame
+                       ┃  M12 bolt
+              ┌────────╋─────────────────┐
+              │        ┃     bracket     │
+              └────────┻─────────────────┘
+                       │◄──── e ────►│
+                                     ▼ F = 8000 N, off the bolt axis
+```
 
 **Given:**
 - Bolt material: steel grade 8.8, $\sigma_{yield} = 640$ MPa
@@ -363,7 +453,7 @@ A bolt is pulled by a load that does not act along its centre line (an eccentric
 **Find:** the principal stresses in the bolt, and whether the design is adequate.
 
 <details>
-<summary>**Click to reveal solution**</summary>
+<summary>**Solution**</summary>
 
 <Steps>
 
@@ -387,9 +477,11 @@ A bolt is pulled by a load that does not act along its centre line (an eccentric
 
    $$\sigma_{\max} = K_t \times \sigma_{\text{total}} = 3.0 \times 1042.3 = 3126.9 \text{ MPa}$$ ✅
 
-6. **Safety factor.** It is below 1, so the bolt yields at the thread. Bending gives ten times the stress of the direct pull, so the joint must be changed until the load acts along the centre line of the bolt:
+6. **Safety factor:**
 
    $$\text{SF} = \frac{\sigma_{yield}}{\sigma_{\text{eq}}} = \frac{640}{3126.9} = 0.20$$ ✅
+
+7. **Answer and check.** $\sigma_1 = 3126.9$ MPa with $\sigma_2 = \sigma_3 = 0$, a safety factor of 0.20: the bolt yields at the thread. Bending gives ten times the stress of the direct pull, so a larger bolt is the wrong fix. Change the joint so that the load acts along the centre line of the bolt, or use two bolts with the load between them. ✅
 
 </Steps>
 
