@@ -95,6 +95,19 @@ $$\tau = \frac{Tr}{J}$$
 
 </Card>
 
+Not every twisted member is round. A hollow tube of any other shape, such as a rectangular box section, carries torque as a shear flow round its thin wall, and the stress depends on the area that wall encloses:
+
+<Card title="Torsion of a thin-walled closed section" icon="document">
+
+$$\tau = \frac{T}{2 A_m t}$$
+
+- $A_m$ = area enclosed by the middle line of the wall (mm²). For a rectangular tube of outside size $B \times H$ and wall $t$: $A_m = (B - t)(H - t)$
+- $t$ = wall thickness where the stress is wanted (mm); the stress is largest where the wall is thinnest
+
+For example, a 60 × 40 mm tube with 3 mm walls under 200 N·m: $A_m = 57 \times 37 = 2109$ mm², so $\tau = 200{,}000 / (2 \times 2109 \times 3) = 15.8$ MPa.
+
+</Card>
+
 Each stress is calculated as if the other load were absent, and both then act together: the principle of superposition, which holds while the material is elastic (it returns to its shape when unloaded) and the deflections are small.
 
 Two other loads can be present. A force $P$ along the shaft adds $P/A$ to the normal stress, where $A$ is the cross-section area (mm²). A force across the shaft gives a shear stress of its own, but it is zero at the top and bottom of the section, where the bending stress is largest, so a shaft check usually leaves it out.
