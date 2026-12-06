@@ -27,7 +27,7 @@ import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/sta
 A pin is checked for bending and passes. It is checked for torsion and passes. It still yields, because the largest stress at a point is often on a plane that nobody checked: the stress you find depends on the direction in which you cut the material. This lesson shows how to find the largest and smallest stresses at a point (the principal stresses), how Mohr's circle shows every direction in one picture, and how a failure theory turns the result into one number to compare with the yield strength. You use it on the pin of a universal joint in a robot drive. #PrincipalStress #MohrsCircle #FailureAnalysis
 
 :::tip[Try it as you read]
-This lesson pairs with the [Mohr's Circle Simulator](/product-development/mohrs-circle-simulator/): turn a small square of material and watch the stresses on its faces move around the circle. The [Stress Transformation Experiments](/education/mechanics-of-materials/stress-transformation-experiments/) check each result with Python.
+This lesson pairs with the [Mohr's Circle Simulator](/learn/simulators/mohrs-circle/): turn a small square of material and watch the stresses on its faces move around the circle. The [Stress Transformation Experiments](/learn/mechanics-of-materials/stress-transformation-experiments/) check each result with Python.
 :::
 
 ---
@@ -116,7 +116,7 @@ $$\tau_{\text{abs},\max} = \frac{\sigma_1 - \sigma_3}{2}$$
 
 ### Mohr's circle construction
 
-Plot each cut as one point, normal stress across and shear stress up. As the cut turns, the point moves on a circle, like the hand of a dial: Mohr's circle, defined by two numbers.
+Each cut through the point carries one pair of numbers: a normal stress $\sigma$ and a shear stress $\tau$. Plot each pair as one point, with $\sigma$ to the right and $\tau$ **downward**. As the cut turns, the point runs round a circle. **A point on the circle is a face of the square**, and the two faces of the square, x and y, are the two ends of one diameter. Christian Otto Mohr, a railway bridge engineer, published this drawing in 1882; Karl Culmann had used the idea before him.
 
 <Card title="Mohr's circle parameters" icon="document">
 The centre $C$ is on the horizontal axis, at the average normal stress:
@@ -128,13 +128,39 @@ The radius $R$ is the square root in the principal stress equation:
 $$R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$$
 </Card>
 
-- The circle crosses the horizontal axis at $\sigma_1 = C + R$ and $\sigma_2 = C - R$.
-- Its top and bottom give the largest shear stress, $\tau_{\max} = R$.
-- When the cut turns through an angle $\theta$, its point moves through $2\theta$ on the circle.
+**Draw it by hand in four steps:**
+
+1. Plot the x face as the point $X = (\sigma_x, \tau_{xy})$ and the y face as $Y = (\sigma_y, -\tau_{xy})$. Positive $\tau$ goes down.
+2. Join $X$ and $Y$. The line is a diameter, and it crosses the $\sigma$ axis at the centre $C$.
+3. Draw the circle about $C$ through $X$ and $Y$. Its radius is the distance from $C$ to $X$.
+4. Read it. The ends on the $\sigma$ axis are $\sigma_1 = C + R$ and $\sigma_2 = C - R$, where the shear is zero. The lowest and highest points give the largest in-plane shear, $\tau_{\max} = R$. The faces that carry it have a normal stress equal to $C$, not zero.
+
+**Turning the square.** For the face turned by $\theta$ counterclockwise, go round the circle from $X$ by $2\theta$, also counterclockwise. With $\tau$ plotted downward, the point turns the same way as the square. Some books plot $\tau$ upward: their circle is the mirror image of this one, the point then turns the opposite way, and every value read from it is the same. This course plots $\tau$ downward in every lesson, figure and simulator.
+
+**Why the angle doubles.** Turn the square by $180^\circ$ and it carries the same stresses as before, because opposite faces of the square carry equal stresses. So half a turn of the square is a full turn of the circle, and every angle on the circle is twice the angle in the material. For the same reason the x and y faces, $90^\circ$ apart in the material, are $180^\circ$ apart on the circle, at the two ends of a diameter.
+
+**Why it is a circle.** On the face turned by $\theta$, the stresses are
+
+$$\sigma_{x'} = C + \frac{\sigma_x - \sigma_y}{2}\cos 2\theta + \tau_{xy}\sin 2\theta \qquad \tau_{x'y'} = -\frac{\sigma_x - \sigma_y}{2}\sin 2\theta + \tau_{xy}\cos 2\theta$$
+
+Move $C$ to the left side, square both equations and add them. Since $\cos^2 2\theta + \sin^2 2\theta = 1$, the angle drops out:
+
+$$(\sigma_{x'} - C)^2 + \tau_{x'y'}^2 = R^2$$
+
+This is the equation of a circle with centre $C$ and radius $R$, so every cut lies on it.
+
+**The third direction.** A free surface carries no stress through the thickness, so a third principal stress, zero, is always there. Each pair of principal stresses has its own circle: plane stress has three circles, between $\sigma_1$ and $\sigma_2$, between $\sigma_1$ and $0$, and between $\sigma_2$ and $0$. The largest shear at the point is the radius of the largest circle.
+
+- When $\sigma_1$ and $\sigma_2$ have opposite signs, the in-plane circle is the largest, and $\tau_{\max} = R$ is the largest shear.
+- When they have the same sign, a circle through zero is larger. The wall of a closed tank with a hoop stress of 100 MPa and an axial stress of 50 MPa has an in-plane largest shear of $(100 - 50)/2 = 25$ MPa, but $(100 - 0)/2 = 50$ MPa on planes tilted through the wall.
+
+**See it break.** Twist a stick of chalk until it breaks. Under torsion alone the circle is centred on zero, so the largest tension equals the shear and acts at $45^\circ$ to the axis. Chalk is weak in tension, so it breaks along a $45^\circ$ spiral. A brittle cast iron shaft breaks the same way. A ductile steel shaft yields in shear first and breaks almost straight across.
+
+**Where else you meet it.** Three strain gauges at $0^\circ$, $45^\circ$ and $90^\circ$ (a rosette) give the principal strains through a circle of the same kind. Soil engineers draw one circle for each test of a soil sample and find its strength from the line that touches them all. Photoelastic models show lines of equal circle diameter as coloured bands.
 
 Turn the square yourself in the simulator:
 
-<LinkButton href="/product-development/mohrs-circle-simulator/" variant="primary">Open the Mohr's Circle Simulator</LinkButton>
+<LinkButton href="/learn/simulators/mohrs-circle/" variant="primary">Open the Mohr's Circle Simulator</LinkButton>
 
 ### Failure theories
 
@@ -217,6 +243,8 @@ Equal pressure from all sides squeezes a metal but does not make it yield; unequ
 4. **Direction of $\sigma_1$**, measured from the x face:
 
    $$\tan(2\theta_p) = \frac{2 \times 163.0}{180.4} = 1.807 \qquad \theta_p = 30.5°$$ ✅
+
+   On the circle, the point $X = (130.4, 163.0)$ lies below the axis, $61.0°$ from the $\sigma_1$ end. Going $61.0°$ round the circle from $X$ reaches $\sigma_1$; in the pin the plane turns half as far, $30.5°$, the same way. ✅
 
 5. **Largest shear stress**, equal to the radius. The third principal stress, zero, lies between $\sigma_1$ and $\sigma_2$, so no plane carries more:
 
@@ -502,7 +530,7 @@ A strain gauge rosette, three gauges on one patch at 0°, 45° and 90°, measure
 
 1. **The stress at a point depends on the direction of the cut.** $\sigma_x$, $\sigma_y$ and $\tau_{xy}$ describe one pair of faces only.
 2. **The principal stresses** are the largest and smallest normal stresses at the point, on planes with no shear stress.
-3. **Mohr's circle** shows every cut as one point: centre at the average normal stress, radius equal to the largest shear stress.
+3. **Mohr's circle** shows every cut as one point, with shear plotted downward: centre at the average normal stress, radius equal to the largest in-plane shear stress. An angle on the circle is twice the angle in the material, in the same direction. With the third principal stress, zero on a free surface, the largest shear is the radius of the largest of three circles.
 4. **A failure theory** gives one number to compare with the yield strength. For ductile metals use von Mises.
 
 Next, [Combined Bending and Torsion Loading](/education/mechanics-of-materials/combined-bending-torsion-loading/) puts these tools to work on a shaft that is bent and twisted at the same time, such as a drone arm or a wind turbine shaft.

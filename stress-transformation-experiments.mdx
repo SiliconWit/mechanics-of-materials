@@ -27,7 +27,7 @@ import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/sta
 A shaft is checked for the stress along its axis, passes, and then cracks on a plane at forty-five degrees that nobody calculated. The stress at a point depends on the plane you look at: a small square element drawn one way shows only tension, and the same element turned by forty-five degrees can show only shear. The part fails on the worst plane, not on the plane of your drawing. Mohr's circle shows the stress on every plane through the point. In these six experiments you build the circle, turn the element, find the planes that matter and let two failure criteria judge the part. #MohrsCircle #StressTransformation #FailureAnalysis
 
 :::tip[What you need]
-The [Mohr's Circle Simulator](/product-development/mohrs-circle-simulator/), and Python 3 with NumPy and Matplotlib for the analysis scripts (`pip install numpy matplotlib`).
+The [Mohr's Circle Simulator](/learn/simulators/mohrs-circle/), and Python 3 with NumPy and Matplotlib for the analysis scripts (`pip install numpy matplotlib`).
 
 The simulator sets each stress in steps of 5 MPa and the element angle $\theta$ from 0 to 180 degrees in steps of 1 degree, and shows stresses to 0.1 MPa. A script value and a simulator value can differ in the last digit.
 :::
@@ -50,7 +50,7 @@ All stresses are in megapascals (MPa) and all angles in degrees.
 | **Mohr's circle** | A circle with centre $(\sigma_{\text{avg}}, 0)$ and radius $R$. Each point is the pair $(\sigma, \tau)$ on one plane through the point |
 | **von Mises / Tresca** | Two yield criteria. Each gives one equivalent stress to compare with the yield strength |
 
-**Shear sign convention.** In this lesson and in the simulator, $\tau_{xy}$ is positive when the shear stress on the positive x-face points in the positive y direction, and the element angle $\theta$ is positive counterclockwise. The circle is drawn with $\tau$ positive upward, and the rotated x-face is plotted as the point $(\sigma_{x'}, \tau_{x'y'})$. At $\theta = 0$ the x-face is therefore the point $(\sigma_x, +\tau_{xy})$ and the y-face is the point $(\sigma_y, -\tau_{xy})$. With this convention, turning the element counterclockwise by $\theta$ moves the point clockwise by $2\theta$ around the circle. Some textbooks draw $\tau$ positive downward. Their circle is the mirror image of this one, and the principal stresses and $\tau_{\max}$ are the same.
+**Shear sign convention.** In this lesson, in the lesson on principal stresses and in the simulator, $\tau_{xy}$ is positive when the shear stress on the positive x-face points in the positive y direction, and the element angle $\theta$ is positive counterclockwise. The circle is drawn with $\tau$ positive **downward**, and the rotated x-face is plotted as the point $(\sigma_{x'}, \tau_{x'y'})$. At $\theta = 0$ the x-face is therefore the point $(\sigma_x, +\tau_{xy})$, below the axis when $\tau_{xy}$ is positive, and the y-face is the point $(\sigma_y, -\tau_{xy})$. With $\tau$ downward, turning the element counterclockwise by $\theta$ moves the point counterclockwise by $2\theta$: the point turns the same way as the element. Every script below draws it so, with `ax.invert_yaxis()`. Some textbooks draw $\tau$ positive upward. Their circle is the mirror image of this one, the point turns the opposite way, and the principal stresses and $\tau_{\max}$ are the same.
 
 ### How every experiment runs
 
@@ -136,7 +136,8 @@ ax.plot([sx, sy], [txy, -txy], 'o-', color='#E76F51', lw=1.5, label='x-face / y-
 ax.plot([s1, s2], [0, 0], 's', color='#264653', label='principal stresses')
 ax.axhline(0, color='gray', lw=0.8); ax.axvline(0, color='gray', lw=0.8)
 ax.set_aspect('equal'); ax.grid(True, alpha=0.3)
-ax.set_xlabel('normal stress sigma (MPa)'); ax.set_ylabel('shear stress tau (MPa)')
+ax.set_xlabel('normal stress sigma (MPa)'); ax.set_ylabel('shear stress tau (MPa), positive down')
+ax.invert_yaxis()   # tau positive downward: the point turns the same way as the element
 ax.set_title("Mohr's circle for the stress state"); ax.legend(fontsize=8)
 plt.tight_layout(); plt.savefig('plots/exp1_circle.png', dpi=150, bbox_inches='tight'); plt.show()
 ```
@@ -251,7 +252,8 @@ ax[1].plot(avg + R * np.cos(np.linspace(0, 2*np.pi, 400)),
            R * np.sin(np.linspace(0, 2*np.pi, 400)), color='#999999', lw=1)
 ax[1].scatter(sxp[::20], txp[::20], c=theta[::20], cmap='viridis', s=30)
 ax[1].set_aspect('equal'); ax[1].grid(True, alpha=0.3)
-ax[1].set_xlabel('sigma (MPa)'); ax[1].set_ylabel('tau (MPa)'); ax[1].set_title('The points ride the circle')
+ax[1].set_xlabel('sigma (MPa)'); ax[1].set_ylabel('tau (MPa), positive down'); ax[1].set_title('The points ride the circle')
+ax[1].invert_yaxis()
 plt.tight_layout(); plt.savefig('plots/exp2_incline.png', dpi=150, bbox_inches='tight'); plt.show()
 ```
 
@@ -432,7 +434,8 @@ ax.plot([0, 0], [txy, -txy], 'o-', color='#E76F51', label='x / y faces (pure she
 ax.plot([s1, s2], [0, 0], 's', color='#264653', label='principal: +/- tau')
 ax.axhline(0, color='gray', lw=0.8); ax.axvline(0, color='gray', lw=0.8)
 ax.set_aspect('equal'); ax.grid(True, alpha=0.3); ax.legend(fontsize=8)
-ax.set_xlabel('sigma (MPa)'); ax.set_ylabel('tau (MPa)'); ax.set_title('Pure shear: a circle centred on the origin')
+ax.set_xlabel('sigma (MPa)'); ax.set_ylabel('tau (MPa), positive down'); ax.set_title('Pure shear: a circle centred on the origin')
+ax.invert_yaxis()
 plt.tight_layout(); plt.savefig('plots/exp4_pureshear.png', dpi=150, bbox_inches='tight'); plt.show()
 ```
 

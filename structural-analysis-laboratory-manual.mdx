@@ -997,14 +997,15 @@ ax.text(sigma_1, 2, f'σ₁ = {sigma_1:.1f} MPa', fontsize=11, ha='center')
 ax.text(sigma_2, -2, f'σ₂ = {sigma_2:.1f} MPa', fontsize=11, ha='center')
 
 # Plot original stress state
-ax.plot([sigma_x, 0], [tau_xy, -tau_xy], 'gs', markersize=8, label='Original State')
+ax.plot([sigma_x, 0], [tau_xy, -tau_xy], 'gs', markersize=8, label='x face and y face')
 
 # Draw line connecting original state points
 ax.plot([sigma_x, 0], [tau_xy, -tau_xy], 'g--', linewidth=1)
 
 # Labels and formatting
 ax.set_xlabel('Normal Stress σ (MPa)', fontsize=13)
-ax.set_ylabel('Shear Stress τ (MPa)', fontsize=13)
+ax.set_ylabel('Shear Stress τ (MPa), positive down', fontsize=13)
+ax.invert_yaxis()   # τ positive downward, as in the lessons: the point turns the same way as the element
 ax.set_title("Mohr's Circle - Drone Arm Combined Loading", fontsize=15, fontweight='bold')
 ax.grid(True, alpha=0.3)
 ax.legend(fontsize=11)
