@@ -224,6 +224,16 @@ A printed circuit board (PCB) screwed down at two opposite edges in a rack sags 
 - **Support:** fixed-fixed (both ends screwed down)
 - **Find:** the largest deflection, what it means for the solder joints, and ways to stiffen the board
 
+**Given** (everything the three steps use). The picture labels the distributed load W; here $W$ is the total weight and $w$ is the load on each metre.
+
+- PCB dimensions: length $L = 200\ \text{mm}$, width $b = 100\ \text{mm}$, thickness $h = 1.6\ \text{mm}$
+- Total component weight: $W = 12\ \text{N}$, spread evenly along the span
+- Load on each metre: $w = W/L = 12\ \text{N} / 0.2\ \text{m} = 60\ \text{N/m}$
+- Material: FR4, the glass and epoxy laminate of most circuit boards ($E = 20\ \text{GPa}$)
+- Second moment of area: $I = bh^3/12 = (100 \times 1.6^3)/12 = 34.13\ \text{mm}^4 = 3.413 \times 10^{-11}\ \text{m}^4$
+- Supports: fixed at both ends (screwed down at $x = 0$ and $x = 200\ \text{mm}$)
+- Deflection limits for circuit boards: less than L/100 for boards with components (the usual IPC-2221 guideline), L/150 for boards with sensitive parts such as ball grid arrays (BGAs) and fine-pitch chips
+
 **Key Question:** How much does the PCB deflect under component weight, and what design changes can reduce sagging to protect solder joints?
 :::
 
@@ -233,21 +243,11 @@ Set this beam in the simulator and read the maximum deflection as you vary the s
   <LinkButton href="/product-development/beam-analysis-simulator/" target="_blank" variant="primary">Open the Beam Analysis Simulator</LinkButton>
 </div>
 
-<Card title="Equivalent system model" icon="document">
 <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
   <TailwindWrapper>
 	![A beam of length L held in a wall at each end, A on the left and B on the right, with a distributed load, labelled W in the picture, pressing down along the whole length](https://cdn.siliconwit.com/education/solid-mechanics/fixed-fixed-udl-beam.png)
   </TailwindWrapper>
 </div>
-**Given** (the picture labels the distributed load W; here $W$ is the total weight and $w$ is the load on each metre):
-- PCB dimensions: length $L = 200\ \text{mm}$, width $b = 100\ \text{mm}$, thickness $h = 1.6\ \text{mm}$
-- Total component weight: $W = 12\ \text{N}$, spread evenly along the span
-- Load on each metre: $w = W/L = 12\ \text{N} / 0.2\ \text{m} = 60\ \text{N/m}$
-- Material: FR4, the glass and epoxy laminate of most circuit boards ($E = 20\ \text{GPa}$)
-- Second moment of area: $I = bh^3/12 = (100 \times 1.6^3)/12 = 34.13\ \text{mm}^4 = 3.413 \times 10^{-11}\ \text{m}^4$
-- Supports: fixed at both ends (screwed down at $x = 0$ and $x = 200\ \text{mm}$)
-
-</Card>
 
 ### Step 1: Calculate maximum midspan deflection
 
@@ -425,16 +425,8 @@ A mobile C-arm is an X-ray machine used during surgery for fluoroscopy (live X-r
 - **Support:** cantilever (fixed at the column, free at the detector end)
 - **Find:** the deflection of the tip, what imaging needs, and a deflection limit that fits this machine
 
-**Key Question:** Does the cantilever arm meet stiffness requirements for sub-millimeter imaging precision during surgical procedures, and what design improvements are needed?
-:::
+**Given** (everything the three steps use):
 
-<Card title="Equivalent system model" icon="document">
-<div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-  <TailwindWrapper>
-	![A cantilever beam of length L, held in a wall at its left end A and free at its right end, with a point load P pressing down on the free end](https://cdn.siliconwit.com/education/solid-mechanics/fixed-free-point-load-c-arm-fluoroscopy-system.png)
-  </TailwindWrapper>
-</div>
-**Given:**
 - Cantilever arm length (from the column to the detector): $L = 1.2\ \text{m}$
 - Tip load: $P = 800\ \text{N}$ (X-ray source about 400 N + detector about 400 N)
 - Cross-section: hollow steel arm, treated here as a round tube
@@ -442,8 +434,19 @@ A mobile C-arm is an X-ray machine used during surgery for fluoroscopy (live X-r
   - Wall thickness: $t = 8\ \text{mm}$
   - Inner diameter: $\text{ID} = \text{OD} - 2t = 104\ \text{mm}$
 - Material: steel ($E = 210\ \text{GPa}$)
+- Imaging requirement: the source and the detector must stay lined up within $\pm 1.0$ mm
+- Other position errors, combined with the arm droop as the square root of the sum of squares: play in the bearings and the track $\pm 0.3$ mm, thermal expansion $\pm 0.2$ mm, vibration $\pm 0.15$ mm. Moving the arm can raise the droop by a factor of 1.5
+- Deflection limits to compare: the building rule L/250; heart and brain work, target 0.20 to 0.30 mm (use 0.25 mm) and at most 0.50 mm; standard surgical fluoroscopy, target 0.60 mm and at most 1.0 mm; bone and injury imaging, target 1.0 mm and at most 1.5 mm
+- Steel yield strength: 350 MPa or more
 
-</Card>
+**Key Question:** Does the cantilever arm meet stiffness requirements for sub-millimeter imaging precision during surgical procedures, and what design improvements are needed?
+:::
+
+<div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+  <TailwindWrapper>
+	![A cantilever beam of length L, held in a wall at its left end A and free at its right end, with a point load P pressing down on the free end](https://cdn.siliconwit.com/education/solid-mechanics/fixed-free-point-load-c-arm-fluoroscopy-system.png)
+  </TailwindWrapper>
+</div>
 
 ### Step 1: Calculate tip deflection
 
@@ -658,16 +661,8 @@ A CNC (computer numerical control) router or laser cutter moves its tool on a ga
 - **Support:** simply supported (a pin and a roller) at the two ends
 - **Find:** the largest deflection, the same rail on other supports, and ways to stiffen it
 
-**Key Question:** Does the simply supported rail meet precision requirements for CNC machining, and how do different support configurations affect positioning accuracy?
-:::
+**Given** (everything the three steps use). The picture labels the load P1; the text calls it $P$.
 
-<Card title="Equivalent system model" icon="document">
-<div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-  <TailwindWrapper>
-	![A beam of length L on a pinned support A at its left end and a roller support B at its right end, with one point load, labelled P1 in the picture, pressing down at the centre](https://cdn.siliconwit.com/education/solid-mechanics/gantry-rail-loading-diagram.png)
-  </TailwindWrapper>
-</div>
-**Given** (the picture labels the load P1; the text calls it $P$):
 - Rail length (span): $L = 1.0\ \text{m}$
 - Point load at the centre: $P = 500\ \text{N}$ (gantry: motors, linear guides and tool head)
 - Cross-section: rectangular steel rail
@@ -675,8 +670,16 @@ A CNC (computer numerical control) router or laser cutter moves its tool on a ga
   - Height: $h = 30\ \text{mm}$
   - Area: $A = 2400\ \text{mm}^2$
 - Material: steel ($E = 210\ \text{GPa}$)
+- Precision requirement: a sag of at most L/1000 for general CNC work, less than 0.15 mm for precision milling and less than 0.3 mm for high-speed routing
 
-</Card>
+**Key Question:** Does the simply supported rail meet precision requirements for CNC machining, and how do different support configurations affect positioning accuracy?
+:::
+
+<div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+  <TailwindWrapper>
+	![A beam of length L on a pinned support A at its left end and a roller support B at its right end, with one point load, labelled P1 in the picture, pressing down at the centre](https://cdn.siliconwit.com/education/solid-mechanics/gantry-rail-loading-diagram.png)
+  </TailwindWrapper>
+</div>
 
 ### Step 1: Calculate maximum midspan deflection
 

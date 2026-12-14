@@ -263,6 +263,16 @@ A material handling robotic arm, bolted to a column at one end with a payload at
 - **Support:** cantilever, fixed at the base
 - **Find:** the reactions at the fixed support, then the shear force and bending moment diagrams
 
+**Given** (everything the four steps use). The picture labels the distributed load W; the text calls it $w$.
+
+- Cantilever arm length: $L = 2.5\ \text{m}$
+- Distributed load: $w = 75\ \text{N/m}$ (weight of the arm)
+- Point load at the tip: $P = 1200\ \text{N}$ (payload)
+- Cross-section: $80\ \text{mm} \times 10\ \text{mm}$ (rectangular aluminum bar, $I = 10 \times 80^3/12 = 4.27 \times 10^5\ \text{mm}^4$ with the 80 mm side vertical, $c = 40\ \text{mm}$)
+- Material: aluminum alloy ($\sigma_{\text{yield}} = 275\ \text{MPa}$)
+
+The cross-section and material are not used for the diagrams, only for the stress check in the lesson on bending stresses.
+
 **Key Question:** What are the maximum shear force and bending moment for this robotic arm?
 :::
 
@@ -272,21 +282,11 @@ Build this beam in the simulator to see both diagrams form:
   <LinkButton href="/product-development/beam-analysis-simulator/" target="_blank" variant="primary">Open the Beam Analysis Simulator</LinkButton>
 </div>
 
-<Card title="Equivalent system model" icon="document">
 <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
   <TailwindWrapper>
 	![A cantilever beam fixed in a wall at its left end, point 0, and free at its right end, point L. A distributed load, labelled W in the picture, presses down along the whole length and a point load P presses down at the free end](https://cdn.siliconwit.com/education/solid-mechanics/robotic-arm-segment-under-load.png)
   </TailwindWrapper>
 </div>
-**Given** (the picture labels the distributed load W; the text calls it $w$):
-- Cantilever arm length: $L = 2.5\ \text{m}$
-- Distributed load: $w = 75\ \text{N/m}$ (weight of the arm)
-- Point load at the tip: $P = 1200\ \text{N}$ (payload)
-- Cross-section: $80\ \text{mm} \times 10\ \text{mm}$ (rectangular aluminum bar, $I = 10 \times 80^3/12 = 4.27 \times 10^5\ \text{mm}^4$ with the 80 mm side vertical, $c = 40\ \text{mm}$)
-- Material: aluminum alloy ($\sigma_{\text{yield}} = 275\ \text{MPa}$)
-
-The cross-section and material are not used for the diagrams, only for the stress check in the lesson on bending stresses.
-</Card>
 
 ### Step 1: Calculate reaction forces
 
@@ -422,23 +422,23 @@ A conveyor beam rests on a support at each end and carries five equally spaced b
 - **Support:** simply supported (a pin at one end, a roller at the other)
 - **Find:** the reactions, the two diagrams, and the critical section, which is the one that sizes the beam
 
-**Key Question:** What are the maximum shear force, bending moment, and critical design location?
-:::
+**Given** (everything the four steps use):
 
-<Card title="Equivalent system model" icon="document">
-<div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-  <TailwindWrapper>
-	![A beam of length L on a pinned support A at the left end and a roller support B at the right end. Five equal point loads, P1 to P5, press down on it at equal spacing](https://cdn.siliconwit.com/education/solid-mechanics/conveyor-beam-supports-spaced-boxes.png)
-  </TailwindWrapper>
-</div>
-**Given:**
 - Beam length: $L = 2000\ \text{mm}$
 - Supports: simply supported at both ends
 - Loads: 5 boxes, each $P = 400\ \text{N}$
 - Load spacing: 400 mm (boxes at $x = 200, 600, 1000, 1400, 1800\ \text{mm}$)
 - Cross-section: hollow rectangular steel 60×40×4 mm ($I = 3.45 \times 10^5\ \text{mm}^4$ with the 60 mm side vertical, $c = 30\ \text{mm}$)
 - Material: steel ($\sigma_{\text{yield}} = 250\ \text{MPa}$)
-</Card>
+
+**Key Question:** What are the maximum shear force, bending moment, and critical design location?
+:::
+
+<div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+  <TailwindWrapper>
+	![A beam of length L on a pinned support A at the left end and a roller support B at the right end. Five equal point loads, P1 to P5, press down on it at equal spacing](https://cdn.siliconwit.com/education/solid-mechanics/conveyor-beam-supports-spaced-boxes.png)
+  </TailwindWrapper>
+</div>
 
 ### Step 1: Calculate reaction forces
 
@@ -610,16 +610,8 @@ A solar tracker arm turns a row of panels to follow the sun. It rests on two sup
 - **Support:** simply supported beam with an overhang
 - **Find:** the reactions, the two diagrams, and the largest sagging and hogging moments
 
-**Key Question:** What are the maximum positive and negative bending moments, and which section is most critical?
-:::
+**Given** (everything the four steps use). The picture labels the distributed load W and marks the total length as L; the text calls the load $w$ and the tip load $P$.
 
-<Card title="Equivalent system model" icon="document">
-<div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
-  <TailwindWrapper>
-	![A beam on a pinned support A at its left end and a roller support B part of the way along, so the right end of the beam reaches past B. A distributed load, labelled W in the picture, presses down along the whole length, and a point load P1 presses down at the free right end](https://cdn.siliconwit.com/education/solid-mechanics/solar-tracker-arm-loading-diagram.png)
-  </TailwindWrapper>
-</div>
-**Given** (the picture labels the distributed load W and marks the total length as L; the text calls the load $w$ and the tip load $P$):
 - Total beam length: $L_{total} = 3.0\ \text{m}$ (2.5 m span + 0.5 m overhang)
 - Support A (pinned): at $x = 0$
 - Support B (roller): at $x = 2.5\ \text{m}$
@@ -627,7 +619,15 @@ A solar tracker arm turns a row of panels to follow the sun. It rests on two sup
 - Point load at the tip: $P = 600\ \text{N}$ at $x = 3.0\ \text{m}$ (clamp mechanism)
 - Cross-section: structural steel I-beam, 80 mm deep (IPE 80: $I = 0.80 \times 10^6\ \text{mm}^4$, $c = 40\ \text{mm}$)
 - Material: structural steel ($\sigma_{\text{yield}} = 250\ \text{MPa}$)
-</Card>
+
+**Key Question:** What are the maximum positive and negative bending moments, and which section is most critical?
+:::
+
+<div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+  <TailwindWrapper>
+	![A beam on a pinned support A at its left end and a roller support B part of the way along, so the right end of the beam reaches past B. A distributed load, labelled W in the picture, presses down along the whole length, and a point load P1 presses down at the free right end](https://cdn.siliconwit.com/education/solid-mechanics/solar-tracker-arm-loading-diagram.png)
+  </TailwindWrapper>
+</div>
 
 ### Step 1: Calculate reaction forces
 
