@@ -17,6 +17,7 @@ import BionicText from '../../../../components/BionicText.astro';
 import TailwindWrapper from '../../../../components/TailwindWrapper.jsx';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/starlight/components';
+import LessonAudio from '../../../../components/LessonAudio.astro';
 
 <UniversalContentContributors 
   contributors={frontmatter.contributors}
@@ -25,6 +26,8 @@ import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/sta
 
 
 When a cylinder of compressed air bursts, it splits along its length, and the energy stored in the air throws the pieces. The split runs lengthwise for a reason: the wall carries two stresses at once, and the stress around the circle is twice the stress along the length. This lesson finds both stresses by cutting the vessel in two and balancing forces. You then size a wall for a given pressure, see why a sphere needs half the wall of a cylinder, learn where the "thin wall" formulas stop being true, and check how far a vessel grows and how much a seam weakens it. #PressureVessels #HoopStress #PneumaticDesign
+
+<LessonAudio src="/media/lesson-audio/mechanics-of-materials/thin-walled-pressure-vessels-1f1013cc.mp3" minutes={4} />
 
 ## Learning Objectives
 

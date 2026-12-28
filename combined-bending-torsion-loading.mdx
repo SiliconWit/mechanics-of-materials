@@ -17,6 +17,7 @@ import BionicText from '../../../../components/BionicText.astro';
 import TailwindWrapper from '../../../../components/TailwindWrapper.jsx';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/starlight/components';
+import LessonAudio from '../../../../components/LessonAudio.astro';
 
 <UniversalContentContributors 
   contributors={frontmatter.contributors}
@@ -25,6 +26,8 @@ import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/sta
 
 
 A shaft is checked for bending and passes. It is checked for twisting and passes. In service it still yields, because both loads act on the same metal at the same moment and nobody combined them. The two stresses cannot simply be added, because bending pulls on the metal and twisting slides it. This lesson shows how to find both stresses at the worst point of a shaft and combine them into one number, the von Mises stress, which you compare with the strength of the material. You use it on a drone arm, a wind turbine shaft and a robot gripper finger. #VonMisesStress #CombinedLoading #FailureTheory
+
+<LessonAudio src="/media/lesson-audio/mechanics-of-materials/combined-bending-torsion-loading-3ce09019.mp3" minutes={4} />
 
 ## Learning Objectives
 

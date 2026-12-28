@@ -17,6 +17,7 @@ import BionicText from '../../../../components/BionicText.astro';
 import TailwindWrapper from '../../../../components/TailwindWrapper.jsx';
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/starlight/components';
+import LessonAudio from '../../../../components/LessonAudio.astro';
 
 <UniversalContentContributors 
   contributors={frontmatter.contributors}
@@ -25,6 +26,8 @@ import { Card, CardGrid, Badge, Steps, LinkButton, FileTree } from '@astrojs/sta
 
 
 A machine bed made of one material is a compromise: steel is stiff but heavy, and aluminum is light but bends more. Join the two and you can have both. But the usual bending formula now gives wrong stresses, because it assumes one material, and in a bonded beam the stiffer material takes more than its share. This lesson gives you the transformed section method: treat the whole beam as one material, with the stiffer part drawn wider, and the bending formula you know works again. You use it on the steel and aluminum bed of a CNC (computer-controlled) machine. #CompositeBeams #TransformedSection #CNCDesign
+
+<LessonAudio src="/media/lesson-audio/mechanics-of-materials/composite-beam-systems-9d651211.mp3" minutes={4} />
 
 ## Learning Objectives
 
